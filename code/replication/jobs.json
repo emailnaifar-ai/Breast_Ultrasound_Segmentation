@@ -1,0 +1,219 @@
+[
+ {
+  "tag": "r18_article_s101",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s101",
+  "arch": "unet",
+  "seed": 101,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s102",
+  "arch": "resnet18_unet",
+  "seed": 102,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s102",
+  "arch": "unet",
+  "seed": 102,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s103",
+  "arch": "resnet18_unet",
+  "seed": 103,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s103",
+  "arch": "unet",
+  "seed": 103,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s101_rep",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s101_rep",
+  "arch": "unet",
+  "seed": 101,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s104",
+  "arch": "resnet18_unet",
+  "seed": 104,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s104",
+  "arch": "unet",
+  "seed": 104,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s105",
+  "arch": "resnet18_unet",
+  "seed": 105,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s105",
+  "arch": "unet",
+  "seed": 105,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s106",
+  "arch": "resnet18_unet",
+  "seed": 106,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s106",
+  "arch": "unet",
+  "seed": 106,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s107",
+  "arch": "resnet18_unet",
+  "seed": 107,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s107",
+  "arch": "unet",
+  "seed": 107,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s108",
+  "arch": "resnet18_unet",
+  "seed": 108,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s108",
+  "arch": "unet",
+  "seed": 108,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s109",
+  "arch": "resnet18_unet",
+  "seed": 109,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s109",
+  "arch": "unet",
+  "seed": 109,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_article_s110",
+  "arch": "resnet18_unet",
+  "seed": 110,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "unet_article_s110",
+  "arch": "unet",
+  "seed": 110,
+  "split": "article",
+  "epochs": 30
+ },
+ {
+  "tag": "r18_group0_s101",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "group0",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group1_s101",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "group1",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group2_s101",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "group2",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group0_s102",
+  "arch": "resnet18_unet",
+  "seed": 102,
+  "split": "group0",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group1_s102",
+  "arch": "resnet18_unet",
+  "seed": 102,
+  "split": "group1",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group2_s102",
+  "arch": "resnet18_unet",
+  "seed": 102,
+  "split": "group2",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group0_s103",
+  "arch": "resnet18_unet",
+  "seed": 103,
+  "split": "group0",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group1_s103",
+  "arch": "resnet18_unet",
+  "seed": 103,
+  "split": "group1",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_group2_s103",
+  "arch": "resnet18_unet",
+  "seed": 103,
+  "split": "group2",
+  "epochs": 15
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "tag": "r18_article_s101_x",
+  "arch": "resnet18_unet",
+  "seed": 101,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s102_x",
+  "arch": "resnet18_unet",
+  "seed": 102,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s103_x",
+  "arch": "resnet18_unet",
+  "seed": 103,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s105_x",
+  "arch": "resnet18_unet",
+  "seed": 105,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s106_x",
+  "arch": "resnet18_unet",
+  "seed": 106,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s108_x",
+  "arch": "resnet18_unet",
+  "seed": 108,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s109_x",
+  "arch": "resnet18_unet",
+  "seed": 109,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s110_x",
+  "arch": "resnet18_unet",
+  "seed": 110,
+  "split": "article",
+  "epochs": 15
+ }
+]

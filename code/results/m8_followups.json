@@ -1,0 +1,108 @@
+{
+ "shapiro_holm": {
+  "n_tests": 24,
+  "raw_below_0.05": [
+   "auc",
+   "acc",
+   "f1",
+   "ece_cal",
+   "brier",
+   "nfail",
+   "clsthr",
+   "stop"
+  ],
+  "holm_below_0.05": [
+   "acc",
+   "stop"
+  ],
+  "holm_p": {
+   "dice": 1.0,
+   "dice_agg": 1.0,
+   "iou": 1.0,
+   "hd95": 1.0,
+   "auc": 0.1942833083145455,
+   "acc": 0.0019272660235618475,
+   "f1": 0.22416817254690213,
+   "ece_raw": 1.0,
+   "ece_cal": 0.09624581199055654,
+   "nll": 1.0,
+   "brier": 0.14315730633080329,
+   "rho_band": 1.0,
+   "eaurc": 1.0,
+   "dice90": 1.0,
+   "dice75": 1.0,
+   "fnr": 1.0,
+   "area_out": 1.0,
+   "gtcov": 1.0,
+   "nfail": 0.15923473569675123,
+   "lam": 1.0,
+   "segthr": 1.0,
+   "T": 1.0,
+   "clsthr": 0.0655853321527029,
+   "stop": 0.004444297356260343
+  }
+ },
+ "ece_vs_proper_scores": {
+  "n": 27,
+  "raw": {
+   "nll": [
+    0.18925518925518922,
+    0.3444302345322386
+   ],
+   "brier": [
+    0.25251909574123194,
+    0.20381631774225212
+   ]
+  },
+  "partial_on_auc": {
+   "nll": [
+    0.4186165814253958,
+    0.03330288751276589
+   ],
+   "brier": [
+    0.43508741154617075,
+    0.026323818606787636
+   ]
+  },
+  "nll_vs_auc": [
+   -0.5802413190868781,
+   0.0015100709593822358
+  ]
+ },
+ "matrix_pairs": 105,
+ "matrix_pairs_p_below_0.01": 40,
+ "family_bonferroni_105": {
+  "bestval-dice": {
+   "p": 0.08476870091653274,
+   "survives": false
+  },
+  "stop-dice": {
+   "p": 1.7699249506894855e-05,
+   "survives": true
+  },
+  "dice-auc": {
+   "p": 0.0008544971174335797,
+   "survives": false
+  },
+  "auc-ece_raw": {
+   "p": 1.8505370634381382e-06,
+   "survives": true
+  },
+  "dice-eaurc": {
+   "p": 0.006362653470774168,
+   "survives": false
+  },
+  "lam-area_out": {
+   "p": 0.0031234810432669365,
+   "survives": false
+  },
+  "lam-segthr": {
+   "p": 4.107777137353703e-05,
+   "survives": true
+  },
+  "dice-fnr": {
+   "p": 0.007614985758548891,
+   "survives": false
+  }
+ }
+}

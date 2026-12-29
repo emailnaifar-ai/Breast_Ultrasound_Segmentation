@@ -1,0 +1,15 @@
+{
+ "frozen_at": "2026-12-28T20:15:54",
+ "runs_finished": 11,
+ "sha256": {
+  "ADDENDUM.md": "ded18dc7567167ff910886818eb44f3ffb475d573c0d1be17533580696d01d98",
+  "analyze_replication_v2.py": "e2c06d5d1eccf4faf59cf834687bd062406c7779e0fea4a7d27e64445d10d73f",
+  "make_jobs_x.py": "5902c28d3a880bcbad92053ea470180c974969624467af8a59f19d3c05d91e0d",
+  "prepare_replication_data.py": "1e631e3192006ce32ddb15d5369d28e64d7b6b9d21f7cf9a8ae26f19d33fcc94",
+  "busi128.npz": "b0212d22a485eae98847a16355fcd4f3d4703f754cd55de6b71c54a60d05e5e2",
+  "splits/article.json": "fdf100d2f36e2fb847e95d8ce59904b57b94deb7f53ceaa6a588028d619f1786",
+  "splits/group0.json": "d37b8dcdaafea541704108bc61b410e008fb441ca9fe8735a7bd91eedf4330cb",
+  "splits/group1.json": "35f94913d5ded02a2011983cd7bf4b6b67166dd4439ece8f4520a45a89946fd7",
+  "splits/group2.json": "cc3ec238ce4d6879cabbd005102114f1ec7f4f7806f6a59b2b378debce94f341"
+ }
+}

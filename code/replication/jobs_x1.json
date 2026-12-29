@@ -1,0 +1,16 @@
+[
+ {
+  "tag": "r18_article_s104_x",
+  "arch": "resnet18_unet",
+  "seed": 104,
+  "split": "article",
+  "epochs": 15
+ },
+ {
+  "tag": "r18_article_s107_x",
+  "arch": "resnet18_unet",
+  "seed": 107,
+  "split": "article",
+  "epochs": 15
+ }
+]

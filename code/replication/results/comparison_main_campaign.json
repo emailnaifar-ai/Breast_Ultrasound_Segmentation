@@ -1,0 +1,126 @@
+{
+ "n_crc": 28,
+ "P1_ece_over_hd95": [
+  4.406826491314177,
+  [
+   3.020732121163856,
+   6.34372796362502
+  ],
+  [
+   2.9985215961332687,
+   6.4765649010470865
+  ]
+ ],
+ "P1_hd95_over_dice": [
+  7.46515548394956,
+  [
+   5.4823045024886,
+   10.206681356068543
+  ],
+  [
+   5.355672255039219,
+   10.405518438344785
+  ]
+ ],
+ "P2_lambda_over_area": [
+  12.43372080679628,
+  [
+   9.323014117184613,
+   16.81081099047899
+  ],
+  [
+   8.965763510006887,
+   17.24308397481253
+  ]
+ ],
+ "P5": {
+  "var_ratio": 0.2121963009883521,
+  "var_ratio_null": [
+   0.5558833678398893,
+   1.5778702828724556
+  ],
+  "var_ratio_p": 4.999750012499375e-05
+ },
+ "failing_main": {
+  "benign (116)": 1.0,
+  "benign (212)": 1.0,
+  "benign (257)": 0.6206896551724138,
+  "benign (61)": 0.3448275862068966,
+  "benign (86)": 0.034482758620689655,
+  "benign (94)": 0.4827586206896552,
+  "malignant (116)": 0.2413793103448276,
+  "malignant (169)": 0.8275862068965517,
+  "malignant (173)": 1.0
+ },
+ "shared": {
+  "resnet18_unet": {
+   "ever": 16,
+   "half": 8,
+   "main_ever": 9,
+   "main_half": 5,
+   "main_ever_failing_here": [
+    "benign (116)",
+    "benign (212)",
+    "benign (257)",
+    "benign (61)",
+    "benign (94)",
+    "malignant (116)",
+    "malignant (169)",
+    "malignant (173)"
+   ],
+   "half_in_both": [
+    "benign (116)",
+    "benign (212)",
+    "malignant (169)",
+    "malignant (173)"
+   ],
+   "main_all_runs": [
+    "benign (116)",
+    "benign (212)",
+    "malignant (173)"
+   ]
+  },
+  "unet": {
+   "ever": 12,
+   "half": 8,
+   "main_ever": 9,
+   "main_half": 5,
+   "main_ever_failing_here": [
+    "benign (116)",
+    "benign (212)",
+    "benign (257)",
+    "benign (61)",
+    "benign (94)",
+    "malignant (116)",
+    "malignant (169)",
+    "malignant (173)"
+   ],
+   "half_in_both": [
+    "benign (116)",
+    "benign (212)",
+    "malignant (169)",
+    "malignant (173)"
+   ],
+   "main_all_runs": [
+    "benign (116)",
+    "benign (212)",
+    "malignant (173)"
+   ]
+  },
+  "half_in_both_networks": [
+   "benign (116)",
+   "benign (212)",
+   "benign (272)",
+   "benign (298)",
+   "benign (94)",
+   "malignant (169)",
+   "malignant (173)"
+  ],
+  "half_in_all_three": [
+   "benign (116)",
+   "benign (212)",
+   "malignant (169)",
+   "malignant (173)"
+  ]
+ }
+}

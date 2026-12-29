@@ -1,0 +1,196 @@
+{
+ "n": 29,
+ "n_fallback": 13,
+ "retained": {
+  "sd": 0.05351211823530776,
+  "sd_logit": 0.21810510205765737,
+  "min": 0.36,
+  "max": 0.64
+ },
+ "pre_guard": {
+  "sd": 0.1537327025793944,
+  "sd_logit": 0.6769722780154227,
+  "min": 0.16,
+  "max": 0.75,
+  "sd_logit_ci_chi2": [
+   0.5372312954993268,
+   0.9155723142920047
+  ]
+ },
+ "runs": [
+  {
+   "notebook": "run-ablation-session2__1_.ipynb",
+   "retained": 0.62,
+   "pre_guard": 0.62,
+   "fallback": false
+  },
+  {
+   "notebook": "run-external-v3__1_.ipynb",
+   "retained": 0.49,
+   "pre_guard": 0.49,
+   "fallback": false
+  },
+  {
+   "notebook": "run-validation-externe-finale__2_.ipynb",
+   "retained": 0.36,
+   "pre_guard": 0.36,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-session5-4 (1).ipynb",
+   "retained": 0.57,
+   "pre_guard": 0.57,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-a5__1_.ipynb",
+   "retained": 0.42,
+   "pre_guard": 0.42,
+   "fallback": false
+  },
+  {
+   "notebook": "run-external-v4__1_.ipynb",
+   "retained": 0.53,
+   "pre_guard": 0.53,
+   "fallback": false
+  },
+  {
+   "notebook": "run-baseline-unet__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.26,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.16,
+   "fallback": true
+  },
+  {
+   "notebook": "aaaaa6 (1).ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.66,
+   "fallback": true
+  },
+  {
+   "notebook": "run-test-strate__2_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.34,
+   "fallback": true
+  },
+  {
+   "notebook": "run-baseline-unetpp-2 (1).ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.3,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation-a1bis1 (1).ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.31,
+   "fallback": true
+  },
+  {
+   "notebook": "run-baseline-deeplabv3p-2 (1).ipynb",
+   "retained": 0.51,
+   "pre_guard": 0.51,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-session5__1_.ipynb",
+   "retained": 0.53,
+   "pre_guard": 0.53,
+   "fallback": false
+  },
+  {
+   "notebook": "run-validation-externe-finale__3_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.19,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation-a5-final-1 (2).ipynb",
+   "retained": 0.47,
+   "pre_guard": 0.47,
+   "fallback": false
+  },
+  {
+   "notebook": "run-baseline-deeplabv3p__1_.ipynb",
+   "retained": 0.47,
+   "pre_guard": 0.47,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-a0bis__1_.ipynb",
+   "retained": 0.55,
+   "pre_guard": 0.55,
+   "fallback": false
+  },
+  {
+   "notebook": "evimamba-seg-v55-complet__1_.ipynb",
+   "retained": 0.64,
+   "pre_guard": 0.64,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-session4-4 (1).ipynb",
+   "retained": 0.52,
+   "pre_guard": 0.52,
+   "fallback": false
+  },
+  {
+   "notebook": "run-ablation-session1__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.23,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation-a6__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.35,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation-session3__2_.ipynb",
+   "retained": 0.58,
+   "pre_guard": 0.58,
+   "fallback": false
+  },
+  {
+   "notebook": "aaaaa5 (1).ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.75,
+   "fallback": true
+  },
+  {
+   "notebook": "run-ablation-session4__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.31,
+   "fallback": true
+  },
+  {
+   "notebook": "run-external-selectif__1_.ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.68,
+   "fallback": true
+  },
+  {
+   "notebook": "run-external__3_.ipynb",
+   "retained": 0.51,
+   "pre_guard": 0.51,
+   "fallback": false
+  },
+  {
+   "notebook": "run-external-v32-with-validation (1).ipynb",
+   "retained": 0.44,
+   "pre_guard": 0.44,
+   "fallback": false
+  },
+  {
+   "notebook": "run-external-v5-q1-final (1).ipynb",
+   "retained": 0.5,
+   "pre_guard": 0.34,
+   "fallback": true
+  }
+ ]
+}

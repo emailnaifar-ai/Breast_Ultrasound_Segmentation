@@ -1,0 +1,6494 @@
+{
+ "generated_by": "environment summary of the logs",
+ "summary": {
+  "n_runs": 35,
+  "n_runs29": 29,
+  "n_extra": 6,
+  "runs_with_field_recorded_out_of_35": {
+   "python_version_metadata": 35,
+   "python_version_traceback_path": 3,
+   "smp": 35,
+   "scipy": 35,
+   "statsmodels": 35,
+   "mamba_ssm": 4,
+   "causal_conv1d_wheel": 4,
+   "torch": 0,
+   "cuda": 0,
+   "cudnn": 0,
+   "gpu_model": 0,
+   "kaggle_or_accelerator_metadata": 0,
+   "amp_dtype": 35,
+   "Z1_DETERMINISTIC_flag": 35,
+   "nondeterminism_warnings_in_outputs": 0,
+   "S1_profile_timing": 35,
+   "cell_execution_timestamps": 35
+  },
+  "not_recorded_anywhere": [
+   "torch",
+   "cuda",
+   "cudnn",
+   "gpu_model",
+   "kaggle_or_accelerator_metadata",
+   "nondeterminism_warnings_in_outputs"
+  ],
+  "distinct_software_configurations": [
+   {
+    "config_id": "SW1",
+    "fields": {
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True"
+    },
+    "n_runs": 31,
+    "n_runs29": 29,
+    "tags": {
+     "same_seed_29": 29,
+     "seed43": 1,
+     "seed44": 1
+    },
+    "regimes": {
+     "late": 18,
+     "early": 13
+    },
+    "python_metadata_values": {
+     "3.12.13": 28,
+     "3.11": 3
+    },
+    "hf_hub_warning_values": {
+     "True": 27,
+     "False": 4
+    },
+    "first_cell_start_range": [
+     "2026-08-09T06:40:55.996197",
+     "2026-09-04T22:40:57.805200"
+    ],
+    "notebooks": [
+     "run-ablation-session2__1_.ipynb",
+     "run-external-v3__1_.ipynb",
+     "run-validation-externe-finale__2_.ipynb",
+     "run-ablation-session5-4 (1).ipynb",
+     "run-ablation-a5__1_.ipynb",
+     "run-external-v4__1_.ipynb",
+     "run-baseline-unet__1_.ipynb",
+     "run-ablation__1_.ipynb",
+     "aaaaa6 (1).ipynb",
+     "run-test-strate__2_.ipynb",
+     "run-baseline-unetpp-2 (1).ipynb",
+     "run-ablation-a1bis1 (1).ipynb",
+     "run-baseline-deeplabv3p-2 (1).ipynb",
+     "run-ablation-session5__1_.ipynb",
+     "run-validation-externe-finale__3_.ipynb",
+     "run-ablation-a5-final-1 (2).ipynb",
+     "run-baseline-deeplabv3p__1_.ipynb",
+     "run-ablation-a0bis__1_.ipynb",
+     "evimamba-seg-v55-complet__1_.ipynb",
+     "run-ablation-session4-4 (1).ipynb",
+     "run-ablation-session1__1_.ipynb",
+     "run-ablation-a6__1_.ipynb",
+     "run-ablation-session3__2_.ipynb",
+     "aaaaa5 (1).ipynb",
+     "run-ablation-session4__1_.ipynb",
+     "run-external-selectif__1_.ipynb",
+     "run-external__3_.ipynb",
+     "run-external-v32-with-validation (1).ipynb",
+     "run-external-v5-q1-final (1).ipynb",
+     "run-seed43__2_.ipynb",
+     "run-seed44-1 (1).ipynb"
+    ]
+   },
+   {
+    "config_id": "SW2",
+    "fields": {
+     "smp": "0.6.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.15.0",
+     "mamba_ssm": "2.3.2.post1",
+     "wheels": "causal_conv1d-1.7.0-cp313,mamba_ssm-2.3.2.post1-cp313",
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True"
+    },
+    "n_runs": 4,
+    "n_runs29": 0,
+    "tags": {
+     "recent_env": 4
+    },
+    "regimes": {
+     "late": 4
+    },
+    "python_metadata_values": {
+     "3.13.16": 4
+    },
+    "hf_hub_warning_values": {
+     "True": 4
+    },
+    "first_cell_start_range": [
+     "2026-11-10T05:47:09.948233",
+     "2026-11-17T16:05:10.949482"
+    ],
+    "notebooks": [
+     "audit-entrainement-run3.ipynb",
+     "audit-entrainement-run4.ipynb",
+     "audit-entrainement-run5.ipynb",
+     "audit-uclm-fix-run6-reentrainement.ipynb"
+    ]
+   }
+  ],
+  "fine_grouping_including_metadata_and_log_artifacts": [
+   {
+    "config_id": "F1",
+    "fields": {
+     "python_metadata": "3.12.13",
+     "python_from_traceback": null,
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": true
+    },
+    "n_runs": 23,
+    "n_runs29": 23,
+    "tags": {
+     "same_seed_29": 23
+    },
+    "regimes": {
+     "late": 11,
+     "early": 12
+    },
+    "python_metadata_values": {
+     "3.12.13": 23
+    },
+    "hf_hub_warning_values": {
+     "True": 23
+    },
+    "first_cell_start_range": [
+     "2026-08-09T12:06:58.903719",
+     "2026-09-04T22:40:57.805200"
+    ],
+    "notebooks": [
+     "run-ablation-session2__1_.ipynb",
+     "run-external-v3__1_.ipynb",
+     "run-ablation-session5-4 (1).ipynb",
+     "run-ablation-a5__1_.ipynb",
+     "run-baseline-unet__1_.ipynb",
+     "run-ablation__1_.ipynb",
+     "aaaaa6 (1).ipynb",
+     "run-test-strate__2_.ipynb",
+     "run-baseline-unetpp-2 (1).ipynb",
+     "run-ablation-session5__1_.ipynb",
+     "run-ablation-a5-final-1 (2).ipynb",
+     "run-baseline-deeplabv3p__1_.ipynb",
+     "run-ablation-a0bis__1_.ipynb",
+     "evimamba-seg-v55-complet__1_.ipynb",
+     "run-ablation-session4-4 (1).ipynb",
+     "run-ablation-session1__1_.ipynb",
+     "run-ablation-a6__1_.ipynb",
+     "run-ablation-session3__2_.ipynb",
+     "aaaaa5 (1).ipynb",
+     "run-ablation-session4__1_.ipynb",
+     "run-external-selectif__1_.ipynb",
+     "run-external-v32-with-validation (1).ipynb",
+     "run-external-v5-q1-final (1).ipynb"
+    ]
+   },
+   {
+    "config_id": "F2",
+    "fields": {
+     "python_metadata": "3.11",
+     "python_from_traceback": "3.12",
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": true
+    },
+    "n_runs": 1,
+    "n_runs29": 1,
+    "tags": {
+     "same_seed_29": 1
+    },
+    "regimes": {
+     "late": 1
+    },
+    "python_metadata_values": {
+     "3.11": 1
+    },
+    "hf_hub_warning_values": {
+     "True": 1
+    },
+    "first_cell_start_range": [
+     "2026-08-13T06:09:24.568488",
+     "2026-08-13T06:09:24.568488"
+    ],
+    "notebooks": [
+     "run-validation-externe-finale__2_.ipynb"
+    ]
+   },
+   {
+    "config_id": "F3",
+    "fields": {
+     "python_metadata": "3.12.13",
+     "python_from_traceback": "3.12",
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": false
+    },
+    "n_runs": 1,
+    "n_runs29": 1,
+    "tags": {
+     "same_seed_29": 1
+    },
+    "regimes": {
+     "late": 1
+    },
+    "python_metadata_values": {
+     "3.12.13": 1
+    },
+    "hf_hub_warning_values": {
+     "False": 1
+    },
+    "first_cell_start_range": [
+     "2026-08-10T15:27:36.033493",
+     "2026-08-10T15:27:36.033493"
+    ],
+    "notebooks": [
+     "run-external-v4__1_.ipynb"
+    ]
+   },
+   {
+    "config_id": "F4",
+    "fields": {
+     "python_metadata": "3.12.13",
+     "python_from_traceback": null,
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": false
+    },
+    "n_runs": 3,
+    "n_runs29": 2,
+    "tags": {
+     "same_seed_29": 2,
+     "seed44": 1
+    },
+    "regimes": {
+     "late": 3
+    },
+    "python_metadata_values": {
+     "3.12.13": 3
+    },
+    "hf_hub_warning_values": {
+     "False": 3
+    },
+    "first_cell_start_range": [
+     "2026-08-09T11:29:18.245970",
+     "2026-08-22T06:46:39.989775"
+    ],
+    "notebooks": [
+     "run-ablation-a1bis1 (1).ipynb",
+     "run-baseline-deeplabv3p-2 (1).ipynb",
+     "run-seed44-1 (1).ipynb"
+    ]
+   },
+   {
+    "config_id": "F5",
+    "fields": {
+     "python_metadata": "3.12.13",
+     "python_from_traceback": "3.12",
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": true
+    },
+    "n_runs": 1,
+    "n_runs29": 1,
+    "tags": {
+     "same_seed_29": 1
+    },
+    "regimes": {
+     "late": 1
+    },
+    "python_metadata_values": {
+     "3.12.13": 1
+    },
+    "hf_hub_warning_values": {
+     "True": 1
+    },
+    "first_cell_start_range": [
+     "2026-08-13T05:57:03.518201",
+     "2026-08-13T05:57:03.518201"
+    ],
+    "notebooks": [
+     "run-validation-externe-finale__3_.ipynb"
+    ]
+   },
+   {
+    "config_id": "F6",
+    "fields": {
+     "python_metadata": "3.11",
+     "python_from_traceback": null,
+     "smp": "0.5.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.14.6",
+     "mamba_ssm": null,
+     "wheels": null,
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": true
+    },
+    "n_runs": 2,
+    "n_runs29": 1,
+    "tags": {
+     "same_seed_29": 1,
+     "seed43": 1
+    },
+    "regimes": {
+     "early": 1,
+     "late": 1
+    },
+    "python_metadata_values": {
+     "3.11": 2
+    },
+    "hf_hub_warning_values": {
+     "True": 2
+    },
+    "first_cell_start_range": [
+     "2026-08-09T06:40:55.996197",
+     "2026-08-09T06:43:53.380904"
+    ],
+    "notebooks": [
+     "run-external__3_.ipynb",
+     "run-seed43__2_.ipynb"
+    ]
+   },
+   {
+    "config_id": "F7",
+    "fields": {
+     "python_metadata": "3.13.16",
+     "python_from_traceback": null,
+     "smp": "0.6.0",
+     "scipy": "1.16.3",
+     "statsmodels": "0.15.0",
+     "mamba_ssm": "2.3.2.post1",
+     "wheels": "causal_conv1d-1.7.0-cp313,mamba_ssm-2.3.2.post1-cp313",
+     "device": "cuda",
+     "amp": "True",
+     "amp_dtype": "torch.bfloat16",
+     "Z1_DETERMINISTIC": "True",
+     "hf_hub_weights": true
+    },
+    "n_runs": 4,
+    "n_runs29": 0,
+    "tags": {
+     "recent_env": 4
+    },
+    "regimes": {
+     "late": 4
+    },
+    "python_metadata_values": {
+     "3.13.16": 4
+    },
+    "hf_hub_warning_values": {
+     "True": 4
+    },
+    "first_cell_start_range": [
+     "2026-11-10T05:47:09.948233",
+     "2026-11-17T16:05:10.949482"
+    ],
+    "notebooks": [
+     "audit-entrainement-run3.ipynb",
+     "audit-entrainement-run4.ipynb",
+     "audit-entrainement-run5.ipynb",
+     "audit-uclm-fix-run6-reentrainement.ipynb"
+    ]
+   }
+  ],
+  "python_metadata_vs_traceback_conflicts": [
+   {
+    "notebook": "run-validation-externe-finale__2_.ipynb",
+    "language_info_version": "3.11",
+    "python_in_traceback_path": [
+     "3.12"
+    ]
+   }
+  ],
+  "code_settings_across_35": {
+   "DETERMINISTIC": {
+    "[\"True\"]": 35
+   },
+   "DETERMINISTIC_STRICT": {
+    "[\"False\"]": 35
+   },
+   "use_deterministic_algorithms": {
+    "[\"True, warn_only=not DETERMINISTIC_STRICT\"]": 35
+   },
+   "cudnn_benchmark": {
+    "[\"False\", \"True\"]": 35
+   },
+   "cudnn_deterministic": {
+    "[\"True\"]": 35
+   },
+   "CUBLAS_WORKSPACE_CONFIG": {
+    "[\":4096:8\"]": 35
+   },
+   "filterwarnings_ignore": {
+    "1": 35
+   },
+   "filterwarnings_ignore_before_set_seed": {
+    "true": 35
+   },
+   "AMP_DTYPE": {
+    "[\"torch.bfloat16 if (DEVICE.type == \\\"cuda\\\" and torch.cuda.is_bf16_supported()) else torch.float16\"]": 35
+   },
+   "USE_AMP": {
+    "[\"True\", \"USE_AMP and DEVICE.type == \\\"cuda\\\"\"]": 35
+   },
+   "USE_CHANNELS_LAST": {
+    "[\"True\"]": 35
+   },
+   "FAST_VAL_TTA": {
+    "[\"True\"]": 35
+   },
+   "NW": {
+    "[\"(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \\\"cuda\\\" else 0\"]": 35
+   },
+   "NW_OVERRIDE": {
+    "[\"None\"]": 35
+   },
+   "SEED": {
+    "[\"_CFG.pop(\\\"SEED\\\", 42)\"]": 35
+   },
+   "provenance_versions_dict": {
+    "[\"\\\"torch\\\": torch.__version__, \\\"numpy\\\": np.__version__,\\n                 \\\"smp\\\": smp.__version__, \\\"cv2\\\": cv2.__version__\"]": 30,
+    "null": 5
+   },
+   "pip_install_args": {
+    "[\"--no-build-isolation\", \"causal-conv1d\", \"mamba-ssm\", \"segmentation-models-pytorch\", \"statsmodels\"]": 31,
+    "[\"segmentation-models-pytorch\", \"statsmodels\"]": 4
+   },
+   "pip_versions_pinned": {
+    "false": 35
+   },
+   "determinism_block_sha256_12": {
+    "\"b50f3cdb7231\"": 35
+   },
+   "first_code_cell_sha256_12": {
+    "\"eef97b29af21\"": 30,
+    "\"2d6bba4a2216\"": 1,
+    "\"5316bd3c1103\"": 1,
+    "\"3dfc4495a66f\"": 1,
+    "\"8805311929f7\"": 1,
+    "\"fd9c98ec389c\"": 1
+   }
+  },
+  "throughput_proxies_hardware_not_recorded": {
+   "S1_train_s_per_batch_all": {
+    "n": 35,
+    "min": 2.05,
+    "median": 2.39,
+    "max": 2.756,
+    "max_over_min": 1.344
+   },
+   "S1_train_s_per_batch_by_config": {
+    "SW1": {
+     "n": 31,
+     "min": 2.315,
+     "median": 2.41,
+     "max": 2.756,
+     "max_over_min": 1.19
+    },
+    "SW2": {
+     "n": 4,
+     "min": 2.05,
+     "median": 2.12,
+     "max": 2.155,
+     "max_over_min": 1.051
+    }
+   },
+   "S1_train_s_per_batch_by_regime_runs29": {
+    "early": {
+     "n": 13,
+     "min": 2.345,
+     "median": 2.458,
+     "max": 2.756,
+     "max_over_min": 1.175
+    },
+    "late": {
+     "n": 16,
+     "min": 2.315,
+     "median": 2.4025,
+     "max": 2.585,
+     "max_over_min": 1.117
+    }
+   },
+   "training_cell_s_per_epoch_all": {
+    "n": 35,
+    "min": 118.0,
+    "median": 136.1,
+    "max": 156.4,
+    "max_over_min": 1.325
+   },
+   "training_cell_s_per_epoch_by_config": {
+    "SW1": {
+     "n": 31,
+     "min": 126.4,
+     "median": 137.0,
+     "max": 156.4,
+     "max_over_min": 1.237
+    },
+    "SW2": {
+     "n": 4,
+     "min": 118.0,
+     "median": 125.6,
+     "max": 129.8,
+     "max_over_min": 1.1
+    }
+   },
+   "sorted_S1_train_s_per_batch": [
+    [
+     "audit-entrainement-run3.ipynb",
+     "SW2",
+     2.05
+    ],
+    [
+     "audit-entrainement-run4.ipynb",
+     "SW2",
+     2.099
+    ],
+    [
+     "audit-uclm-fix-run6-reentrainement.ipynb",
+     "SW2",
+     2.141
+    ],
+    [
+     "audit-entrainement-run5.ipynb",
+     "SW2",
+     2.155
+    ],
+    [
+     "run-external-v4__1_.ipynb",
+     "SW1",
+     2.315
+    ],
+    [
+     "run-seed44-1 (1).ipynb",
+     "SW1",
+     2.325
+    ],
+    [
+     "run-validation-externe-finale__2_.ipynb",
+     "SW1",
+     2.344
+    ],
+    [
+     "run-ablation-a5-final-1 (2).ipynb",
+     "SW1",
+     2.345
+    ],
+    [
+     "run-baseline-deeplabv3p__1_.ipynb",
+     "SW1",
+     2.357
+    ],
+    [
+     "run-ablation-session2__1_.ipynb",
+     "SW1",
+     2.364
+    ],
+    [
+     "aaaaa5 (1).ipynb",
+     "SW1",
+     2.365
+    ],
+    [
+     "run-ablation-a1bis1 (1).ipynb",
+     "SW1",
+     2.367
+    ],
+    [
+     "run-test-strate__2_.ipynb",
+     "SW1",
+     2.37
+    ],
+    [
+     "run-ablation-session4__1_.ipynb",
+     "SW1",
+     2.377
+    ],
+    [
+     "run-ablation-session4-4 (1).ipynb",
+     "SW1",
+     2.378
+    ],
+    [
+     "run-baseline-unet__1_.ipynb",
+     "SW1",
+     2.381
+    ],
+    [
+     "run-ablation-session5-4 (1).ipynb",
+     "SW1",
+     2.384
+    ],
+    [
+     "run-baseline-deeplabv3p-2 (1).ipynb",
+     "SW1",
+     2.39
+    ],
+    [
+     "run-ablation-session3__2_.ipynb",
+     "SW1",
+     2.404
+    ],
+    [
+     "run-seed43__2_.ipynb",
+     "SW1",
+     2.41
+    ],
+    [
+     "run-validation-externe-finale__3_.ipynb",
+     "SW1",
+     2.415
+    ],
+    [
+     "run-baseline-unetpp-2 (1).ipynb",
+     "SW1",
+     2.417
+    ],
+    [
+     "run-ablation-a5__1_.ipynb",
+     "SW1",
+     2.44
+    ],
+    [
+     "aaaaa6 (1).ipynb",
+     "SW1",
+     2.448
+    ],
+    [
+     "run-external-v5-q1-final (1).ipynb",
+     "SW1",
+     2.448
+    ],
+    [
+     "run-external-selectif__1_.ipynb",
+     "SW1",
+     2.458
+    ],
+    [
+     "run-external__3_.ipynb",
+     "SW1",
+     2.461
+    ],
+    [
+     "run-external-v3__1_.ipynb",
+     "SW1",
+     2.467
+    ],
+    [
+     "run-ablation-session5__1_.ipynb",
+     "SW1",
+     2.467
+    ],
+    [
+     "run-external-v32-with-validation (1).ipynb",
+     "SW1",
+     2.475
+    ],
+    [
+     "run-ablation-a0bis__1_.ipynb",
+     "SW1",
+     2.514
+    ],
+    [
+     "run-ablation-session1__1_.ipynb",
+     "SW1",
+     2.517
+    ],
+    [
+     "run-ablation__1_.ipynb",
+     "SW1",
+     2.585
+    ],
+    [
+     "evimamba-seg-v55-complet__1_.ipynb",
+     "SW1",
+     2.618
+    ],
+    [
+     "run-ablation-a6__1_.ipynb",
+     "SW1",
+     2.756
+    ]
+   ],
+   "regime_vs_throughput_29": {
+    "S1_train_s_per_batch": {
+     "n_early": 13,
+     "n_late": 16,
+     "median_early": 2.458,
+     "median_late": 2.4025,
+     "mannwhitney_U": 124.5,
+     "p_two_sided": 0.3803377638339084
+    },
+    "training_cell_s_per_epoch": {
+     "n_early": 13,
+     "n_late": 16,
+     "median_early": 134.4,
+     "median_late": 137.35,
+     "mannwhitney_U": 85.0,
+     "p_two_sided": 0.4169760722782756
+    },
+    "spearman_S1_train_s_per_batch_vs_stop_epoch_29": {
+     "rho": 0.07758862364745747,
+     "p": 0.6891178950489926
+    },
+    "run_start_date_range_by_regime_29": {
+     "early": [
+      "2026-08-09",
+      "2026-09-04"
+     ],
+     "late": [
+      "2026-08-09",
+      "2026-09-01"
+     ]
+    }
+   }
+  },
+  "notes": [
+   "Sources scanned: notebook metadata, cell execution metadata, all outputs (stream stdout/stderr, error tracebacks, execute_result/display_data text/plain) and code-cell sources (read only).",
+   "The code writes torch, numpy, smp and cv2 versions (no CUDA, cuDNN or GPU field) to provenance_<RUN>.json on the Kaggle disk (code_settings.provenance_versions_dict); that file is not printed and is not in the repository.",
+   "AMP dtype is chosen at run time as bfloat16 if torch.cuda.is_bf16_supported() else float16 (see AMP_DTYPE in code_settings); the printed dtype is not a GPU identifier.",
+   "warnings.filterwarnings('ignore') runs before set_seed() in all 35 notebooks; torch's warn_only nondeterminism warnings are emitted through Python's warnings module and would be suppressed by this filter, so their absence from the outputs is not evidence of deterministic execution.",
+   "language_info.version is notebook metadata, not a runtime print: run-validation-externe-finale__2_ says 3.11 while its traceback paths show python3.12 (python_metadata_vs_traceback_conflicts).",
+   "hf_hub_warning / safetensors lines differ between runs (weight download messages); they are log artifacts, not version differences, and are kept only in the fine grouping.",
+   "pip installs are unpinned (pip_install_args), so smp/statsmodels/mamba-ssm versions are whatever pip resolved on the run date.",
+   "S1 profile and training-cell seconds per epoch are throughput proxies only (they also depend on the stop epoch, validation TTA and Kaggle load); they do not identify the GPU model."
+  ]
+ },
+ "runs": [
+  {
+   "notebook": "run-ablation-session2__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 127,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.183,
+      "s_per_epoch": 10.1
+     },
+     "train": {
+      "s_per_batch": 2.364,
+      "s_per_epoch": 130.0
+     },
+     "val1": {
+      "s_per_batch": 0.484,
+      "s_per_epoch": 6.3
+     },
+     "val4": {
+      "s_per_batch": 1.571,
+      "s_per_epoch": 20.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-15T06:52:46.595632",
+    "last_cell_end": "2026-08-15T12:18:09.154888",
+    "notebook_wallclock_h": 5.423,
+    "training_cell_index": 9,
+    "training_cell_seconds": 17279.8,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 136.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-external-v3__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v54_external_resnet34_384_s42",
+   "stop_epoch": 174,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.00 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.199,
+      "s_per_epoch": 11.0
+     },
+     "train": {
+      "s_per_batch": 2.467,
+      "s_per_epoch": 135.7
+     },
+     "val1": {
+      "s_per_batch": 0.486,
+      "s_per_epoch": 6.3
+     },
+     "val4": {
+      "s_per_batch": 1.622,
+      "s_per_epoch": 21.1
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-09T12:06:58.903719",
+    "last_cell_end": "2026-08-09T18:57:55.010681",
+    "notebook_wallclock_h": 6.849,
+    "training_cell_index": 9,
+    "training_cell_seconds": 23695.3,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 136.2
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-validation-externe-finale__2_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v59_external_resnet34_384_s42",
+   "stop_epoch": 111,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.11",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": [
+     "3.12"
+    ],
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10,
+     "error": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 1,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.171,
+      "s_per_epoch": 9.4
+     },
+     "train": {
+      "s_per_batch": 2.344,
+      "s_per_epoch": 128.9
+     },
+     "val1": {
+      "s_per_batch": 0.456,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.554,
+      "s_per_epoch": 20.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-13T06:09:24.568488",
+    "last_cell_end": "2026-08-13T10:50:10.413702",
+    "notebook_wallclock_h": 4.679,
+    "training_cell_index": 9,
+    "training_cell_seconds": 14193.6,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 127.9
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F2"
+  },
+  {
+   "notebook": "run-ablation-session5-4 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 149,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 8,
+    "output_channels": {
+     "stream:stdout": 29,
+     "display_data": 7,
+     "stream:stderr": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.17,
+      "s_per_epoch": 9.3
+     },
+     "train": {
+      "s_per_batch": 2.384,
+      "s_per_epoch": 131.1
+     },
+     "val1": {
+      "s_per_batch": 0.457,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.613,
+      "s_per_epoch": 21.0
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-17T21:06:40.344497",
+    "last_cell_end": "2026-08-18T03:22:58.883276",
+    "notebook_wallclock_h": 6.272,
+    "training_cell_index": 9,
+    "training_cell_seconds": 20423.7,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 137.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-a5__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 129,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 6,
+    "output_channels": {
+     "stream:stdout": 23,
+     "stream:stderr": 1,
+     "display_data": 4
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.19,
+      "s_per_epoch": 10.4
+     },
+     "train": {
+      "s_per_batch": 2.44,
+      "s_per_epoch": 134.2
+     },
+     "val1": {
+      "s_per_batch": 0.472,
+      "s_per_epoch": 6.1
+     },
+     "val4": {
+      "s_per_batch": 1.643,
+      "s_per_epoch": 21.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-22T06:42:26.768978",
+    "last_cell_end": "2026-08-22T11:46:17.062497",
+    "notebook_wallclock_h": 5.064,
+    "training_cell_index": 9,
+    "training_cell_seconds": 17302.1,
+    "n_cells_timed": 19,
+    "training_cell_seconds_per_stop_epoch": 134.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-external-v4__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v56_external_resnet34_384_s42",
+   "stop_epoch": 105,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": false,
+    "safetensors_download_line": false,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": [
+     "3.12"
+    ],
+    "kaggle_path_lines": 2,
+    "output_channels": {
+     "stream:stdout": 27,
+     "display_data": 5,
+     "error": 1
+    },
+    "n_stderr_lines": 0,
+    "n_error_outputs": 1,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.231,
+      "s_per_epoch": 12.7
+     },
+     "train": {
+      "s_per_batch": 2.315,
+      "s_per_epoch": 127.3
+     },
+     "val1": {
+      "s_per_batch": 0.498,
+      "s_per_epoch": 6.5
+     },
+     "val4": {
+      "s_per_batch": 1.718,
+      "s_per_epoch": 22.3
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-10T15:27:36.033493",
+    "last_cell_end": "2026-08-10T19:39:04.484801",
+    "notebook_wallclock_h": 4.191,
+    "training_cell_index": 9,
+    "training_cell_seconds": 13537.9,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 128.9
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F3"
+  },
+  {
+   "notebook": "run-baseline-unet__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v60_main_resnet34_384_s42",
+   "stop_epoch": 114,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 12,
+    "output_channels": {
+     "stream:stdout": 39,
+     "stream:stderr": 1,
+     "display_data": 9
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.207,
+      "s_per_epoch": 11.4
+     },
+     "train": {
+      "s_per_batch": 2.381,
+      "s_per_epoch": 131.0
+     },
+     "val1": {
+      "s_per_batch": 0.462,
+      "s_per_epoch": 6.0
+     },
+     "val4": {
+      "s_per_batch": 1.554,
+      "s_per_epoch": 20.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-14T06:47:17.532071",
+    "last_cell_end": "2026-08-14T13:59:17.435014",
+    "notebook_wallclock_h": 7.2,
+    "training_cell_index": 9,
+    "training_cell_seconds": 14869.9,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 130.4
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_external_resnet34_384_s42",
+   "stop_epoch": 180,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.188,
+      "s_per_epoch": 10.3
+     },
+     "train": {
+      "s_per_batch": 2.585,
+      "s_per_epoch": 142.2
+     },
+     "val1": {
+      "s_per_batch": 0.525,
+      "s_per_epoch": 6.8
+     },
+     "val4": {
+      "s_per_batch": 1.808,
+      "s_per_epoch": 23.5
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-14T06:49:39.229627",
+    "last_cell_end": "2026-08-14T15:24:06.070621",
+    "notebook_wallclock_h": 8.574,
+    "training_cell_index": 9,
+    "training_cell_seconds": 25644.9,
+    "n_cells_timed": 25,
+    "training_cell_seconds_per_stop_epoch": 142.5
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "aaaaa6 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 116,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 8,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.173,
+      "s_per_epoch": 9.5
+     },
+     "train": {
+      "s_per_batch": 2.448,
+      "s_per_epoch": 134.6
+     },
+     "val1": {
+      "s_per_batch": 0.483,
+      "s_per_epoch": 6.3
+     },
+     "val4": {
+      "s_per_batch": 1.685,
+      "s_per_epoch": 21.9
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-23T05:48:24.436125",
+    "last_cell_end": "2026-08-23T10:57:25.561554",
+    "notebook_wallclock_h": 5.15,
+    "training_cell_index": 9,
+    "training_cell_seconds": 16269.7,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 140.3
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-test-strate__2_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 123,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 3,
+    "output_channels": {
+     "stream:stdout": 22,
+     "display_data": 6,
+     "stream:stderr": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.176,
+      "s_per_epoch": 9.7
+     },
+     "train": {
+      "s_per_batch": 2.37,
+      "s_per_epoch": 130.4
+     },
+     "val1": {
+      "s_per_batch": 0.456,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.597,
+      "s_per_epoch": 20.8
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-09-01T04:38:28.359493",
+    "last_cell_end": "2026-09-01T09:29:01.843484",
+    "notebook_wallclock_h": 4.843,
+    "training_cell_index": 10,
+    "training_cell_seconds": 16921.2,
+    "n_cells_timed": 20,
+    "training_cell_seconds_per_stop_epoch": 137.6
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": null,
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "2d6bba4a2216"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-baseline-unetpp-2 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 168,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 10,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.187,
+      "s_per_epoch": 10.3
+     },
+     "train": {
+      "s_per_batch": 2.417,
+      "s_per_epoch": 133.0
+     },
+     "val1": {
+      "s_per_batch": 0.475,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.673,
+      "s_per_epoch": 21.8
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-17T21:05:52.920228",
+    "last_cell_end": "2026-08-18T07:33:01.928379",
+    "notebook_wallclock_h": 10.453,
+    "training_cell_index": 9,
+    "training_cell_seconds": 24159.5,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 143.8
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-a1bis1 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 117,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": false,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 11,
+    "output_channels": {
+     "stream:stdout": 37,
+     "display_data": 9
+    },
+    "n_stderr_lines": 0,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.176,
+      "s_per_epoch": 9.7
+     },
+     "train": {
+      "s_per_batch": 2.367,
+      "s_per_epoch": 130.2
+     },
+     "val1": {
+      "s_per_batch": 0.452,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.556,
+      "s_per_epoch": 20.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-22T06:46:39.989775",
+    "last_cell_end": "2026-08-22T15:59:34.254168",
+    "notebook_wallclock_h": 9.215,
+    "training_cell_index": 9,
+    "training_cell_seconds": 16115.3,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 137.7
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F4"
+  },
+  {
+   "notebook": "run-baseline-deeplabv3p-2 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 164,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": false,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 10,
+    "output_channels": {
+     "stream:stdout": 38,
+     "display_data": 10
+    },
+    "n_stderr_lines": 0,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.178,
+      "s_per_epoch": 9.8
+     },
+     "train": {
+      "s_per_batch": 2.39,
+      "s_per_epoch": 131.5
+     },
+     "val1": {
+      "s_per_batch": 0.457,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.587,
+      "s_per_epoch": 20.6
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-17T21:11:12.724042",
+    "last_cell_end": "2026-08-18T04:59:06.189178",
+    "notebook_wallclock_h": 7.798,
+    "training_cell_index": 9,
+    "training_cell_seconds": 22563.7,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 137.6
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F4"
+  },
+  {
+   "notebook": "run-ablation-session5__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 96,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.179,
+      "s_per_epoch": 9.9
+     },
+     "train": {
+      "s_per_batch": 2.467,
+      "s_per_epoch": 135.7
+     },
+     "val1": {
+      "s_per_batch": 0.477,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.625,
+      "s_per_epoch": 21.1
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-16T07:06:08.848512",
+    "last_cell_end": "2026-08-16T11:17:20.849133",
+    "notebook_wallclock_h": 4.187,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12900.5,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 134.4
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-validation-externe-finale__3_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v59_external_resnet34_384_s42",
+   "stop_epoch": 114,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": [
+     "3.12"
+    ],
+    "kaggle_path_lines": 5,
+    "output_channels": {
+     "stream:stdout": 28,
+     "stream:stderr": 1,
+     "display_data": 7,
+     "error": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 1,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.182,
+      "s_per_epoch": 10.0
+     },
+     "train": {
+      "s_per_batch": 2.415,
+      "s_per_epoch": 132.8
+     },
+     "val1": {
+      "s_per_batch": 0.473,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.639,
+      "s_per_epoch": 21.3
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-13T05:57:03.518201",
+    "last_cell_end": "2026-08-13T10:48:26.895771",
+    "notebook_wallclock_h": 4.856,
+    "training_cell_index": 9,
+    "training_cell_seconds": 15746.6,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 138.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F5"
+  },
+  {
+   "notebook": "run-ablation-a5-final-1 (2).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 91,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "name": "python3",
+     "display_name": "Python 3",
+     "language": "python"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 12,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.169,
+      "s_per_epoch": 9.3
+     },
+     "train": {
+      "s_per_batch": 2.345,
+      "s_per_epoch": 129.0
+     },
+     "val1": {
+      "s_per_batch": 0.454,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.546,
+      "s_per_epoch": 20.1
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-09-04T22:40:57.805200",
+    "last_cell_end": "2026-09-05T06:57:34.834108",
+    "notebook_wallclock_h": 8.277,
+    "training_cell_index": 10,
+    "training_cell_seconds": 11677.0,
+    "n_cells_timed": 34,
+    "training_cell_seconds_per_stop_epoch": 128.3
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-baseline-deeplabv3p__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 91,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 10,
+    "output_channels": {
+     "stream:stdout": 38,
+     "display_data": 10,
+     "stream:stderr": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.191,
+      "s_per_epoch": 10.5
+     },
+     "train": {
+      "s_per_batch": 2.357,
+      "s_per_epoch": 129.6
+     },
+     "val1": {
+      "s_per_batch": 0.457,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.568,
+      "s_per_epoch": 20.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-15T06:47:21.013301",
+    "last_cell_end": "2026-08-15T11:35:42.288515",
+    "notebook_wallclock_h": 4.806,
+    "training_cell_index": 9,
+    "training_cell_seconds": 11923.7,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 131.0
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-a0bis__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 91,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 11,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 1,
+     "display_data": 9
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.187,
+      "s_per_epoch": 10.3
+     },
+     "train": {
+      "s_per_batch": 2.514,
+      "s_per_epoch": 138.3
+     },
+     "val1": {
+      "s_per_batch": 0.484,
+      "s_per_epoch": 6.3
+     },
+     "val4": {
+      "s_per_batch": 1.686,
+      "s_per_epoch": 21.9
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-22T06:45:02.993937",
+    "last_cell_end": "2026-08-22T14:54:44.970480",
+    "notebook_wallclock_h": 8.162,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12853.7,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 141.2
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "evimamba-seg-v55-complet__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v56_main_resnet34_384_s42",
+   "stop_epoch": 93,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 6,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.273,
+      "s_per_epoch": 15.0
+     },
+     "train": {
+      "s_per_batch": 2.618,
+      "s_per_epoch": 144.0
+     },
+     "val1": {
+      "s_per_batch": 0.524,
+      "s_per_epoch": 6.8
+     },
+     "val4": {
+      "s_per_batch": 1.839,
+      "s_per_epoch": 23.9
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-10T15:13:44.239387",
+    "last_cell_end": "2026-08-10T19:02:34.980905",
+    "notebook_wallclock_h": 3.814,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12742.7,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 137.0
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-session4-4 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 88,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 11,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.193,
+      "s_per_epoch": 10.6
+     },
+     "train": {
+      "s_per_batch": 2.378,
+      "s_per_epoch": 130.8
+     },
+     "val1": {
+      "s_per_batch": 0.475,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.596,
+      "s_per_epoch": 20.7
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-17T21:05:13.406334",
+    "last_cell_end": "2026-08-18T07:45:14.700852",
+    "notebook_wallclock_h": 10.667,
+    "training_cell_index": 9,
+    "training_cell_seconds": 11720.9,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 133.2
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-session1__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 123,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (5 repetitions)      :  1.52 pt",
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 10,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 1,
+     "display_data": 9
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.185,
+      "s_per_epoch": 10.2
+     },
+     "train": {
+      "s_per_batch": 2.517,
+      "s_per_epoch": 138.4
+     },
+     "val1": {
+      "s_per_batch": 0.495,
+      "s_per_epoch": 6.4
+     },
+     "val4": {
+      "s_per_batch": 1.739,
+      "s_per_epoch": 22.6
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-15T06:49:31.483807",
+    "last_cell_end": "2026-08-15T15:00:09.338812",
+    "notebook_wallclock_h": 8.177,
+    "training_cell_index": 9,
+    "training_cell_seconds": 17524.5,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 142.5
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-a6__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 98,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 8,
+    "output_channels": {
+     "stream:stdout": 28,
+     "stream:stderr": 1,
+     "display_data": 6
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.205,
+      "s_per_epoch": 11.3
+     },
+     "train": {
+      "s_per_batch": 2.756,
+      "s_per_epoch": 151.6
+     },
+     "val1": {
+      "s_per_batch": 0.583,
+      "s_per_epoch": 7.6
+     },
+     "val4": {
+      "s_per_batch": 2.103,
+      "s_per_epoch": 27.3
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-22T06:42:18.838970",
+    "last_cell_end": "2026-08-22T12:27:13.208262",
+    "notebook_wallclock_h": 5.748,
+    "training_cell_index": 9,
+    "training_cell_seconds": 15328.9,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 156.4
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-session3__2_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 93,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.196,
+      "s_per_epoch": 10.8
+     },
+     "train": {
+      "s_per_batch": 2.404,
+      "s_per_epoch": 132.2
+     },
+     "val1": {
+      "s_per_batch": 0.468,
+      "s_per_epoch": 6.1
+     },
+     "val4": {
+      "s_per_batch": 1.555,
+      "s_per_epoch": 20.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-16T06:42:41.600213",
+    "last_cell_end": "2026-08-16T10:35:12.473542",
+    "notebook_wallclock_h": 3.875,
+    "training_cell_index": 9,
+    "training_cell_seconds": 11755.7,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 126.4
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "aaaaa5 (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 92,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 8,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.184,
+      "s_per_epoch": 10.1
+     },
+     "train": {
+      "s_per_batch": 2.365,
+      "s_per_epoch": 130.0
+     },
+     "val1": {
+      "s_per_batch": 0.449,
+      "s_per_epoch": 5.8
+     },
+     "val4": {
+      "s_per_batch": 1.558,
+      "s_per_epoch": 20.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-23T05:47:19.936497",
+    "last_cell_end": "2026-08-23T09:36:50.511980",
+    "notebook_wallclock_h": 3.825,
+    "training_cell_index": 9,
+    "training_cell_seconds": 11698.8,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 127.2
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-ablation-session4__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 91,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 29,
+     "display_data": 7,
+     "stream:stderr": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.169,
+      "s_per_epoch": 9.3
+     },
+     "train": {
+      "s_per_batch": 2.377,
+      "s_per_epoch": 130.8
+     },
+     "val1": {
+      "s_per_batch": 0.468,
+      "s_per_epoch": 6.1
+     },
+     "val4": {
+      "s_per_batch": 1.609,
+      "s_per_epoch": 20.9
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-16T06:46:34.665471",
+    "last_cell_end": "2026-08-16T10:52:45.402064",
+    "notebook_wallclock_h": 4.103,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12510.5,
+    "n_cells_timed": 24,
+    "training_cell_seconds_per_stop_epoch": 137.5
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-external-selectif__1_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v62_external_resnet34_384_s42",
+   "stop_epoch": 90,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.24 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 11,
+    "output_channels": {
+     "stream:stdout": 35,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.182,
+      "s_per_epoch": 10.0
+     },
+     "train": {
+      "s_per_batch": 2.458,
+      "s_per_epoch": 135.2
+     },
+     "val1": {
+      "s_per_batch": 0.474,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.656,
+      "s_per_epoch": 21.5
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-14T06:29:57.491932",
+    "last_cell_end": "2026-08-14T11:20:25.526791",
+    "notebook_wallclock_h": 4.841,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12067.5,
+    "n_cells_timed": 30,
+    "training_cell_seconds_per_stop_epoch": 134.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-external__3_.ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v51_external_resnet34_384_s42",
+   "stop_epoch": 92,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.11",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.00 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.194,
+      "s_per_epoch": 10.7
+     },
+     "train": {
+      "s_per_batch": 2.461,
+      "s_per_epoch": 135.4
+     },
+     "val1": {
+      "s_per_batch": 0.481,
+      "s_per_epoch": 6.2
+     },
+     "val4": {
+      "s_per_batch": 1.63,
+      "s_per_epoch": 21.2
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-09T06:40:55.996197",
+    "last_cell_end": "2026-08-09T10:33:53.128175",
+    "notebook_wallclock_h": 3.883,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12980.3,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 141.1
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F6"
+  },
+  {
+   "notebook": "run-external-v32-with-validation (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v51_external_resnet34_384_s42",
+   "stop_epoch": 91,
+   "regime": "early",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.00 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 13,
+    "output_channels": {
+     "stream:stdout": 38,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.188,
+      "s_per_epoch": 10.3
+     },
+     "train": {
+      "s_per_batch": 2.475,
+      "s_per_epoch": 136.1
+     },
+     "val1": {
+      "s_per_batch": 0.492,
+      "s_per_epoch": 6.4
+     },
+     "val4": {
+      "s_per_batch": 1.695,
+      "s_per_epoch": 22.0
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-10T15:15:00.164634",
+    "last_cell_end": "2026-08-10T19:01:03.002802",
+    "notebook_wallclock_h": 3.767,
+    "training_cell_index": 9,
+    "training_cell_seconds": 12528.8,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 137.7
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "run-external-v5-q1-final (1).ipynb",
+   "group": "runs29",
+   "tag": "same_seed_29",
+   "run_name": "v56_main_resnet34_384_s42",
+   "stop_epoch": 104,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 3,
+    "output_channels": {
+     "stream:stdout": 29,
+     "stream:stderr": 1,
+     "display_data": 7
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.199,
+      "s_per_epoch": 10.9
+     },
+     "train": {
+      "s_per_batch": 2.448,
+      "s_per_epoch": 134.6
+     },
+     "val1": {
+      "s_per_batch": 0.493,
+      "s_per_epoch": 6.4
+     },
+     "val4": {
+      "s_per_batch": 1.647,
+      "s_per_epoch": 21.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-13T05:55:38.849794",
+    "last_cell_end": "2026-08-13T13:28:59.656773",
+    "notebook_wallclock_h": 7.556,
+    "training_cell_index": 9,
+    "training_cell_seconds": 13650.4,
+    "n_cells_timed": 33,
+    "training_cell_seconds_per_stop_epoch": 131.3
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F1"
+  },
+  {
+   "notebook": "audit-entrainement-run3.ipynb",
+   "group": "extra",
+   "tag": "recent_env",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 162,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.13.16",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.6.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "mamba_ssm": "2.3.2.post1",
+    "versions_line": "smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [
+     {
+      "package": "causal_conv1d",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "1.7.0"
+     },
+     {
+      "package": "mamba_ssm",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "2.3.2.post1"
+     }
+    ],
+    "mamba_ssm_compiled_from_source_line": [
+     "Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...",
+     "compilation : OK"
+    ],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 19,
+    "output_channels": {
+     "stream:stdout": 36,
+     "display_data": 8,
+     "stream:stderr": 1
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.185,
+      "s_per_epoch": 10.2
+     },
+     "train": {
+      "s_per_batch": 2.05,
+      "s_per_epoch": 112.8
+     },
+     "val1": {
+      "s_per_batch": 0.853,
+      "s_per_epoch": 11.1
+     },
+     "val4": {
+      "s_per_batch": 3.14,
+      "s_per_epoch": 40.8
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-11-10T05:47:09.948233",
+    "last_cell_end": "2026-11-10T14:00:30.232431",
+    "notebook_wallclock_h": 8.222,
+    "training_cell_index": 11,
+    "training_cell_seconds": 19110.9,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 118.0
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": null,
+    "pip_install_args": [
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "5316bd3c1103"
+   },
+   "config_id": "SW2",
+   "fine_config_id": "F7"
+  },
+  {
+   "notebook": "audit-entrainement-run4.ipynb",
+   "group": "extra",
+   "tag": "recent_env",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 124,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.13.16",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.6.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "mamba_ssm": "2.3.2.post1",
+    "versions_line": "smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [
+     {
+      "package": "causal_conv1d",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "1.7.0"
+     },
+     {
+      "package": "mamba_ssm",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "2.3.2.post1"
+     }
+    ],
+    "mamba_ssm_compiled_from_source_line": [
+     "Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...",
+     "compilation : OK"
+    ],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 18,
+    "output_channels": {
+     "stream:stdout": 35,
+     "stream:stderr": 1,
+     "display_data": 8
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.189,
+      "s_per_epoch": 10.4
+     },
+     "train": {
+      "s_per_batch": 2.099,
+      "s_per_epoch": 115.4
+     },
+     "val1": {
+      "s_per_batch": 0.866,
+      "s_per_epoch": 11.3
+     },
+     "val4": {
+      "s_per_batch": 3.187,
+      "s_per_epoch": 41.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-11-10T05:47:14.219046",
+    "last_cell_end": "2026-11-10T13:02:36.549577",
+    "notebook_wallclock_h": 7.256,
+    "training_cell_index": 11,
+    "training_cell_seconds": 15159.5,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 122.3
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": null,
+    "pip_install_args": [
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "3dfc4495a66f"
+   },
+   "config_id": "SW2",
+   "fine_config_id": "F7"
+  },
+  {
+   "notebook": "audit-entrainement-run5.ipynb",
+   "group": "extra",
+   "tag": "recent_env",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 167,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.13.16",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.6.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "mamba_ssm": "2.3.2.post1",
+    "versions_line": "smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [
+     {
+      "package": "causal_conv1d",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "1.7.0"
+     },
+     {
+      "package": "mamba_ssm",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "2.3.2.post1"
+     }
+    ],
+    "mamba_ssm_compiled_from_source_line": [
+     "Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...",
+     "compilation : OK"
+    ],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 57,
+    "output_channels": {
+     "stream:stdout": 54,
+     "stream:stderr": 20,
+     "display_data": 8
+    },
+    "n_stderr_lines": 76,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.241,
+      "s_per_epoch": 13.3
+     },
+     "train": {
+      "s_per_batch": 2.155,
+      "s_per_epoch": 118.5
+     },
+     "val1": {
+      "s_per_batch": 0.873,
+      "s_per_epoch": 11.3
+     },
+     "val4": {
+      "s_per_batch": 3.185,
+      "s_per_epoch": 41.4
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-11-11T12:27:38.987658",
+    "last_cell_end": "2026-11-11T21:43:00.929060",
+    "notebook_wallclock_h": 9.256,
+    "training_cell_index": 11,
+    "training_cell_seconds": 21677.8,
+    "n_cells_timed": 31,
+    "training_cell_seconds_per_stop_epoch": 129.8
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": null,
+    "pip_install_args": [
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "8805311929f7"
+   },
+   "config_id": "SW2",
+   "fine_config_id": "F7"
+  },
+  {
+   "notebook": "audit-uclm-fix-run6-reentrainement.ipynb",
+   "group": "extra",
+   "tag": "recent_env",
+   "run_name": "v63_main_resnet34_384_s42",
+   "stop_epoch": 180,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.13.16",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.6.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "mamba_ssm": "2.3.2.post1",
+    "versions_line": "smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [
+     {
+      "package": "causal_conv1d",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "1.7.0"
+     },
+     {
+      "package": "mamba_ssm",
+      "platform": "linux_x86_64",
+      "python_tag": "cp313",
+      "version": "2.3.2.post1"
+     }
+    ],
+    "mamba_ssm_compiled_from_source_line": [
+     "Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...",
+     "compilation : OK"
+    ],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 22,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 3,
+     "display_data": 8
+    },
+    "n_stderr_lines": 4,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.199,
+      "s_per_epoch": 11.0
+     },
+     "train": {
+      "s_per_batch": 2.141,
+      "s_per_epoch": 117.8
+     },
+     "val1": {
+      "s_per_batch": 0.881,
+      "s_per_epoch": 11.5
+     },
+     "val4": {
+      "s_per_batch": 3.297,
+      "s_per_epoch": 42.9
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-11-17T16:05:10.949482",
+    "last_cell_end": "2026-11-18T01:39:09.581957",
+    "notebook_wallclock_h": 9.566,
+    "training_cell_index": 10,
+    "training_cell_seconds": 23203.5,
+    "n_cells_timed": 31,
+    "training_cell_seconds_per_stop_epoch": 128.9
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": null,
+    "pip_install_args": [
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "fd9c98ec389c"
+   },
+   "config_id": "SW2",
+   "fine_config_id": "F7"
+  },
+  {
+   "notebook": "run-seed43__2_.ipynb",
+   "group": "extra",
+   "tag": "seed43",
+   "run_name": "v51_seed43_resnet34_384_s43",
+   "stop_epoch": 143,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.11",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.00 pt"
+    ],
+    "hf_hub_warning": true,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 37,
+     "stream:stderr": 1,
+     "display_data": 10
+    },
+    "n_stderr_lines": 1,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.199,
+      "s_per_epoch": 10.9
+     },
+     "train": {
+      "s_per_batch": 2.41,
+      "s_per_epoch": 132.5
+     },
+     "val1": {
+      "s_per_batch": 0.466,
+      "s_per_epoch": 6.1
+     },
+     "val4": {
+      "s_per_batch": 1.617,
+      "s_per_epoch": 21.0
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-09T06:43:53.380904",
+    "last_cell_end": "2026-08-09T12:26:59.895134",
+    "notebook_wallclock_h": 5.718,
+    "training_cell_index": 9,
+    "training_cell_seconds": 19621.5,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 137.2
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F6"
+  },
+  {
+   "notebook": "run-seed44-1 (1).ipynb",
+   "group": "extra",
+   "tag": "seed44",
+   "run_name": "v51_seed44_resnet34_384_s44",
+   "stop_epoch": 154,
+   "regime": "late",
+   "metadata": {
+    "metadata_keys": [
+     "kernelspec",
+     "language_info"
+    ],
+    "language_info_version": "3.12.13",
+    "language_info_name": "python",
+    "kernelspec": {
+     "display_name": "Python 3",
+     "language": "python",
+     "name": "python3"
+    },
+    "kaggle_or_accelerator_fields": null,
+    "nbformat": "4.5"
+   },
+   "outputs": {
+    "smp": "0.5.0",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "mamba_ssm": null,
+    "versions_line": "smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6",
+    "pip_install_status": [
+     "segmentation-models-pytorch: OK",
+     "statsmodels: OK",
+     "mamba-ssm: OK",
+     "mamba-ssm: OK"
+    ],
+    "device": "cuda",
+    "amp_enabled": "True",
+    "amp_dtype": "torch.bfloat16",
+    "encoder": "resnet34",
+    "img_size": 384,
+    "amp_line": "Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px",
+    "batch_line": "Batch 8 x accum 1 = 8",
+    "Z1_DETERMINISTIC_printed": [
+     "True"
+    ],
+    "Z1_partial_or_strict_lines": [],
+    "wheels_named_in_output": [],
+    "mamba_ssm_compiled_from_source_line": [],
+    "torch_lines": [],
+    "cuda_lines": [],
+    "cudnn_lines": [],
+    "gpu_lines": [],
+    "torch_cuda_build_tag_lines": [],
+    "nondeterminism_or_python_warning_lines": [],
+    "french_nondeterminism_text_lines": [
+     "non-determinisme d'entrainement (mesure) : 1.00 pt"
+    ],
+    "hf_hub_warning": false,
+    "safetensors_download_line": true,
+    "torchvision_weights_download_line": false,
+    "python_from_traceback_paths": null,
+    "kaggle_path_lines": 7,
+    "output_channels": {
+     "stream:stdout": 37,
+     "display_data": 10
+    },
+    "n_stderr_lines": 0,
+    "n_error_outputs": 0,
+    "S1_profile": {
+     "load": {
+      "s_per_batch": 0.203,
+      "s_per_epoch": 11.2
+     },
+     "train": {
+      "s_per_batch": 2.325,
+      "s_per_epoch": 127.9
+     },
+     "val1": {
+      "s_per_batch": 0.454,
+      "s_per_epoch": 5.9
+     },
+     "val4": {
+      "s_per_batch": 1.525,
+      "s_per_epoch": 19.8
+     }
+    }
+   },
+   "timing": {
+    "first_cell_start": "2026-08-09T11:29:18.245970",
+    "last_cell_end": "2026-08-09T17:20:16.747261",
+    "notebook_wallclock_h": 5.85,
+    "training_cell_index": 9,
+    "training_cell_seconds": 20143.9,
+    "n_cells_timed": 32,
+    "training_cell_seconds_per_stop_epoch": 130.8
+   },
+   "code_settings": {
+    "DETERMINISTIC": [
+     "True"
+    ],
+    "DETERMINISTIC_STRICT": [
+     "False"
+    ],
+    "use_deterministic_algorithms": [
+     "True, warn_only=not DETERMINISTIC_STRICT"
+    ],
+    "cudnn_benchmark": [
+     "False",
+     "True"
+    ],
+    "cudnn_deterministic": [
+     "True"
+    ],
+    "CUBLAS_WORKSPACE_CONFIG": [
+     ":4096:8"
+    ],
+    "filterwarnings_ignore": 1,
+    "AMP_DTYPE": [
+     "torch.bfloat16 if (DEVICE.type == \"cuda\" and torch.cuda.is_bf16_supported()) else torch.float16"
+    ],
+    "USE_AMP": [
+     "True",
+     "USE_AMP and DEVICE.type == \"cuda\""
+    ],
+    "USE_CHANNELS_LAST": [
+     "True"
+    ],
+    "FAST_VAL_TTA": [
+     "True"
+    ],
+    "NW": [
+     "(NW_OVERRIDE if NW_OVERRIDE is not None else 2) if DEVICE.type == \"cuda\" else 0"
+    ],
+    "NW_OVERRIDE": [
+     "None"
+    ],
+    "pip_install": [
+     "\"segmentation-models-pytorch\"",
+     "\"statsmodels\"",
+     "\"mamba-ssm\", \"causal-conv1d\", \"--no-build-isolation\""
+    ],
+    "SEED": [
+     "_CFG.pop(\"SEED\", 42)"
+    ],
+    "provenance_versions_dict": [
+     "\"torch\": torch.__version__, \"numpy\": np.__version__,\n                 \"smp\": smp.__version__, \"cv2\": cv2.__version__"
+    ],
+    "pip_install_args": [
+     "--no-build-isolation",
+     "causal-conv1d",
+     "mamba-ssm",
+     "segmentation-models-pytorch",
+     "statsmodels"
+    ],
+    "pip_versions_pinned": false,
+    "determinism_block_sha256_12": "b50f3cdb7231",
+    "filterwarnings_ignore_before_set_seed": true,
+    "first_code_cell_sha256_12": "eef97b29af21"
+   },
+   "config_id": "SW1",
+   "fine_config_id": "F4"
+  }
+ ]
+}

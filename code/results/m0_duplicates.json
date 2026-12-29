@@ -1,0 +1,28 @@
+{
+ "n_images": 647,
+ "n_groups": 508,
+ "groups_ge2": 118,
+ "images_in_groups_ge2": 257,
+ "redundant_images": 139,
+ "ref_pairs_listed_lesion": 178,
+ "ref_pairs_closure": 195,
+ "our_pairs": 163,
+ "true_positive_pairs": 163,
+ "precision": 1.0,
+ "precision_ci": [
+  0.9769753941984973,
+  1.0
+ ],
+ "recall": 0.8358974358974359,
+ "recall_ci": [
+  0.7775219217258492,
+  0.8812944075092407
+ ],
+ "test_categories": {
+  "jumelle_concordante": 22,
+  "propre": 68,
+  "masque_contradictoire": 3,
+  "masque_partiel": 6,
+  "conflit_etiquette": 2
+ }
+}
