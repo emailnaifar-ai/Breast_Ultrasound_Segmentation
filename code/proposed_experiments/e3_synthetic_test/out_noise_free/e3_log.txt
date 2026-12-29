@@ -1,0 +1,7 @@
+E3: 3 runs, 40 images (20 validation + 20 test), alpha=0.1, 50 partitions, seed 20261204
+  [a] run 1/3 synth_run1: lambda(orig, 0.02 grid) = 0.160  FNR test = 0.0277  (0.1 s)
+  [a] run 2/3 synth_run2: lambda(orig, 0.02 grid) = 0.100  FNR test = 0.0302  (0.1 s)
+  [a] run 3/3 synth_run3: lambda(orig, 0.02 grid) = 0.140  FNR test = 0.0260  (0.1 s)
+  [b] pair synth_run1 / synth_run2: Spearman(ROI) 1.000  iso R2 1.000 vs identity 0.915  Dice matched 1.000 vs same-thr 0.944  (0.1 s)
+  [b] pair synth_run1 / synth_run3: Spearman(ROI) 1.000  iso R2 1.000 vs identity 0.613  Dice matched 1.000 vs same-thr 0.962  (0.1 s)
+  [b] pair synth_run2 / synth_run3: Spearman(ROI) 1.000  iso R2 0.999 vs identity -0.185  Dice matched 1.000 vs same-thr 0.885  (0.1 s)
