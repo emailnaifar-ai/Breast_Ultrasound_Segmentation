@@ -1,0 +1,105 @@
+﻿  [E3] maps -> probmaps_v63_es_s42_r1_resnet34_384_s42__patience.npz (0.2 MB)
+  [E1] patience                 stop=98 ckpt=68 Dice=88.50  ECE_cal=0.1646  lambda=0.28  FNR=0.0577  area=14.39%
+  [E3] maps -> probmaps_v63_es_s42_r1_resnet34_384_s42__fixed180.npz (0.2 MB)
+  [E1] fixed180                 stop=180 ckpt=68 Dice=88.47  ECE_cal=0.1552  lambda=0.26  FNR=0.0574  area=14.40%
+  [E3] maps -> probmaps_v63_es_s42_r1_resnet34_384_s42__reset_at_phase_boundary.npz (0.2 MB)
+  [E1] reset_at_phase_boundary  stop=121 ckpt=68 Dice=88.48  ECE_cal=0.1558  lambda=0.40  FNR=0.0565  area=14.45%
+  [E3] maps -> probmaps_v63_es_s42_r1_resnet34_384_s42__min_one_phase3_cycle.npz (0.2 MB)
+  [E1] min_one_phase3_cycle     stop=130 ckpt=68 Dice=88.48  ECE_cal=0.1545  lambda=0.40  FNR=0.0565  area=14.45%
+  [E1] -> e1_rows_v63_es_s42_r1_resnet34_384_s42.json (4 rules)
+{
+ "stop_epochs": {
+  "patience": 98,
+  "fixed180": 180,
+  "reset_at_phase_boundary": 121,
+  "min_one_phase3_cycle": 130
+ },
+ "snapshot_best_seg_content": {
+  "patience": "best_seg record 61",
+  "fixed180": "best_seg record 61",
+  "reset_at_phase_boundary": "best_seg record 61",
+  "min_one_phase3_cycle": "best_seg record 61"
+ },
+ "rows": [
+  {
+   "rule": "patience",
+   "stop_epoch": 98,
+   "seg_ckpt_epoch": 68,
+   "seg_ckpt_key": "best_seg",
+   "seg_head": "sigmoid",
+   "seg_threshold": 0.4,
+   "temperature": 0.05,
+   "dice": 88.50380077388972,
+   "ece_cal": 0.16457557580150667,
+   "crc_lambda": 0.28,
+   "crc_fnr": 0.0577021678481953,
+   "crc_area_pct": 14.393446180555555
+  },
+  {
+   "rule": "fixed180",
+   "stop_epoch": 180,
+   "seg_ckpt_epoch": 68,
+   "seg_ckpt_key": "best_seg",
+   "seg_head": "sigmoid",
+   "seg_threshold": 0.4,
+   "temperature": 0.05,
+   "dice": 88.4717256859421,
+   "ece_cal": 0.1552069332673462,
+   "crc_lambda": 0.26,
+   "crc_fnr": 0.05742707391368108,
+   "crc_area_pct": 14.400679976851851
+  },
+  {
+   "rule": "reset_at_phase_boundary",
+   "stop_epoch": 121,
+   "seg_ckpt_epoch": 68,
+   "seg_ckpt_key": "best_seg",
+   "seg_head": "evidential",
+   "seg_threshold": 0.48,
+   "temperature": 0.05,
+   "dice": 88.48074301911186,
+   "ece_cal": 0.15578121228932695,
+   "crc_lambda": 0.4,
+   "crc_fnr": 0.05653306999542231,
+   "crc_area_pct": 14.451316550925927
+  },
+  {
+   "rule": "min_one_phase3_cycle",
+   "stop_epoch": 130,
+   "seg_ckpt_epoch": 68,
+   "seg_ckpt_key": "best_cls",
+   "seg_head": "sigmoid",
+   "seg_threshold": 0.48,
+   "temperature": 0.05,
+   "dice": 88.48074301911186,
+   "ece_cal": 0.15445364042335893,
+   "crc_lambda": 0.4,
+   "crc_fnr": 0.05653306999542231,
+   "crc_area_pct": 14.451316550925927
+  }
+ ],
+ "lambda_check_notebook_vs_e3": [
+  {
+   "run": "v63_es_s42_r1_resnet34_384_s42__fixed180",
+   "nb_lambda": 0.26,
+   "recomputed": 0.26
+  },
+  {
+   "run": "v63_es_s42_r1_resnet34_384_s42__min_one_phase3_cycle",
+   "nb_lambda": 0.4,
+   "recomputed": 0.4
+  },
+  {
+   "run": "v63_es_s42_r1_resnet34_384_s42__patience",
+   "nb_lambda": 0.28,
+   "recomputed": 0.28
+  },
+  {
+   "run": "v63_es_s42_r1_resnet34_384_s42__reset_at_phase_boundary",
+   "nb_lambda": 0.4,
+   "recomputed": 0.4
+  }
+ ],
+ "lambda_identical": true
+}
+MOCK HARNESS PASSED
