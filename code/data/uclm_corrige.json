@@ -1,0 +1,69 @@
+{
+ "_source": "audit-uclm-fix-run1, -run2, -run5 et la correction ayant réentraîné le modèle 6 ; masques de BUS-UCLM lus par le maximum des canaux (264 lésions)",
+ "modeles": {
+  "1": {
+   "BUS-UCLM_avec_curve": {
+    "100": 67.44,
+    "90": 71.08,
+    "85": 72.56,
+    "80": 73.73,
+    "75": 75.03,
+    "70": 76.53,
+    "60": 79.41,
+    "50": 82.37
+   },
+   "BUS-UCLM_sans_fnr0": 0.0868,
+   "BUS-UCLM_avec_fnr0": 0.1033,
+   "BUS-BRA_sans_fnr0": 0.0692,
+   "BUS-BRA_avec_fnr0": 0.0412
+  },
+  "2": {
+   "BUS-UCLM_avec_curve": {
+    "100": 66.5,
+    "90": 70.5,
+    "85": 71.87,
+    "80": 73.47,
+    "75": 75.68,
+    "70": 77.08,
+    "60": 79.82,
+    "50": 83.5
+   },
+   "BUS-UCLM_sans_fnr0": 0.0635,
+   "BUS-UCLM_avec_fnr0": 0.0999,
+   "BUS-BRA_sans_fnr0": 0.0995,
+   "BUS-BRA_avec_fnr0": 0.0337
+  },
+  "5": {
+   "BUS-UCLM_avec_curve": {
+    "100": 70.84,
+    "90": 75.45,
+    "85": 77.48,
+    "80": 78.9,
+    "75": 81.02,
+    "70": 82.63,
+    "60": 84.34,
+    "50": 86.21
+   },
+   "BUS-UCLM_sans_fnr0": 0.1013,
+   "BUS-UCLM_avec_fnr0": 0.0721,
+   "BUS-BRA_sans_fnr0": 0.1436,
+   "BUS-BRA_avec_fnr0": 0.0424
+  },
+  "6": {
+   "BUS-UCLM_avec_curve": {
+    "100": 69.74,
+    "90": 74.34,
+    "85": 75.8,
+    "80": 79.18,
+    "75": 81.66,
+    "70": 82.34,
+    "60": 83.87,
+    "50": 86.61
+   },
+   "BUS-UCLM_sans_fnr0": 0.0619,
+   "BUS-UCLM_avec_fnr0": 0.0695,
+   "BUS-BRA_sans_fnr0": 0.0579,
+   "BUS-BRA_avec_fnr0": 0.0292
+  }
+ }
+}

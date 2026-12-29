@@ -1,0 +1,15 @@
+image,dice_with_postprocessing,dice_without_postprocessing,threshold,source
+benign (107),89.43,89.43,0.64,audit-postprocessing.ipynb output
+benign (116),0.00,0.00,0.64,audit-postprocessing.ipynb output
+benign (126),89.60,89.60,0.64,audit-postprocessing.ipynb output
+benign (162),88.74,88.74,0.64,audit-postprocessing.ipynb output
+benign (183),89.24,89.24,0.64,audit-postprocessing.ipynb output
+benign (212),6.75,6.75,0.64,audit-postprocessing.ipynb output
+benign (237),90.10,90.10,0.64,audit-postprocessing.ipynb output
+benign (257),10.09,10.10,0.64,audit-postprocessing.ipynb output
+benign (411),90.58,90.58,0.64,audit-postprocessing.ipynb output
+malignant (164),90.93,90.92,0.64,audit-postprocessing.ipynb output
+malignant (169),0.00,6.20,0.64,audit-postprocessing.ipynb output
+malignant (173),0.00,0.00,0.64,audit-postprocessing.ipynb output
+malignant (54),86.59,86.59,0.64,audit-postprocessing.ipynb output
+malignant (7),87.06,87.06,0.64,audit-postprocessing.ipynb output

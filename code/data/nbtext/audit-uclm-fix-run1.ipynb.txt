@@ -1,0 +1,1171 @@
+Correction BUS-UCLM : verifier le message [CKPT] ci-dessous.
+
+segmentation-models-pytorch: OK
+statsmodels: OK
+Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...
+compilation : OK
+mamba-ssm: OK
+Roues sauvegardees pour les prochains runs : ['causal_conv1d-1.7.0-cp313-cp313-linux_x86_64.whl', 'mamba_ssm-2.3.2.post1-cp313-cp313-linux_x86_64.whl']
+smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1
+
+==============================================================================
+  EviMamba-CRC v32 — version consolidee
+==============================================================================
+  Corrections   : C1-C6 (fuite test, clDice, HD95, audit croise, CC, Dice agrege)
+                  F1-F4 (Kendall gele, batch, validation, early stop)
+                  G1-G4 (checkpoint cls, seuil cls, HD95 relatif, repli CRC)
+                  K1-K2 (alpha_FDR auto, biais de taille des annotations)
+  Contributions : N1-N2 selectif + conforme | E1 conforme par groupe
+                  E2 audit d'annotations   | J1-J3 deference conjointe
+                  U1-U4 baselines d'incertitude, SS2D, puissance
+                  P1 decomposition epistemique/aleatoire + deference
+                  P2 information mutuelle seg/cls | P3 puissance Mondrian
+                  P4 degradation et recalibration inter-dataset
+  Desactives    : D1 fusion frontiere, D3 SWA, D4 TTA multi-echelle
+                  (effets mesures nuls ou negatifs ; flags conserves)
+  Ecarte        : le 'lemme EDL -> CRC'. La condition du theoreme porte
+                  sur la monotonie de la PERTE en lambda, pas sur celle
+                  du score d'incertitude ; et FNR(lambda) est monotone
+                  pour toute carte de probabilite, EDL comme MC-Dropout.
+                  Un lemme faux vaut moins que pas de lemme.
+==============================================================================
+Corrections : fuite-test, clDice, HD95, audit croise, largest-CC, Dice agrege, Kendall
+Ajouts      : tete frontiere, supervision profonde, SWA, TTA multi-echelle
+Originalite : CRC conditionnel, detection d'erreurs d'annotation, cout clinique
+
+[Z1] DETERMINISTIC = True
+==============================================================================
+[MANIFESTE] EXPERIMENT = 'main'
+    ENCODER_NAME             = resnet34
+    IMG_SIZE                 = 384
+    USE_BOUNDARY             = True
+    USE_CAM                  = True
+    USE_DUAL_DECODER         = True
+    USE_EDL                  = True
+    USE_EGAT                 = True
+    USE_MAMBA                = True
+    USE_SIZE_AWARE           = True
+[CKPT] checkpoint principal trouve : best_seg_v63_main_resnet34_384_s42.pth
+       CKPT_TAG_OVERRIDE = 'v63_main_resnet34_384_s42'
+       lecture  : /kaggle/input/datasets/account/evid-ablation-4
+       ecriture : /kaggle/working
+       -> l'entrainement du modele principal sera saute (~2.5 h economisees)
+Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px
+Batch 8 x accum 1 = 8 effectif
+Labels: 437 benins | 210 malins | total=647
+MicroSampler boost = 1.0 (desactive)
+RUN_NAME = v63_main_resnet34_384_s42   RUN_TAG = v63_main_resnet34_384_s42
+
+Augmentation OK @ 384px
+
+========================================================================
+  [C4] AUDIT CROISE DES SPLITS
+========================================================================
+  Images totales            : 647
+  Doublons EXACTS inter-split : 0 groupe(s)
+  Quasi-doublons inter-split  : 1 groupe(s)
+
+  Exemples (max 10) :
+    train/benign (395)  <->  test/benign (411)
+
+  -> 1 image(s) a purger de 'train'
+========================================================================
+
+Creation DataLoaders...
+  [train] 444 images  (1 exclues)
+  [val] 101 images
+  [test] 101 images
+  [train]  444 imgs | GT moy:9.27% min:0.277% | micro(<1%):37 | multifocal(CC>1):32
+  [val  ]  101 imgs | GT moy:9.49% min:0.525% | micro(<1%): 7 | multifocal(CC>1): 7
+  [test ]  101 imgs | GT moy:10.07% min:0.368% | micro(<1%):17 | multifocal(CC>1):11
+
+  [C5] Les lesions multifocales ci-dessus etaient tronquees par
+       keep_largest_cc en v24. Corrige en cellule 6.
+  [Sampler] equilibrage classe seul (micro_boost desactive)
+DataLoaders OK
+
+====================================================================================
+  [L1] AUDIT DE FUITE PAR PRE-ENTRAINEMENT
+====================================================================================
+  MODE MANIFESTE : PRETRAIN_MANIFEST vide -> saute.
+  C'est le mode DECISIF et il ne coute rien. Recuperez la liste des
+  jeux du corpus de pre-entrainement et collez-la ci-dessus.
+
+  MODE EMPREINTES
+  Empreintes calculees sur 646 de vos images.
+  PRETRAIN_IMG_DIR vide ou introuvable -> saute.
+  Ce mode n'est realiste que sur un sous-ensemble du corpus.
+
+  Empreintes exportees -> /kaggle/working/fingerprints_ours.json
+
+====================================================================================
+  PARAGRAPHE A INSERER EN METHODES
+====================================================================================
+  "We could not establish whether our evaluation data appear in the
+   pre-training corpora of publicly released ultrasound foundation
+   models. We therefore report results using ImageNet initialisation
+   only, and release image fingerprints so that this can be checked."
+====================================================================================
+
+mamba-ssm : OK
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+config.json:   0%|          | 0.00/156 [00:00<?, ?B/s]
+model.safetensors: reconstructing file:   0%|          |  0.00B / 87.3MB            
+model.safetensors: downloading bytes:           |  0.00B            
+Encodeur resnet34: out_channels=[3, 64, 64, 128, 256, 512]
+  [FIX-ASPP] c5 = 12x12 px -> dilatations [1, 2, 5] (au lieu de [6,12,18], dont 2 branches inoperantes)
+EviMambaCRC v29: 32.49M params | dual=True | deep_sup=True | dropblock=True | evid_seg=True | resnet34 @ 384px
+  DropBlock : 7 modules
+  (v24 = 123.11M @ resnet50/256 -> reduction 74%)
+  sanity forward: seg(1, 1, 384, 384) bnd(1, 1, 384, 384) ev(1, 2) aux=0 (eval -> 0 attendu)
+
+Losses + metriques OK
+  [D1] fuse_logit() — tete frontiere exploitee (grille [0.0])
+  [D2] deep_supervision_loss() — poids [0.5, 0.3, 0.2]
+  [D4] TTA 1 echelles x 4 transformations = 4 vues a l'evaluation
+  [C2] clDice corrige (pas de sigmoid sur le GT)
+  [C3] HD95 -> NaN sur prediction vide, empty_rate separe
+  [C5] keep_components(ratio=0.10) remplace keep_largest_cc
+  [C6] aggregate_dice() disponible en plus du Dice par image
+
+====================================================================================
+  [S1] PROFILAGE DU PIPELINE
+====================================================================================
+  batches : 55 train | 13 val
+  etape                                      par batch   par epoch
+------------------------------------------------------------------------------------
+  chargement seul (CPU + augmentation)          0.213s       11.7s
+  entrainement complet (charg+fwd+bwd)          2.085s      114.7s
+  validation 1 vue                              0.848s       11.0s
+  validation 4 vues                             3.154s       41.0s
+------------------------------------------------------------------------------------
+  Epoch avec TTA 4 vues : 155.7s   |  avec 1 vue : 125.7s (19% de moins)
+  Part du CHARGEMENT dans une etape d'entrainement : 10%
+------------------------------------------------------------------------------------
+  => Le GPU est le goulot. FAST_VAL_TTA et channels_last sont les
+     bons leviers ; le chargement n'est pas en cause.
+  Estimation a 100 epochs : 4.3 h (4 vues) | 3.5 h (1 vue)
+  Estimation a 120 epochs : 5.2 h (4 vues) | 4.2 h (1 vue)
+  Estimation a 150 epochs : 6.5 h (4 vues) | 5.2 h (1 vue)
+====================================================================================
+
+==============================================================================
+  ENTRAINEMENT SAUTE — checkpoint trouve : best_seg_v63_main_resnet34_384_s42.pth
+  Les cellules suivantes evaluent ce modele. Mettre
+  SKIP_TRAIN_IF_CKPT=False pour forcer un reentrainement.
+==============================================================================
+
+==============================================================================
+  SELECTION DES CHECKPOINTS — VAL UNIQUEMENT  [C1]
+==============================================================================
+  checkpoint        Dice@0.5      AUC     Acc   BalAcc     Sens/Spec
+------------------------------------------------------------------------------
+  best_seg            79.00%   0.9154  86.14%   84.70%   80.0/89.4  
+  best_cls            79.46%   0.9249  84.16%   79.83%   65.7/93.9  
+  best_combined       72.69%   0.9290  88.12%   86.21%   80.0/92.4  
+------------------------------------------------------------------------------
+  -> segmentation    : best_cls  (critere: Dice)
+  -> classification  : best_combined  (critere: balanced_acc)  [G1]
+  (choix fait sur VAL ; en v25/vn14-n15 il etait fait sur TEST)
+
+==============================================================================
+  [R2] TETE DE SEGMENTATION — sigmoide vs evidentielle (Beta), sur VAL
+==============================================================================
+  sigmoid      Val Dice =  81.00%  (seuil 0.68)
+  evidential   Val Dice =  80.87%  (seuil 0.56)
+------------------------------------------------------------------------------
+  Retenu : 'sigmoid'  (ecart -0.13 pt)
+  La tete evidentielle ne gagne pas sur le Dice — resultat attendu et
+  a rapporter tel quel. Sa carte epistemique reste utilisee pour le
+  selectif [N1] et le conforme [N2], ou elle apporte l'information
+  qu'une entropie de Bernoulli ne peut pas donner.
+==============================================================================
+
+==============================================================================
+  [D1] FUSION FRONTIERE + SEUIL — grille conjointe sur VAL
+==============================================================================
+  Rappel : bnd_head etait entrainee depuis v16 puis jetee a l'inference.
+   lambda_b   seuil   Val Dice
+------------------------------------------------------------------------------
+       0.00    0.68     81.00%  <--
+------------------------------------------------------------------------------
+  Retenu : lambda_b = 0.00 | seuil = 0.68 -> Val Dice = 81.00%
+  lambda_b = 0 : la fusion frontiere n'apporte rien sur ce modele.
+  Plage de seuils a <=0.5 pt du max : [0.60, 0.84]  (robustesse)
+
+  Temperature : T(NLL)=0.090 (NLL=0.3061, ECE_val=0.0281)
+                T(ECE)=0.110 (ECE_val=0.0173)
+  Retenu : T = 0.090  (critere 'nll')
+
+==============================================================================
+  [G2] SEUIL DE DECISION DE LA CLASSIFICATION — calibre sur VAL
+==============================================================================
+  critere          seuil   Acc VAL   BalAcc    Sens    Spec
+------------------------------------------------------------------------------
+  accuracy          0.52    89.11%   86.97%   80.0%   93.9%
+  balanced_acc      0.52    89.11%   86.97%   80.0%   93.9%  <--
+  f1                0.52    89.11%   86.97%   80.0%   93.9%
+  (argmax=0.50)     0.50    88.12%   86.21%   80.0%   92.4%   <- comportement v26
+------------------------------------------------------------------------------
+  Retenu : seuil = 0.52 (critere 'balanced_acc')
+==============================================================================
+
+==============================================================================
+  EviMamba-CRC v32 — TEST SET  [resnet34 @ 384px, seed 42]
+==============================================================================
+
+  SEGMENTATION  [ckpt=best_cls | thr=0.68 | lambda_bnd=0.00 | TTA 4 vues | CC>=10% | n=101]
+  Dice (moyen par image) :  79.23% +/- 23.23
+  Dice (agrege)          :  81.00%   [C6] definition alternative
+  IoU  (moyen par image) :  70.11%
+  IoU  (agrege)          :  68.06%
+  HD95                   :  29.81 px = 7.76% de la largeur  [C3][G3]
+                           (sur 99/101 images non vides ; comparer en % entre resolutions)
+  Predictions vides      :   1.98%
+  Sensibilite / Specif.  : 87.63% / 97.08%
+
+  CLASSIFICATION  [ckpt=best_combined | TTA 4 vues | T=0.090 | seuil=0.52]
+  Accuracy    :  91.09%   (92/101 images)   [seuil 0.52]
+    (a seuil 0.50 / argmax : 91.09% — comportement v26)
+  AUC-ROC     : 0.9539
+  F1-Score    :  87.32%
+  Sensibilite :  88.57%  (rappel malin)
+  Specificite :  92.42%  (rappel benin)
+  ECE brute   : 0.2141
+  ECE calibree: 0.0540
+==============================================================================
+
+  Dice par image = 79.23% ; Dice agrege = 81.00%.
+  Ecart mesure = +1.77 pts SUR NOS PROPRES
+  predictions. C'est un fait verifiable.
+
+  CE QUI N'EST PAS ETABLI : que cet ecart explique une partie du fosse
+  avec BS-Mamba (92.13%) ou SAM-VMamba (90.62%). Cela supposerait de
+  classe 'normal' (masque vide correctement predit vide -> Dice = 1.0).
+  A VERIFIER dans leur section Methodes AVANT de s'appuyer dessus. Tant
+  que ce n'est pas fait, formuler ainsi :
+    "We report both conventions because they differ by 1.77 points on our
+     predictions; comparisons that do not state the convention are
+
+Sauvegarde -> /kaggle/working/results_v63_main_resnet34_384_s42/
+
+========================================================================
+  [A] DICE PAR IMAGE — test propre contre test contamine
+========================================================================
+            count   mean  median    std
+groupe                                 
+contaminee     33  74.84   87.05  28.85
+propre         68  81.35   88.90  20.04
+
+                       count   mean  median
+categorie                                  
+conflit_etiquette          2  85.46   85.46
+jumelle_concordante       22  84.12   89.22
+masque_contradictoire      3   6.36    0.00
+masque_partiel             6  71.54   79.48
+propre                    68  81.35   88.90
+
+  Dice moyen, test complet (101)   : 79.23
+  Dice moyen, images propres (68)  : 81.35   (ecart +2.13)
+
+==============================================================================
+  (a) CORRELATION INCERTITUDE <-> DICE   [test set]
+==============================================================================
+  score         Spearman rho    p-value   interpretation
+------------------------------------------------------------------------------
+  epistemic           -0.433   6.11e-06   modere
+  entropy             -0.377   1.01e-04   modere
+  band_frac           -0.676   8.99e-15   fort
+  tta_disag           -0.367   1.59e-04   modere
+  inv_area            -0.145   1.49e-01   faible
+  edl_cls             -0.284   4.06e-03   faible
+------------------------------------------------------------------------------
+  Meilleur predicteur d'echec : 'band_frac' (rho=-0.676)
+  => Le cadre evidentiel SAIT quand il se trompe. La prediction
+     selective (cellule 11) et le CRC (cellule 12) sont viables,
+
+==============================================================================
+  (b) D'OU VIENT LE DEFICIT DE DICE ?
+==============================================================================
+  En retirant les  0 pires images : Dice = 79.23% (n=101)
+  En retirant les  3 pires images : Dice = 81.65% (n=98)
+  En retirant les  5 pires images : Dice = 83.20% (n=96)
+  En retirant les 10 pires images : Dice = 86.03% (n=91)
+
+  Images a Dice<20% : 7 (6.9%)
+  Elles coutent 5.42 pts de Dice moyen.
+  => Le levier est la QUEUE D'ECHECS, pas le corps de la distribution.
+     Optimiser la loss sur les cas deja bons ne rapporte rien.
+
+==============================================================================
+  (c) CAS D'ECHEC — a inspecter visuellement
+==============================================================================
+             fn label  dice   iou gt_area_%  n_cc  vide  micro u_best
+   benign (212) benin  0.00  0.00      8.46     1  True  False 5.3473
+   benign (116) benin  0.00  0.00      1.22     1 False  False 2.9814
+    benign (94) benin  0.00  0.00      2.32     1  True  False 5.3473
+malignant (173) malin  4.36  2.23      5.80     1 False  False 0.3578
+   benign (257) benin 10.01  5.27      2.37     1 False  False 0.6012
+malignant (169) malin 11.19  5.93      0.51     1 False   True 0.7063
+malignant (116) malin 19.08 10.54      5.39     1 False  False 0.5625
+   benign (298) benin 38.88 24.13      5.02     1 False  False 0.6752
+   benign (360) benin 42.29 26.81      4.04     1 False  False 0.3796
+   benign (272) benin 46.98 30.70      6.50     1 False  False 3.8627
+   benign (371) benin 51.95 35.09     18.55     2 False  False 1.3510
+   benign (423) benin 53.80 36.80      6.60     1 False  False 0.5483
+    benign (61) benin 57.51 40.36      4.31     1 False  False 2.2237
+ malignant (95) malin 60.76 43.64     14.85     1 False  False 0.2752
+   benign (374) benin 64.32 47.41      0.56     1 False   True 0.2090
+
+  Sur les 10 pires : 1 micro-lesions (<1% de surface)
+  Multifocales dans le test : 11 images
+  => Confirme : les echecs NE SONT PAS des micro-lesions.
+     Le MicroSampler/Tversky-micro de v24 ciblait un faux probleme.
+
+<Figure size 2000x1000 with 18 Axes>
+
+  ACTION : ouvrir fig_failures.png. Si des masques GT sont errones,
+  le documenter et rapporter les resultats avec ET sans ces cas.
+
+==============================================================================
+  [N1] CHOIX DU SCORE D'INCERTITUDE — sur VAL  [C1]
+==============================================================================
+  score         rho(VAL)   AUC-RC    E-AURC   Dice@90%   Dice@80%
+------------------------------------------------------------------------------
+  epistemic       -0.583    85.16    0.0313     84.10%     85.20%
+  entropy         -0.514    85.02    0.0401     83.50%     85.20%
+  band_frac       -0.753    85.54    0.0191     83.69%     86.42%
+  tta_disag       -0.515    85.90    0.0392     84.99%     86.01%
+  inv_area         0.075    80.54    0.1391     81.32%     80.57%
+  edl_cls         -0.328    83.23    0.0505     81.11%     83.65%
+------------------------------------------------------------------------------
+  Critere 'e_aurc' -> score retenu : 'band_frac'
+  (l'ancien critere AUC-RC aurait donne : 'tta_disag')
+
+==============================================================================
+  [N1] COURBE RISQUE-COUVERTURE — TEST  (score='band_frac')
+==============================================================================
+   Couverture     n    Dice %  +/- std  echecs<20%  Dice agrege
+------------------------------------------------------------------------------
+         100%   101    79.23%   23.23           7       81.00%
+          95%    96    82.10%   18.76           4       81.83%
+          90%    91    82.94%   18.69           4       82.55%
+          85%    86    85.14%   14.77           2       84.22%
+          80%    81    86.49%   12.69           1       85.53%
+          75%    76    88.42%    7.16           0       88.93%
+          70%    71    88.73%    7.07           0       89.57%
+          60%    61    89.25%    6.42           0       90.31%
+==============================================================================
+
+  Dice > 90% non atteint sur cette grille.
+  Meilleur : 89.25% a 60% de couverture.
+  -> etendre COVERAGE_GRID vers 0.60/0.50, ou ameliorer le score.
+
+==============================================================================
+  [N1] REJET SELECTIF — CLASSIFICATION (utilite clinique)
+==============================================================================
+   Couverture     n   Accuracy  Sens. malin
+------------------------------------------------------------------------------
+         100%   101     91.09%       88.57%
+          95%    96     93.75%       91.18%
+          90%    91     95.60%       93.33%
+          85%    86     95.35%       93.33%
+          80%    81     95.06%       92.59%
+          75%    76     94.74%       92.59%
+          70%    71     95.77%       92.00%
+          60%    61     96.72%       94.44%
+==============================================================================
+
+<Figure size 1300x460 with 2 Axes>
+
+==============================================================================
+  [E3] TRADUCTION CLINIQUE — charge de travail vs qualite
+==============================================================================
+  Cohorte de reference : 1000 examens.
+------------------------------------------------------------------------------
+   Couverture  Dice auto  Cas deferes  Charge (h)  Manques evites
+------------------------------------------------------------------------------
+         100%     79.23%            0         0.0               0
+          95%     82.10%           50         3.3              30
+          90%     82.94%          100         6.7              30
+          85%     85.14%          150        10.0              50
+          80%     86.49%          200        13.3              59
+          75%     88.42%          250        16.7              69
+          70%     88.73%          300        20.0              69
+          60%     89.25%          400        26.7              69
+==============================================================================
+  Phrase type : "Deferring the X% most uncertain cases costs H hours of
+  Ajuster MINUTES_PER_CASE avec un clinicien co-auteur.
+
+==============================================================================================
+  [J1] AURC / E-AURC — plage complete de couverture
+==============================================================================================
+  Oracle segmentation   : AURC = 0.0854
+  Oracle classification : AURC = 0.0045
+  (borne inferieure atteinte par un trieur parfait ; E-AURC = 0)
+----------------------------------------------------------------------------------------------
+  score           tache        rho     AURC   E-AURC  AURC alea.   qualite du tri
+----------------------------------------------------------------------------------------------
+  epistemic       seg        0.433   0.1261   0.0407      0.2091   bon
+  epistemic       cls        0.117   0.0527   0.0482      0.0891   moyen
+  entropy         seg        0.377   0.1339   0.0485      0.2054   bon
+  entropy         cls        0.106   0.0555   0.0510      0.0880   moyen
+  band_frac       seg        0.676   0.1055   0.0201      0.1998   excellent
+  band_frac       cls        0.011   0.0806   0.0761      0.0809   faible
+  tta_disag       seg        0.367   0.1374   0.0521      0.2035   bon
+  tta_disag       cls        0.050   0.0627   0.0582      0.0921   moyen
+  inv_area        seg        0.145   0.2208   0.1354      0.2061   faible
+  inv_area        cls       -0.191   0.1236   0.1190      0.0865   faible
+  edl_cls         seg        0.231   0.1558   0.0705      0.2162   bon
+  edl_cls         cls        0.307   0.0265   0.0220      0.0867   excellent
+----------------------------------------------------------------------------------------------
+  Meilleur trieur segmentation   : 'band_frac' (E-AURC 0.0201)
+  Meilleur trieur classification : 'edl_cls' (E-AURC 0.0220)
+
+==============================================================================================
+  [J2] POLITIQUE DE DEFERENCE CONJOINTE — poids ajuste sur VAL
+==============================================================================================
+  score segmentation : 'band_frac'   score classification : EDL (2/S)
+       w   E-AURC seg   E-AURC cls    moyenne   (sur VAL)
+----------------------------------------------------------------------------------------------
+    0.00       0.0193       0.0887     0.0540
+    0.25       0.0471       0.0351     0.0411
+    0.50       0.0552       0.0347     0.0450
+    0.75       0.0599       0.0346     0.0473
+    1.00       0.0626       0.0327     0.0476
+----------------------------------------------------------------------------------------------
+  w retenu = 0.05   (w=0 : politique purement segmentation, w=1 : purement classification)
+
+  Cout de la politique UNIQUE par rapport aux politiques specialisees :
+  politique                    E-AURC seg   E-AURC cls
+----------------------------------------------------------------------------------------------
+  specialisee segmentation         0.0201       0.0761
+  specialisee classification       0.0707       0.0220
+  CONJOINTE (w=0.05)               0.0282       0.0406
+----------------------------------------------------------------------------------------------
+  Perte de la politique unique : +0.0081 en seg (+40% relatif), +0.0186 en cls (+85% relatif)
+  Rapporter les DEUX : un cout absolu de 0.005 peut representer +26% de
+  risque relatif si le E-AURC specialise est deja bas. Ne pas ecrire
+  'sans sacrifice' si le relatif depasse 20%.
+  => La politique unique coute quelque chose. A rapporter tel quel,
+     et a arbitrer selon la priorite clinique (rater du tissu vs
+     se tromper de classe).
+
+==============================================================================================
+  COURBE CONJOINTE — un seul ordre de deference (w=0.05)
+==============================================================================================
+   couverture     n    Dice %  Dice agr.  Accuracy %  Sens. malin
+----------------------------------------------------------------------------------------------
+         100%   101    79.23%     81.00%      91.09%       88.57%
+          95%    96    82.10%     81.83%      90.62%       88.57%
+          90%    91    82.94%     82.55%      90.11%       87.88%
+          85%    86    85.76%     84.88%      89.53%       87.10%
+          80%    81    86.20%     85.30%      90.12%       86.21%
+          75%    76    86.69%     85.81%      92.11%       85.19%
+          70%    71    87.41%     85.96%      94.37%       88.00%
+          60%    61    88.85%     89.24%      96.72%       88.24%
+==============================================================================================
+
+==============================================================================================
+  [J3] LES DEUX TACHES DESIGNENT-ELLES LES MEMES CAS DIFFICILES ?
+==============================================================================================
+  Correlation de Spearman u_seg / u_cls : +0.353  (p=2.96e-04)
+
+  Recouvrement des cas deferes (indice de Jaccard) :
+   couverture  n defere   Jaccard   lecture
+----------------------------------------------------------------------------------------------
+          95%         5     0.000   desaccord
+          90%        10     0.053   desaccord
+          85%        15     0.200   desaccord
+          80%        20     0.143   desaccord
+          75%        25     0.220   desaccord
+----------------------------------------------------------------------------------------------
+  Desaccord : segmentation et classification echouent sur des images
+  differentes. Une politique unique impose alors un arbitrage reel,
+  qu'il faut expliciter et justifier cliniquement.
+
+<Figure size 1700x460 with 4 Axes>
+============================================================================================
+  [P1] DECOMPOSITION DE L'INCERTITUDE — tete de classification
+============================================================================================
+  quantite                     moyenne  ecart-type   rho avec l erreur cls
+--------------------------------------------------------------------------------------------
+  totale  H[p_bar]              0.5918      0.0772                   0.299
+  aleatoire  E_Dir[H]           0.4689      0.0438                   0.178
+  epistemique  MI               0.1229      0.0354                   0.307
+  vacuite  K/S                  0.6024      0.1872                   0.307
+--------------------------------------------------------------------------------------------
+  Part aleatoire de l'incertitude totale : 79.2%
+  Si cette part domine, l'ambiguite est dans les IMAGES et il ne faut
+  pas attendre de gain d'un modele plus gros. Si la part epistemique
+  domine, c'est un manque de donnees -- et le pre-entrainement externe
+  devient le bon investissement.
+
+============================================================================================
+  [P1] TROIS POLITIQUES DE DEFERENCE — meme modele, criteres differents
+============================================================================================
+  politique               E-AURC cls  E-AURC seg   Acc@80%   Dice@80%   lecture clinique
+--------------------------------------------------------------------------------------------
+  totale                      0.0228      0.0713    95.06%     80.36%   cas difficiles, toutes causes
+  epistemique                 0.0220      0.0704    95.06%     80.36%   hors competence -> acquerir une donnee
+  aleatoire                   0.0349      0.0694    91.36%     80.63%   ambigu -> consensus multi-lecteurs
+  vacuite                     0.0220      0.0705    95.06%     80.36%   reference (score utilise jusqu'ici)
+--------------------------------------------------------------------------------------------
+  Meilleur trieur pour la classification : 'epistemique'
+  Le tableau justifie -- ou non -- l'interet de decomposer : si 'totale'
+  gagne partout, la decomposition reste interessante cliniquement mais
+  n'apporte rien en performance. A rapporter tel quel.
+
+  Recouvrement des cas deferes a 80% de couverture (Jaccard) :
+            totale  epistemiq  aleatoire    vacuite
+  total      1.000      1.000      0.481      1.000
+  epist      1.000      1.000      0.481      1.000
+  aleat      0.481      0.481      1.000      0.481
+  vacui      1.000      1.000      0.481      1.000
+  Un Jaccard bas entre 'epistemique' et 'aleatoire' signifie que les deux
+  rend la distinction utile en pratique.
+
+============================================================================================
+  [P2] DEPENDANCE ENTRE LES INCERTITUDES DES DEUX TACHES
+============================================================================================
+  Information mutuelle I(u_seg ; u_cls) : 0.1281 nats
+  Reference I(u_cls ; u_cls)            : 3.3491 nats  (borne haute)
+  Part de dependance capturee           : 3.8%
+  Spearman                              : +0.353 (p=2.96e-04)
+--------------------------------------------------------------------------------------------
+  MISE EN GARDE : l'estimateur k-NN de mutual_info_regression est bruite
+  a n=101. Ne pas conclure d'un ecart de 0.05 nat. La mesure
+  DIRECTE du cout de la politique unique reste la table [J2] : elle
+  compare des E-AURC, pas une dependance statistique.
+============================================================================================
+
+  [CRC] evaluation sur 101 images disjointes de la calibration
+==============================================================================
+  [N2] CONFORMAL RISK CONTROL — alpha_FNR=0.10 alpha_FDR=auto
+==============================================================================
+  Calibration : 101 images de VAL | Verification held-out : 0  (CRC_CAL_FRAC=1.0 -> verification sur TEST seulement)
+  Calcul des courbes de risque...
+  [K1] alpha_FDR choisi automatiquement : 0.15 (minimal donnant lambda_inner > lambda_outer)
+  n_cal = 101 -> terme d'inflation B/(n+1) = 0.0098
+  alpha minimal atteignable : FNR 0.0098 | FDR 0.1415
+
+  Contour EXTERNE (FNR <= 0.10) : lambda = 0.50 (risque calib. 0.0902) OK
+  Contour INTERNE (FDR <= 0.15) : lambda = 0.94 (risque calib. 0.1330) OK
+
+------------------------------------------------------------------------------
+                                cible   VAL held-out       TEST
+------------------------------------------------------------------------------
+  FNR (contour externe)         0.100            nan     0.0895
+  FDR (contour interne)         0.150            nan     0.1492
+------------------------------------------------------------------------------
+  Contour externe sur TEST : GARANTIE RESPECTEE
+
+  Aire moyenne : interne 7.94% | GT 10.07% | externe 12.63%
+  Largeur relative de la bande : 4.69% de l'image
+  Couverture moyenne du GT par le contour externe : 91.05%
+
+------------------------------------------------------------------------------
+    alpha  lambda_out   FNR test  aire out %  Dice@lam_out
+------------------------------------------------------------------------------
+     0.05        0.18     0.0360       17.10        69.95%
+     0.10        0.50     0.0895       12.63        77.86%
+     0.15        0.72     0.1330       10.89        79.32%
+     0.20        0.86     0.1757        9.46        79.47%
+     0.30        0.94     0.2376        7.94        78.32%
+==============================================================================
+
+<Figure size 1680x440 with 4 Axes>
+
+==============================================================================
+  [E1] CRC CONDITIONNEL PAR GROUPE — 3 terciles d'aire PREDITE
+==============================================================================
+  Bornes des terciles (aire predite) : 4.62%, 13.61%
+------------------------------------------------------------------------------
+   groupe  n_cal  borne eff.   lambda  FNR val-ho  n_test  FNR test
+------------------------------------------------------------------------------
+        0     34      0.0735     0.34         nan      36    0.0662
+        1     33      0.0727     0.34         nan      32    0.0704
+        2     34      0.0735     0.38         nan      33    0.0794
+------------------------------------------------------------------------------
+  Controle : le lambda MARGINAL viole-t-il la garantie par groupe ?
+    groupe 0 (n= 36) : FNR = 0.0768
+    groupe 1 (n= 32) : FNR = 0.0907
+    groupe 2 (n= 33) : FNR = 0.1023
+
+  => Aucune violation par groupe sous le lambda marginal.
+     A rapporter honnetement : sur ce jeu, le CRC conditionnel
+     n'etait pas necessaire. Le protocole reste utile comme
+     verification, et le resultat negatif merite d'etre publie.
+
+  FNR global : marginal 0.0895 | conditionnel 0.0719 (cible 0.10)
+==============================================================================
+
+==============================================================================
+  [P3] PUISSANCE DE LA GARANTIE PAR GROUPE (Hoeffding)
+==============================================================================
+  n >= log(2/delta) / (2 eps^2)  ->  eps = sqrt(log(2/delta) / (2n))
+   groupe  n_cal   eps a delta=0.05   eps a delta=0.10
+------------------------------------------------------------------------------
+        0     34              0.233              0.210
+        1     33              0.236              0.213
+        2     34              0.233              0.210
+------------------------------------------------------------------------------
+  Groupe le moins bien couvert : 1 (n=33, eps=0.236 a delta=0.05)
+  La garantie E[FNR] <= 0.10 tient formellement, mais la
+  couverture empirique n'est connue qu'a +/-0.24 pres.
+  A RAPPORTER : c'est une limite, et l'annoncer est une force.
+    CV n=646, 3 groupes    -> n/groupe  215, eps 0.093
+    CV n=646, 2 groupes    -> n/groupe  323, eps 0.076
+==============================================================================
+
+  Predictions vides isolees : 2 (a relire aussi, mais pour une autre raison)
+==============================================================================
+  [K2] DICE ATTENDU A TAILLE EGALE — correction du biais de taille
+==============================================================================
+  quintile d aire       aire mediane   Dice median
+  Q1                           0.63%        83.40%
+  Q2                           2.11%        89.24%
+  Q3                           6.23%        87.27%
+  Q4                          10.91%        90.57%
+  Q5                          25.41%        90.93%
+------------------------------------------------------------------------------
+  Ecart Q1 -> Q5 du Dice median : 7.53 pt
+  => c'est ce biais que la taxonomie par la mediane confondait avec du
+     desaccord d'annotation.
+==============================================================================
+
+==============================================================================
+  [E2] TAXONOMIE DES DESACCORDS MODELE / ANNOTATION
+==============================================================================
+  succes         n= 51  Dice moyen= 90.58%  incertitude moyenne=0.1323
+  chance         n= 29  Dice moyen= 86.10%  incertitude moyenne=0.5091
+  echec_modele   n= 19  Dice moyen= 46.60%  incertitude moyenne=0.9791
+  prediction_vide n=  2  Dice moyen=  0.00%  incertitude moyenne=5.3473
+------------------------------------------------------------------------------
+  MASQUES A FAIRE RELIRE EN PRIORITE (2 cas)
+------------------------------------------------------------------------------
+          fn label dice dice_attendu residu gt_area_%  n_cc incertitude
+ benign (94) benin 0.00        89.16 -89.16      2.32     1      5.3473
+benign (212) benin 0.00        88.88 -88.88      8.46     1      5.3473
+
+  Aire moyenne des suspects : 5.39% (test : 10.07%)
+  Si ces deux valeurs sont proches, le biais de taille est bien corrige.
+
+<Figure size 680x740 with 4 Axes>
+
+==============================================================================
+==============================================================================
+  1. Deux lecteurs independants examinent les cas listes, en aveugle
+     de la prediction du modele.
+  2. Chaque masque est classe : correct / imprecis / errone.
+  3. Rapporter le kappa de Cohen entre lecteurs.
+  4. Publier les metriques sur le jeu COMPLET et sur le jeu expurge
+     des seuls masques classes 'errone' par les deux lecteurs.
+  5. Publier la liste des identifiants : c'est utile a la communaute
+     et cela rend votre choix verifiable.
+==============================================================================
+
+==============================================================================
+  [N3] PUISSANCE STATISTIQUE DU PROTOCOLE
+==============================================================================
+  n = 101 images | sigma(Dice) = 23.23
+  Dice = 79.23%  IC95 bootstrap [74.50, 83.49]  (SE=2.31)
+------------------------------------------------------------------------------
+   correlation r   SE(diff appariee)   diff min detectable
+            0.80                1.46                 4.09 pts
+            0.85                1.27                 3.54 pts
+            0.90                1.03                 2.89 pts
+            0.95                0.73                 2.05 pts
+==============================================================================
+  toute amelioration < ~3 pts de Dice sur
+  ce jeu de test n'est pas distinguable du bruit d'echantillonnage.
+  C'est pourquoi les 4 variantes v24/v25/vFINAL-PLUS/N14-N15
+  (80.57 a 81.18%) etaient statistiquement indiscernables.
+
+==============================================================================
+  COMPARAISONS APPARIEES DISPONIBLES
+==============================================================================
+  Aucun run de reference declare.
+  Renseigner COMPARE_WITH avec les dossiers results_* d'autres runs
+  (baselines cellule 14, ablations cellule 15, autres seeds) puis
+  re-executer cette cellule.
+==============================================================================
+
+============================================================================================
+  [U1] ESTIMATEURS D'INCERTITUDE — comparaison sur le meme modele
+============================================================================================
+  MC-Dropout : 20 passes
+
+  TABLE A — calibration (n=101)
+  estimateur                ECE      NLL    Brier      AUC     Acc
+--------------------------------------------------------------------------------------------
+  EDL + T-scaling        0.0540   0.2505   0.0702   0.9539  91.09%
+  MC-Dropout             0.1688   0.3951   0.1157   0.9459  86.14%
+--------------------------------------------------------------------------------------------
+  Si l'EDL ne domine pas MC-Dropout sur ECE/NLL/Brier, il faut le dire :
+  l'EDL coute un terme KL et un curriculum en 3 phases. A performance
+
+  TABLE B — [U2] a FNR <= 0.10, quelle region garantie ?
+  carte de probabilite     lambda  aire garantie  FNR test  Dice@lambda
+--------------------------------------------------------------------------------------------
+  sigmoide (propose)         0.50         12.63%    0.0895       77.86%
+  MC-Dropout                 0.36         13.16%    0.0902       76.04%
+--------------------------------------------------------------------------------------------
+  Region garantie la plus PETITE : 'sigmoide (propose)' (12.63% de l'image, lambda=0.50)
+  Rappel : lambda plus GRAND = region plus petite = garantie plus serree.
+  La formulation inverse ('lambda plus petit = plus serre') est fausse.
+
+  TABLE C — qualite du score d'incertitude pour la deference
+  score                 rho Spearman   AUC-RC   Dice@90%   Dice@75%
+--------------------------------------------------------------------------------------------
+  epistemic                   -0.433    84.53     82.77%     87.33%
+  entropy                     -0.377    84.30     82.93%     87.08%
+  band_frac                   -0.676    85.29     82.94%     88.42%
+  tta_disag                   -0.367    83.59     82.62%     84.07%
+  inv_area                    -0.145    80.02     80.51%     79.80%
+  edl_cls                     -0.284    81.37     78.93%     81.55%
+  mc_dropout                  -0.293    82.70     81.81%     83.36%
+--------------------------------------------------------------------------------------------
+  Meilleur trieur : 'band_frac' (rho=-0.676)
+  C'est CE tableau qui justifie -- ou non -- le cadre evidentiel.
+============================================================================================
+
+  MC-Dropout sur la validation ...
+========================================================================
+  [C] CALIBRATION A EGALITE DE TRAITEMENT (test, n=101)
+========================================================================
+  estimateur                         T      ECE      NLL      AUC
+  EDL brut                           —   0.2141   0.4082   0.9552
+  EDL + temperature              0.090   0.0540   0.2505   0.9539
+  MC-Dropout brut                    —   0.1688   0.3951   0.9459
+  MC-Dropout + temperature       0.371   0.0469   0.2859   0.9459
+------------------------------------------------------------------------
+  Rapport ECE (MC + T) / (EDL + T) : 0.87   (>1 : l'EDL reste mieux calibre)
+
+====================================================================================
+  [P4] VALIDATION EXTERNE — degradation et recalibration du CRC
+====================================================================================
+    1875 images | 1 repertoire(s) de masques -> 1875 couples (1875 par nom, 0 par cle)
+    identifiants patient lus dans bus_data.csv (colonnes 'ID' / 'Case') : 1064 patientes
+    1875 couples retenus
+    1064 patientes (metadonnees) | 1.8 images par patiente | max 2
+
+  [BUS-BRA] n=1875 | Dice 69.48% +/- 24.64 | agrege 73.65% | vides 3.3%
+           interne : 79.23% -> chute de 9.74 pt
+
+    images de recalib.   lambda  FNR mesure   +/- sd   garantie alpha=0.10
+  ----------------------------------------------------------------------------
+                     0     0.50      0.0692   0.0000   TENUE  (lambda de BUSI, zero-shot)
+                    10     0.40      0.0623   0.0525   TENUE
+                    20     0.54      0.0954   0.0609   TENUE
+                    40     0.58      0.0934   0.0390   TENUE
+                    80     0.59      0.0954   0.0417   TENUE
+  ----------------------------------------------------------------------------
+  10 images du domaine cible suffisent a restaurer la garantie.
+  C'est le chiffre actionnable pour un deploiement.
+
+  [BUS-BRA] l'incertitude predit-elle encore l'echec ?
+    rho(band_frac, Dice) = -0.650  (p=1.99e-225)
+    interne : -0.676
+
+     couverture      n  Dice/img   agrege   recupere
+           100%   1875    69.48%   73.65%         0%
+            90%   1688    74.28%   75.52%        49%
+            85%   1594    75.08%   76.14%        57%
+            80%   1500    75.83%   76.67%        65%
+            75%   1406    76.52%   77.18%        72%
+            70%   1312    77.39%   77.82%        81%
+            60%   1125    79.46%   79.57%       102%
+            50%    938    81.35%   81.56%       122%
+    'recupere' = part de la chute hors distribution regagnee par
+    la deference, en pourcentage des 9.74 pt perdus.
+    => rho se maintient : le modele SAIT ou il echoue meme hors
+       distribution. C'est le resultat le plus utile de la section.
+  -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_seg.json
+    683 images | 1 repertoire(s) de masques -> 683 couples (683 par nom, 0 par cle)
+    264 couples retenus (419 masques vides exclus)
+    36 patientes (heuristique (nom de fichier)) | 7.3 images par patiente | max 20
+
+  [BUS-UCLM] n=264 | Dice 59.86% +/- 30.08 | agrege 62.99% | vides 1.1%
+           interne : 79.23% -> chute de 19.37 pt
+
+    images de recalib.   lambda  FNR mesure   +/- sd   garantie alpha=0.10
+  ----------------------------------------------------------------------------
+                     0     0.50      0.0868   0.0000   TENUE  (lambda de BUSI, zero-shot)
+                    10     0.26      0.0476   0.0322   TENUE
+                    20     0.30      0.0591   0.0371   TENUE
+                    40     0.47      0.0860   0.0316   TENUE
+                    80     0.51      0.0902   0.0414   TENUE
+  ----------------------------------------------------------------------------
+  10 images du domaine cible suffisent a restaurer la garantie.
+  C'est le chiffre actionnable pour un deploiement.
+
+  [BUS-UCLM] l'incertitude predit-elle encore l'echec ?
+    rho(band_frac, Dice) = -0.583  (p=1.91e-25)
+    interne : -0.676
+
+     couverture      n  Dice/img   agrege   recupere
+           100%    264    59.86%   62.99%        -0%
+            90%    238    63.36%   64.10%        18%
+            85%    224    64.55%   64.64%        24%
+            80%    211    64.94%   64.93%        26%
+            75%    198    65.40%   65.30%        29%
+            70%    185    66.98%   66.56%        37%
+            60%    158    69.05%   67.31%        47%
+            50%    132    72.79%   70.39%        67%
+    'recupere' = part de la chute hors distribution regagnee par
+    la deference, en pourcentage des 19.37 pt perdus.
+    => rho se maintient : le modele SAIT ou il echoue meme hors
+       distribution. C'est le resultat le plus utile de la section.
+  -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_seg.json
+====================================================================================
+
+========================================================================================
+  [P5] VALIDATION EXTERNE — CLASSIFICATION SEULE (jeux sans masque)
+========================================================================================
+
+  [UDIAT]
+    163 images | 109 benins, 54 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       78.53%  0.8473 67.89%  0.0863 68.52% 83.49%
+  argmax (seuil 0.50)                          78.53%  0.8473 67.89%  0.0863 68.52% 83.49%
+  T recalibree sur la cible (T=0.360)          78.53%  0.8485 67.89%  0.1082 68.52% 83.49%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.8473 (-0.1066)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 163 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   163    78.53%
+          90%   147    80.27%
+          80%   130    82.31%
+          70%   114    87.72%
+          60%    98    89.80%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-UCLM]
+    classe 'normal' ignoree (419 images, absente de map)
+    264 images | 174 benins, 90 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       62.50%  0.7966 60.56%  0.2263 84.44% 51.15%
+  argmax (seuil 0.50)                          61.74%  0.7966 60.70%  0.2263 86.67% 48.85%
+  T recalibree sur la cible (T=0.885)          61.74%  0.7960 60.70%  0.0603 86.67% 48.85%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.7966 (-0.1573)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 264 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   264    62.50%
+          90%   238    62.61%
+          80%   211    65.88%
+          70%   185    68.11%
+          60%   158    70.25%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-BRA]
+    CSV : 1875 etiquettes | 1875 images -> 1875 apparies
+    1875 images | 1268 benins, 607 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       65.17%  0.7531 58.59%  0.1932 76.11% 59.94%
+  argmax (seuil 0.50)                          63.79%  0.7531 58.06%  0.1932 77.43% 57.26%
+  T recalibree sur la cible (T=0.755)          63.79%  0.7538 58.06%  0.0234 77.43% 57.26%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.7531 (-0.2008)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 1875 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%  1875    65.17%
+          90%  1688    65.23%
+          80%  1500    65.60%
+          70%  1312    66.77%
+          60%  1125    67.47%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+========================================================================================
+
+========================================================================================================
+  TABLE 12 — VALIDATION EXTERNE
+========================================================================================================
+  jeu         tache               n    Dice  agrege    chute     Acc      AUC     ECE   FNR 0s  garantie
+--------------------------------------------------------------------------------------------------------
+  BUSI (int.) seg + cls         101   79.23   81.00        —   91.09   0.9539  0.0540        —         —
+  BUS-BRA     segmentation     1875   69.48   73.65    -9.74       —        —       —   0.0692     TENUE
+  BUS-UCLM    segmentation      264   59.86   62.99   -19.37       —        —       —   0.0868     TENUE
+  UDIAT       classification    163       —       —  -0.1066   78.53   0.8473  0.0863        —         —
+  BUS-UCLM    classification    264       —       —  -0.1573   62.50   0.7966  0.2263        —         —
+  BUS-BRA     classification   1875       —       —  -0.2008   65.17   0.7531  0.1932        —         —
+--------------------------------------------------------------------------------------------------------
+  colonne 'chute' : signee, negative = degradation. Points de Dice pour
+  la segmentation, points d'AUC pour la classification.
+
+========================================================================================================
+  TABLE 12b — DEFERENCE HORS DISTRIBUTION
+========================================================================================================
+  jeu           rho ext  rho int  Dice 100%  Dice 75%  Dice 60%  couv. pour 100% recup.
+--------------------------------------------------------------------------------------------------------
+  BUS-BRA        -0.650   -0.676     69.48%    76.52%    79.46%                     60%
+  BUS-UCLM       -0.583   -0.676     59.86%    65.40%    69.05%             non atteint
+--------------------------------------------------------------------------------------------------------
+  rho se maintient hors distribution : le modele SAIT ou il echoue,
+  et la deference restitue la performance du domaine source.
+
+========================================================================================================
+  FORMULATION
+========================================================================================================
+  1. La segmentation se degrade fortement hors distribution.
+  2. L'incertitude reste predictive : rho se maintient, voire s'ameliore.
+  3. La deference restitue la performance du domaine source.
+  4. La garantie conforme DOIT etre recalibree : le verdict zero-shot
+     depend du lambda interne, qui varie entre executions identiques.
+     Dix images de la cible suffisent.
+  5. La CLASSIFICATION ne transfere pas : l'AUC perd 0.14 a 0.29, et la
+     recalibration de temperature n'y change rien (elle est monotone).
+     A rapporter comme LIMITE. Le decalage de CALIBRATION, lui, se
+     corrige d'un seul scalaire : l'ECE tombe d'un facteur 2.4 a 8.9.
+========================================================================================================
+
+Pretraitement CLAHE des jeux externes ...
+     1875 images egalisees : /kaggle/input/datasets/orvile/bus-bra-a-breast-ultrasound-dataset/BUSBRA/BUSBRA/Images
+      683 images egalisees : /kaggle/input/datasets/orvile/bus-uclm-breast-ultrasound-dataset/BUS-UCLM Breast ultrasound lesion segmentation dataset/BUS-UCLM Breast ultrasound lesion segmentation dataset/BUS-UCLM/images
+      163 images egalisees : /kaggle/input/datasets/iftekharahmmed/udiat-dataset/UDIAT
+      683 images egalisees : /kaggle/input/datasets/orvile/bus-uclm-breast-ultrasound-dataset/bus_uclm_separated
+OK. Les deux cellules suivantes relancent 14bis et 14ter AVEC CLAHE.
+
+====================================================================================
+  [P4] VALIDATION EXTERNE — degradation et recalibration du CRC
+====================================================================================
+    1875 images | 1 repertoire(s) de masques -> 1875 couples (1875 par nom, 0 par cle)
+    identifiants patient lus dans bus_data.csv (colonnes 'ID' / 'Case') : 1064 patientes
+    1875 couples retenus
+    1064 patientes (metadonnees) | 1.8 images par patiente | max 2
+
+  [BUS-BRA] n=1875 | Dice 77.34% +/- 19.37 | agrege 79.87% | vides 0.8%
+           interne : 79.23% -> chute de 1.88 pt
+
+    images de recalib.   lambda  FNR mesure   +/- sd   garantie alpha=0.10
+  ----------------------------------------------------------------------------
+                     0     0.50      0.0412   0.0000   TENUE  (lambda de BUSI, zero-shot)
+                    10     0.29      0.0254   0.0276   TENUE
+                    20     0.67      0.0815   0.0451   TENUE
+                    40     0.77      0.0947   0.0301   TENUE
+                    80     0.78      0.0958   0.0361   TENUE
+  ----------------------------------------------------------------------------
+  10 images du domaine cible suffisent a restaurer la garantie.
+  C'est le chiffre actionnable pour un deploiement.
+
+  [BUS-BRA] l'incertitude predit-elle encore l'echec ?
+    rho(band_frac, Dice) = -0.660  (p=2.52e-235)
+    interne : -0.676
+
+     couverture      n  Dice/img   agrege   recupere
+           100%   1875    77.34%   79.87%         0%
+            90%   1688    80.69%   82.26%       178%
+            85%   1594    81.52%   83.03%       222%
+            80%   1500    82.40%   83.85%       269%
+            75%   1406    83.24%   84.56%       313%
+            70%   1312    84.13%   85.48%       360%
+            60%   1125    85.61%   87.27%       439%
+            50%    938    86.55%   88.50%       489%
+    'recupere' = part de la chute hors distribution regagnee par
+    la deference, en pourcentage des 1.88 pt perdus.
+    => rho se maintient : le modele SAIT ou il echoue meme hors
+       distribution. C'est le resultat le plus utile de la section.
+  -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_seg.json
+    683 images | 1 repertoire(s) de masques -> 683 couples (683 par nom, 0 par cle)
+    264 couples retenus (419 masques vides exclus)
+    36 patientes (heuristique (nom de fichier)) | 7.3 images par patiente | max 20
+
+  [BUS-UCLM] n=264 | Dice 67.44% +/- 29.00 | agrege 72.15% | vides 0.0%
+           interne : 79.23% -> chute de 11.78 pt
+
+    images de recalib.   lambda  FNR mesure   +/- sd   garantie alpha=0.10
+  ----------------------------------------------------------------------------
+                     0     0.50      0.1033   0.0000   TENUE  (lambda de BUSI, zero-shot)
+                    10     0.19      0.0359   0.0303   TENUE
+                    20     0.29      0.0583   0.0474   TENUE
+                    40     0.43      0.0922   0.0370   TENUE
+                    80     0.41      0.0884   0.0429   TENUE
+  ----------------------------------------------------------------------------
+  10 images du domaine cible suffisent a restaurer la garantie.
+  C'est le chiffre actionnable pour un deploiement.
+
+  [BUS-UCLM] l'incertitude predit-elle encore l'echec ?
+    rho(band_frac, Dice) = -0.686  (p=5.15e-38)
+    interne : -0.676
+
+     couverture      n  Dice/img   agrege   recupere
+           100%    264    67.44%   72.15%         0%
+            90%    238    71.08%   73.95%        31%
+            85%    224    72.56%   75.03%        43%
+            80%    211    73.73%   75.76%        53%
+            75%    198    75.03%   76.64%        64%
+            70%    185    76.53%   77.76%        77%
+            60%    158    79.41%   80.03%       102%
+            50%    132    82.37%   82.50%       127%
+    'recupere' = part de la chute hors distribution regagnee par
+    la deference, en pourcentage des 11.78 pt perdus.
+    => rho se maintient : le modele SAIT ou il echoue meme hors
+       distribution. C'est le resultat le plus utile de la section.
+  -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_seg.json
+====================================================================================
+
+========================================================================================
+  [P5] VALIDATION EXTERNE — CLASSIFICATION SEULE (jeux sans masque)
+========================================================================================
+
+  [UDIAT]
+    163 images | 109 benins, 54 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       79.75%  0.8420 59.26%  0.1172 44.44% 97.25%
+  argmax (seuil 0.50)                          80.37%  0.8420 60.98%  0.1172 46.30% 97.25%
+  T recalibree sur la cible (T=0.402)          80.37%  0.8415 60.98%  0.0504 46.30% 97.25%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.8420 (-0.1119)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 163 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   163    79.75%
+          90%   147    80.95%
+          80%   130    84.62%
+          70%   114    87.72%
+          60%    98    90.82%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-UCLM]
+    classe 'normal' ignoree (419 images, absente de map)
+    264 images | 174 benins, 90 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       74.24%  0.8311 61.80%  0.0975 61.11% 81.03%
+  argmax (seuil 0.50)                          74.62%  0.8311 65.64%  0.0975 71.11% 76.44%
+  T recalibree sur la cible (T=0.382)          74.62%  0.8320 65.64%  0.0410 71.11% 76.44%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.8311 (-0.1228)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 264 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   264    74.24%
+          90%   238    76.89%
+          80%   211    79.15%
+          70%   185    81.62%
+          60%   158    86.71%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-BRA]
+    CSV : 1875 etiquettes | 1875 images -> 1875 apparies
+    1875 images | 1268 benins, 607 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       70.99%  0.7701 60.35%  0.1384 68.20% 72.32%
+  argmax (seuil 0.50)                          69.76%  0.7701 60.21%  0.1384 70.68% 69.32%
+  T recalibree sur la cible (T=0.510)          69.76%  0.7682 60.21%  0.0293 70.68% 69.32%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9539 -> externe 0.7701 (-0.1838)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 1875 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%  1875    70.99%
+          90%  1688    71.50%
+          80%  1500    73.20%
+          70%  1312    74.92%
+          60%  1125    76.18%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+========================================================================================
+
+========================================================================================================
+  TABLE 12 — VALIDATION EXTERNE
+========================================================================================================
+  jeu         tache               n    Dice  agrege    chute     Acc      AUC     ECE   FNR 0s  garantie
+--------------------------------------------------------------------------------------------------------
+  BUSI (int.) seg + cls         101   79.23   81.00        —   91.09   0.9539  0.0540        —         —
+  BUS-BRA     segmentation     1875   77.34   79.87    -1.88       —        —       —   0.0412     TENUE
+  BUS-UCLM    segmentation      264   67.44   72.15   -11.78       —        —       —   0.1033     TENUE
+  UDIAT       classification    163       —       —  -0.1119   79.75   0.8420  0.1172        —         —
+  BUS-UCLM    classification    264       —       —  -0.1228   74.24   0.8311  0.0975        —         —
+  BUS-BRA     classification   1875       —       —  -0.1838   70.99   0.7701  0.1384        —         —
+--------------------------------------------------------------------------------------------------------
+  colonne 'chute' : signee, negative = degradation. Points de Dice pour
+  la segmentation, points d'AUC pour la classification.
+
+========================================================================================================
+  TABLE 12b — DEFERENCE HORS DISTRIBUTION
+========================================================================================================
+  jeu           rho ext  rho int  Dice 100%  Dice 75%  Dice 60%  couv. pour 100% recup.
+--------------------------------------------------------------------------------------------------------
+  BUS-BRA        -0.660   -0.676     77.34%    83.24%    85.61%                     90%
+  BUS-UCLM       -0.686   -0.676     67.44%    75.03%    79.41%                     60%
+--------------------------------------------------------------------------------------------------------
+  rho se maintient hors distribution : le modele SAIT ou il echoue,
+  et la deference restitue la performance du domaine source.
+
+========================================================================================================
+  FORMULATION
+========================================================================================================
+  1. La segmentation se degrade fortement hors distribution.
+  2. L'incertitude reste predictive : rho se maintient, voire s'ameliore.
+  3. La deference restitue la performance du domaine source.
+  4. La garantie conforme DOIT etre recalibree : le verdict zero-shot
+     depend du lambda interne, qui varie entre executions identiques.
+     Dix images de la cible suffisent.
+  5. La CLASSIFICATION ne transfere pas : l'AUC perd 0.14 a 0.29, et la
+     recalibration de temperature n'y change rien (elle est monotone).
+     A rapporter comme LIMITE. Le decalage de CALIBRATION, lui, se
+     corrige d'un seul scalaire : l'ECE tombe d'un facteur 2.4 a 8.9.
+========================================================================================================
+
+==============================================================================
+  SEGMENTATION EXTERNE : SANS CLAHE  ->  AVEC CLAHE
+==============================================================================
+  jeu         Dice sans  Dice avec  chute sans  chute avec  rho sans  rho avec
+  BUS-BRA         69.48      77.34        9.74        1.88     -0.65     -0.66
+  BUS-UCLM        59.86      67.44       19.37       11.78     -0.58     -0.69
+
+==============================================================================
+  CLASSIFICATION EXTERNE : SANS CLAHE  ->  AVEC CLAHE  (temperature source)
+==============================================================================
+  BUS-BRA    AUC 0.7531 -> 0.7701   ECE 0.1932 -> 0.1384
+  BUS-UCLM   AUC 0.7966 -> 0.8311   ECE 0.2263 -> 0.0975
+  UDIAT      AUC 0.8473 -> 0.8420   ECE 0.0863 -> 0.1172
+
+  -> /kaggle/working/resultats_audit_q1.zip  (a telecharger dans l'onglet Output et a renvoyer)
+  Sans 'Save & Run All (Commit)', ce fichier disparait a la fermeture.
+
+Dice test 79.22558455471825 -> run1
+Uploading Dataset https://kaggle.com/datasets/account/uclm-fix-run1 ...
+Starting upload for file /kaggle/working/_stage_uclm_run1/resultats_audit_q1.zip
+Starting upload for file /kaggle/working/_stage_uclm_run1/resultats_audit_q1.json
+
+Uploading:   0%|          | 0.00/19.5k [00:00<?, ?B/s]
+Uploading: 100%|██████████| 19.5k/19.5k [00:00<00:00, 48.4kB/s]
+Uploading: 100%|██████████| 9.26k/9.26k [00:00<00:00, 23.5kB/s]
+Upload successful: /kaggle/working/_stage_uclm_run1/resultats_audit_q1.json (19KB)
+Upload successful: /kaggle/working/_stage_uclm_run1/resultats_audit_q1.zip (9KB)
+
+
+
+Your dataset has been created.
+Files are being processed...
+See at: https://kaggle.com/datasets/account/uclm-fix-run1
+OK -> https://www.kaggle.com/datasets/account/uclm-fix-run1

@@ -1,0 +1,102 @@
+image,classe,categorie,dice_min_jumelle,jumelles
+benign (164),benign,conflit_etiquette,0.725,benign (85) (train); malignant (52) (train)
+malignant (94),malignant,conflit_etiquette,0.812,benign (406) (train)
+benign (1),benign,jumelle_concordante,0.917,benign (318) (train)
+benign (129),benign,jumelle_concordante,0.941,benign (44) (train)
+benign (134),benign,jumelle_concordante,0.85,benign (52) (train)
+benign (15),benign,jumelle_concordante,0.885,benign (332) (train)
+benign (17),benign,jumelle_concordante,0.904,benign (425) (val)
+benign (217),benign,jumelle_concordante,0.947,benign (268) (train)
+benign (237),benign,jumelle_concordante,0.925,benign (264) (val)
+benign (238),benign,jumelle_concordante,0.924,benign (300) (train)
+benign (239),benign,jumelle_concordante,0.933,benign (258) (train)
+benign (240),benign,jumelle_concordante,0.814,benign (255) (val); benign (277) (train)
+benign (257),benign,jumelle_concordante,0.914,benign (223) (val)
+benign (262),benign,jumelle_concordante,0.949,benign (205) (train)
+benign (282),benign,jumelle_concordante,0.96,benign (204) (train); benign (249) (train)
+benign (301),benign,jumelle_concordante,0.911,benign (202) (train)
+benign (35),benign,jumelle_concordante,0.89,benign (177) (train)
+benign (411),benign,jumelle_concordante,0.96,benign (395) (train)
+benign (423),benign,jumelle_concordante,0.927,benign (310) (train)
+benign (5),benign,jumelle_concordante,0.95,benign (322) (train)
+benign (60),benign,jumelle_concordante,0.853,benign (138) (train)
+malignant (15),malignant,jumelle_concordante,0.871,malignant (111) (train)
+malignant (17),malignant,jumelle_concordante,0.957,malignant (88) (train)
+malignant (5),malignant,jumelle_concordante,0.883,malignant (4) (train)
+benign (116),benign,masque_contradictoire,0.0,benign (119) (train); benign (122) (val)
+benign (94),benign,masque_contradictoire,0.0,benign (108) (train); benign (114) (train)
+malignant (116),malignant,masque_contradictoire,0.212,malignant (18) (train)
+benign (126),benign,masque_partiel,0.711,benign (125) (val)
+benign (272),benign,masque_partiel,0.518,benign (219) (val)
+benign (298),benign,masque_partiel,0.747,benign (210) (train)
+benign (86),benign,masque_partiel,0.575,benign (163) (train)
+malignant (112),malignant,masque_partiel,0.677,malignant (10) (val)
+malignant (7),malignant,masque_partiel,0.688,malignant (6) (train); malignant (8) (train); malignant (9) (train)
+benign (107),benign,propre,,
+benign (112),benign,propre,,
+benign (149),benign,propre,,
+benign (162),benign,propre,,
+benign (165),benign,propre,,
+benign (167),benign,propre,,
+benign (168),benign,propre,,
+benign (169),benign,propre,,
+benign (170),benign,propre,,
+benign (173),benign,propre,,
+benign (183),benign,propre,,
+benign (190),benign,propre,,
+benign (193),benign,propre,,
+benign (212),benign,propre,,
+benign (218),benign,propre,,
+benign (296),benign,propre,,
+benign (31),benign,propre,,
+benign (324),benign,propre,,
+benign (351),benign,propre,,
+benign (354),benign,propre,,
+benign (355),benign,propre,,
+benign (358),benign,propre,,
+benign (36),benign,propre,,
+benign (360),benign,propre,,
+benign (361),benign,propre,,
+benign (371),benign,propre,,
+benign (374),benign,propre,,
+benign (376),benign,propre,,
+benign (392),benign,propre,,
+benign (405),benign,propre,,
+benign (431),benign,propre,,
+benign (432),benign,propre,,
+benign (437),benign,propre,,
+benign (54),benign,propre,,
+benign (61),benign,propre,,
+benign (68),benign,propre,,
+benign (7),benign,propre,,
+benign (76),benign,propre,,
+benign (87),benign,propre,,
+benign (95),benign,propre,,
+malignant (1),malignant,propre,,
+malignant (107),malignant,propre,,
+malignant (126),malignant,propre,,
+malignant (129),malignant,propre,,
+malignant (134),malignant,propre,,
+malignant (149),malignant,propre,,
+malignant (162),malignant,propre,,
+malignant (164),malignant,propre,,
+malignant (165),malignant,propre,,
+malignant (167),malignant,propre,,
+malignant (168),malignant,propre,,
+malignant (169),malignant,propre,,
+malignant (170),malignant,propre,,
+malignant (173),malignant,propre,,
+malignant (183),malignant,propre,,
+malignant (190),malignant,propre,,
+malignant (193),malignant,propre,,
+malignant (31),malignant,propre,,
+malignant (35),malignant,propre,,
+malignant (36),malignant,propre,,
+malignant (54),malignant,propre,,
+malignant (60),malignant,propre,,
+malignant (61),malignant,propre,,
+malignant (68),malignant,propre,,
+malignant (76),malignant,propre,,
+malignant (86),malignant,propre,,
+malignant (87),malignant,propre,,
+malignant (95),malignant,propre,,

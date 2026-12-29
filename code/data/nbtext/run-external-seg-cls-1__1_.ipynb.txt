@@ -1,0 +1,167 @@
+segmentation-models-pytorch: OK
+statsmodels: OK
+mamba-ssm: OK
+smp 0.5.0 | scipy 1.16.3 | statsmodels 0.14.6
+
+==============================================================================
+  EviMamba-CRC v32 — version consolidee
+==============================================================================
+  Corrections   : C1-C6 (fuite test, clDice, HD95, audit croise, CC, Dice agrege)
+                  F1-F4 (Kendall gele, batch, validation, early stop)
+                  G1-G4 (checkpoint cls, seuil cls, HD95 relatif, repli CRC)
+                  K1-K2 (alpha_FDR auto, biais de taille des annotations)
+  Contributions : N1-N2 selectif + conforme | E1 conforme par groupe
+                  E2 audit d'annotations   | J1-J3 deference conjointe
+                  U1-U4 baselines d'incertitude, SS2D, puissance
+                  P1 decomposition epistemique/aleatoire + deference
+                  P2 information mutuelle seg/cls | P3 puissance Mondrian
+                  P4 degradation et recalibration inter-dataset
+  Desactives    : D1 fusion frontiere, D3 SWA, D4 TTA multi-echelle
+                  (effets mesures nuls ou negatifs ; flags conserves)
+  Ecarte        : le 'lemme EDL -> CRC'. La condition du theoreme porte
+                  sur la monotonie de la PERTE en lambda, pas sur celle
+                  du score d'incertitude ; et FNR(lambda) est monotone
+                  pour toute carte de probabilite, EDL comme MC-Dropout.
+                  Un lemme faux vaut moins que pas de lemme.
+==============================================================================
+Corrections : fuite-test, clDice, HD95, audit croise, largest-CC, Dice agrege, Kendall
+Ajouts      : tete frontiere, supervision profonde, SWA, TTA multi-echelle
+Originalite : CRC conditionnel, detection d'erreurs d'annotation, cout clinique
+
+[Z1] DETERMINISTIC = True
+==============================================================================
+[MANIFESTE] EXPERIMENT = 'external'
+            SESSION 3 — validation externe (~10 min)
+    ENCODER_NAME             = resnet34
+    IMG_SIZE                 = 384
+    USE_BOUNDARY             = True
+    USE_CAM                  = True
+    USE_DUAL_DECODER         = True
+    USE_EDL                  = True
+    USE_EGAT                 = True
+    USE_MAMBA                = True
+    USE_SIZE_AWARE           = True
+Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px
+Batch 8 x accum 1 = 8 effectif
+Labels: 437 benins | 210 malins | total=647
+MicroSampler boost = 1.0 (desactive)
+RUN_NAME = v58_external_resnet34_384_s42   RUN_TAG = v58_external_resnet34_384_s42
+
+Augmentation OK @ 384px
+
+========================================================================
+  [C4] AUDIT CROISE DES SPLITS
+========================================================================
+  Images totales            : 647
+  Doublons EXACTS inter-split : 0 groupe(s)
+  Quasi-doublons inter-split  : 1 groupe(s)
+
+  Exemples (max 10) :
+    train/benign (395)  <->  test/benign (411)
+
+  -> 1 image(s) a purger de 'train'
+========================================================================
+
+Creation DataLoaders...
+  [train] 444 images  (1 exclues)
+  [val] 101 images
+  [test] 101 images
+  [train]  444 imgs | GT moy:9.27% min:0.277% | micro(<1%):37 | multifocal(CC>1):32
+  [val  ]  101 imgs | GT moy:9.49% min:0.525% | micro(<1%): 7 | multifocal(CC>1): 7
+  [test ]  101 imgs | GT moy:10.07% min:0.368% | micro(<1%):17 | multifocal(CC>1):11
+
+  [C5] Les lesions multifocales ci-dessus etaient tronquees par
+       keep_largest_cc en v24. Corrige en cellule 6.
+  [Sampler] equilibrage classe seul (micro_boost desactive)
+DataLoaders OK
+
+====================================================================================
+  [L1] AUDIT DE FUITE PAR PRE-ENTRAINEMENT
+====================================================================================
+  MODE MANIFESTE : PRETRAIN_MANIFEST vide -> saute.
+  C'est le mode DECISIF et il ne coute rien. Recuperez la liste des
+  jeux du corpus de pre-entrainement et collez-la ci-dessus.
+
+  MODE EMPREINTES
+  Empreintes calculees sur 646 de vos images.
+  PRETRAIN_IMG_DIR vide ou introuvable -> saute.
+  Ce mode n'est realiste que sur un sous-ensemble du corpus.
+
+  Empreintes exportees -> /kaggle/working/fingerprints_ours.json
+
+====================================================================================
+  PARAGRAPHE A INSERER EN METHODES
+====================================================================================
+  "We could not establish whether our evaluation data appear in the
+   pre-training corpora of publicly released ultrasound foundation
+   models. We therefore report results using ImageNet initialisation
+   only, and release image fingerprints so that this can be checked."
+====================================================================================
+
+mamba-ssm : OK
+
+config.json:   0%|          | 0.00/156 [00:00<?, ?B/s]
+model.safetensors:   0%|          | 0.00/87.3M [00:00<?, ?B/s]
+Encodeur resnet34: out_channels=[3, 64, 64, 128, 256, 512]
+  [FIX-ASPP] c5 = 12x12 px -> dilatations [1, 2, 5] (au lieu de [6,12,18], dont 2 branches inoperantes)
+EviMambaCRC v29: 32.49M params | dual=True | deep_sup=True | dropblock=True | evid_seg=True | resnet34 @ 384px
+  DropBlock : 7 modules
+  (v24 = 123.11M @ resnet50/256 -> reduction 74%)
+  sanity forward: seg(1, 1, 384, 384) bnd(1, 1, 384, 384) ev(1, 2) aux=0 (eval -> 0 attendu)
+
+Losses + metriques OK
+  [D1] fuse_logit() — tete frontiere exploitee (grille [0.0])
+  [D2] deep_supervision_loss() — poids [0.5, 0.3, 0.2]
+  [D4] TTA 1 echelles x 4 transformations = 4 vues a l'evaluation
+  [C2] clDice corrige (pas de sigmoid sur le GT)
+  [C3] HD95 -> NaN sur prediction vide, empty_rate separe
+  [C5] keep_components(ratio=0.10) remplace keep_largest_cc
+  [C6] aggregate_dice() disponible en plus du Dice par image
+
+====================================================================================
+  [S1] PROFILAGE DU PIPELINE
+====================================================================================
+  batches : 55 train | 13 val
+  etape                                      par batch   par epoch
+------------------------------------------------------------------------------------
+  chargement seul (CPU + augmentation)          0.190s       10.5s
+  entrainement complet (charg+fwd+bwd)          2.474s      136.1s
+  validation 1 vue                              0.479s        6.2s
+  validation 4 vues                             1.682s       21.9s
+------------------------------------------------------------------------------------
+  Epoch avec TTA 4 vues : 158.0s   |  avec 1 vue : 142.3s (10% de moins)
+  Part du CHARGEMENT dans une etape d'entrainement : 8%
+------------------------------------------------------------------------------------
+  => Le GPU est le goulot. FAST_VAL_TTA et channels_last sont les
+     bons leviers ; le chargement n'est pas en cause.
+  Estimation a 100 epochs : 4.4 h (4 vues) | 4.0 h (1 vue)
+  Estimation a 120 epochs : 5.3 h (4 vues) | 4.7 h (1 vue)
+  Estimation a 150 epochs : 6.6 h (4 vues) | 5.9 h (1 vue)
+====================================================================================
+
+
+---------------------------EviMamba-CRC v32 — resnet34@384 — v58_external_resnet34_384_s42----------------------------
+----------------------------------------------------------------------------------------------------------------------
+  Ep  Ph  TrainD  ValD    AUC     Acc     F1     ECE    KLw   Kendall                    LR-enc  Save
+----------------------------------------------------------------------------------------------------------------------
+   1 P1  0.214  0.163  0.5069   49.5%  0.414  0.1443  0.0000  thr=0.40  w_seg=2.69 w_bnd=1.00 w_cls=1.00 3.0e-05  SEG+CMB
+   2 P1  0.263  0.164  0.4355   54.5%  0.303  0.1086  0.0000  thr=0.45  w_seg=2.69 w_bnd=1.00 w_cls=1.00 3.0e-05  SEG
+   3 P1  0.265  0.173  0.5810   66.3%  0.261  0.1104  0.0000  thr=0.45  w_seg=2.69 w_bnd=1.00 w_cls=1.00 3.0e-05  SEG+CMB
+   4 P1  0.274  0.308  0.6740   68.3%  0.273  0.1533  0.0000  thr=0.45  w_seg=2.68 w_bnd=1.00 w_cls=1.01 2.9e-05  SEG+CMB
+   5 P1  0.298  0.406  0.6621   64.4%  0.000  0.0904  0.0000  thr=0.45  w_seg=2.68 w_bnd=1.00 w_cls=1.01 2.9e-05  SEG+CMB
+   6 P1  0.307  0.517  0.6747   65.3%  0.000  0.1343  0.0000  thr=0.40  w_seg=2.67 w_bnd=1.00 w_cls=1.01 2.8e-05  SEG+CMB
+   7 P1  0.315  0.541  0.7143   67.3%  0.108  0.1475  0.0000  thr=0.35  w_seg=2.67 w_bnd=1.00 w_cls=1.01 2.8e-05  SEG+CMB
+   8 P1  0.338  0.614  0.8639   74.3%  0.409  0.1974  0.0000  thr=0.40  w_seg=2.67 w_bnd=1.00 w_cls=1.01 2.7e-05  SEG+CMB
+   9 P1  0.320  0.625  0.8489   78.2%  0.593  0.2202  0.0000  thr=0.40  w_seg=2.66 w_bnd=1.01 w_cls=1.01 2.7e-05  SEG+CMB
+  10 P1  0.327  0.652  0.8710   83.2%  0.702  0.2599  0.0000  thr=0.45  w_seg=2.66 w_bnd=1.01 w_cls=1.02 2.6e-05  SEG+CMB
+  11 P1  0.345  0.693  0.8502   81.2%  0.708  0.2362  0.0000  thr=0.50  w_seg=2.66 w_bnd=1.01 w_cls=1.02 2.5e-05  SEG+CMB
+  12 P1  0.372  0.706  0.8554   79.2%  0.667  0.2216  0.0000  thr=0.50  w_seg=2.65 w_bnd=1.01 w_cls=1.02 2.4e-05  SEG+CMB
+  13 P1  0.375  0.725  0.8831   83.2%  0.738  0.2275  0.0000  thr=0.50  w_seg=2.65 w_bnd=1.01 w_cls=1.02 2.3e-05  SEG+CMB
+  14 P1  0.389  0.737  0.9026   81.2%  0.667  0.2034  0.0000  thr=0.55  w_seg=2.65 w_bnd=1.01 w_cls=1.02 2.2e-05  SEG+CMB
+  15 P1  0.398  0.740  0.8957   84.2%  0.771  0.2107  0.0000  thr=0.50  w_seg=2.64 w_bnd=1.02 w_cls=1.02 2.1e-05  SEG+CMB
+  16 P1  0.405  0.744  0.9162   86.1%  0.759  0.2518  0.0000  thr=0.60  w_seg=2.64 w_bnd=1.02 w_cls=1.02 2.0e-05  SEG+CMB
+  17 P1  0.399  0.753  0.9353   85.1%  0.789  0.1732  0.0000  thr=0.60  w_seg=2.64 w_bnd=1.02 w_cls=1.03 1.9e-05  SEG+CMB
+  18 P1  0.423  0.752  0.9260   83.2%  0.779  0.1513  0.0000  thr=0.60  w_seg=2.64 w_bnd=1.02 w_cls=1.03 1.8e-05  
+  19 P1  0.431  0.767  0.9149   82.2%  0.775  0.1187  0.0000  thr=0.70  w_seg=2.63 w_bnd=1.02 w_cls=1.03 1.7e-05  SEG
+  20 P1  0.453  0.763  0.9186   83.2%  0.767  0.1655  0.0000  thr=0.50  w_seg=2.63 w_bnd=1.02 w_cls=1.03 1.5e-05  
+  21 P1  0.428  0.773  0.9089   84.2%  0.784  0.1699  0.0000  thr=0.80  w_seg=2.63 w_bnd=1.02 w_cls=1.03 1.4e-05  SEG

@@ -1,0 +1,796 @@
+
+segmentation-models-pytorch: OK
+statsmodels: OK
+Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...
+compilation : OK
+mamba-ssm: OK
+Roues sauvegardees pour les prochains runs : ['causal_conv1d-1.7.0-cp313-cp313-linux_x86_64.whl', 'mamba_ssm-2.3.2.post1-cp313-cp313-linux_x86_64.whl']
+smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1
+
+==============================================================================
+  EviMamba-CRC v32 — version consolidee
+==============================================================================
+  Corrections   : C1-C6 (fuite test, clDice, HD95, audit croise, CC, Dice agrege)
+                  F1-F4 (Kendall gele, batch, validation, early stop)
+                  G1-G4 (checkpoint cls, seuil cls, HD95 relatif, repli CRC)
+                  K1-K2 (alpha_FDR auto, biais de taille des annotations)
+  Contributions : N1-N2 selectif + conforme | E1 conforme par groupe
+                  E2 audit d'annotations   | J1-J3 deference conjointe
+                  U1-U4 baselines d'incertitude, SS2D, puissance
+                  P1 decomposition epistemique/aleatoire + deference
+                  P2 information mutuelle seg/cls | P3 puissance Mondrian
+                  P4 degradation et recalibration inter-dataset
+  Desactives    : D1 fusion frontiere, D3 SWA, D4 TTA multi-echelle
+                  (effets mesures nuls ou negatifs ; flags conserves)
+  Ecarte        : le 'lemme EDL -> CRC'. La condition du theoreme porte
+                  sur la monotonie de la PERTE en lambda, pas sur celle
+                  du score d'incertitude ; et FNR(lambda) est monotone
+                  pour toute carte de probabilite, EDL comme MC-Dropout.
+                  Un lemme faux vaut moins que pas de lemme.
+==============================================================================
+Corrections : fuite-test, clDice, HD95, audit croise, largest-CC, Dice agrege, Kendall
+Ajouts      : tete frontiere, supervision profonde, SWA, TTA multi-echelle
+Originalite : CRC conditionnel, detection d'erreurs d'annotation, cout clinique
+
+[Z1] DETERMINISTIC = True
+==============================================================================
+[MANIFESTE] EXPERIMENT = 'main'
+    ENCODER_NAME             = resnet34
+    IMG_SIZE                 = 384
+    USE_BOUNDARY             = True
+    USE_CAM                  = True
+    USE_DUAL_DECODER         = True
+    USE_EDL                  = True
+    USE_EGAT                 = True
+    USE_MAMBA                = True
+    USE_SIZE_AWARE           = True
+[CKPT] checkpoint principal trouve : best_seg_v63_main_resnet34_384_s42.pth
+       CKPT_TAG_OVERRIDE = 'v63_main_resnet34_384_s42'
+       lecture  : /kaggle/input/datasets/account/evid-ablation-4
+       ecriture : /kaggle/working
+       -> l'entrainement du modele principal sera saute (~2.5 h economisees)
+Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px
+Batch 8 x accum 1 = 8 effectif
+Labels: 437 benins | 210 malins | total=647
+MicroSampler boost = 1.0 (desactive)
+RUN_NAME = v63_main_resnet34_384_s42   RUN_TAG = v63_main_resnet34_384_s42
+
+OK : checkpoint lu dans /kaggle/input/datasets/account/evid-ablation-4   |   CRC_CAL_FRAC = 0.5
+
+Augmentation OK @ 384px
+
+========================================================================
+  [C4] AUDIT CROISE DES SPLITS
+========================================================================
+  Images totales            : 647
+  Doublons EXACTS inter-split : 0 groupe(s)
+  Quasi-doublons inter-split  : 1 groupe(s)
+
+  Exemples (max 10) :
+    train/benign (395)  <->  test/benign (411)
+
+  -> 1 image(s) a purger de 'train'
+========================================================================
+
+Creation DataLoaders...
+  [train] 444 images  (1 exclues)
+  [val] 101 images
+  [test] 101 images
+  [train]  444 imgs | GT moy:9.27% min:0.277% | micro(<1%):37 | multifocal(CC>1):32
+  [val  ]  101 imgs | GT moy:9.49% min:0.525% | micro(<1%): 7 | multifocal(CC>1): 7
+  [test ]  101 imgs | GT moy:10.07% min:0.368% | micro(<1%):17 | multifocal(CC>1):11
+
+  [C5] Les lesions multifocales ci-dessus etaient tronquees par
+       keep_largest_cc en v24. Corrige en cellule 6.
+  [Sampler] equilibrage classe seul (micro_boost desactive)
+DataLoaders OK
+
+====================================================================================
+  [L1] AUDIT DE FUITE PAR PRE-ENTRAINEMENT
+====================================================================================
+  MODE MANIFESTE : PRETRAIN_MANIFEST vide -> saute.
+  C'est le mode DECISIF et il ne coute rien. Recuperez la liste des
+  jeux du corpus de pre-entrainement et collez-la ci-dessus.
+
+  MODE EMPREINTES
+  Empreintes calculees sur 646 de vos images.
+  PRETRAIN_IMG_DIR vide ou introuvable -> saute.
+  Ce mode n'est realiste que sur un sous-ensemble du corpus.
+
+  Empreintes exportees -> /kaggle/working/fingerprints_ours.json
+
+====================================================================================
+  PARAGRAPHE A INSERER EN METHODES
+====================================================================================
+  "We could not establish whether our evaluation data appear in the
+   pre-training corpora of publicly released ultrasound foundation
+   models. We therefore report results using ImageNet initialisation
+   only, and release image fingerprints so that this can be checked."
+====================================================================================
+
+mamba-ssm : OK
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+config.json:   0%|          | 0.00/156 [00:00<?, ?B/s]
+model.safetensors: reconstructing file:   0%|          |  0.00B / 87.3MB            
+model.safetensors: downloading bytes:           |  0.00B            
+Encodeur resnet34: out_channels=[3, 64, 64, 128, 256, 512]
+  [FIX-ASPP] c5 = 12x12 px -> dilatations [1, 2, 5] (au lieu de [6,12,18], dont 2 branches inoperantes)
+EviMambaCRC v29: 32.49M params | dual=True | deep_sup=True | dropblock=True | evid_seg=True | resnet34 @ 384px
+  DropBlock : 7 modules
+  (v24 = 123.11M @ resnet50/256 -> reduction 74%)
+  sanity forward: seg(1, 1, 384, 384) bnd(1, 1, 384, 384) ev(1, 2) aux=0 (eval -> 0 attendu)
+
+Losses + metriques OK
+  [D1] fuse_logit() — tete frontiere exploitee (grille [0.0])
+  [D2] deep_supervision_loss() — poids [0.5, 0.3, 0.2]
+  [D4] TTA 1 echelles x 4 transformations = 4 vues a l'evaluation
+  [C2] clDice corrige (pas de sigmoid sur le GT)
+  [C3] HD95 -> NaN sur prediction vide, empty_rate separe
+  [C5] keep_components(ratio=0.10) remplace keep_largest_cc
+  [C6] aggregate_dice() disponible en plus du Dice par image
+
+====================================================================================
+  [S1] PROFILAGE DU PIPELINE
+====================================================================================
+  batches : 55 train | 13 val
+  etape                                      par batch   par epoch
+------------------------------------------------------------------------------------
+  chargement seul (CPU + augmentation)          0.205s       11.3s
+  entrainement complet (charg+fwd+bwd)          2.076s      114.2s
+  validation 1 vue                              0.848s       11.0s
+  validation 4 vues                             3.081s       40.1s
+------------------------------------------------------------------------------------
+  Epoch avec TTA 4 vues : 154.3s   |  avec 1 vue : 125.2s (19% de moins)
+  Part du CHARGEMENT dans une etape d'entrainement : 10%
+------------------------------------------------------------------------------------
+  => Le GPU est le goulot. FAST_VAL_TTA et channels_last sont les
+     bons leviers ; le chargement n'est pas en cause.
+  Estimation a 100 epochs : 4.3 h (4 vues) | 3.5 h (1 vue)
+  Estimation a 120 epochs : 5.1 h (4 vues) | 4.2 h (1 vue)
+  Estimation a 150 epochs : 6.4 h (4 vues) | 5.2 h (1 vue)
+====================================================================================
+
+==============================================================================
+  ENTRAINEMENT SAUTE — checkpoint trouve : best_seg_v63_main_resnet34_384_s42.pth
+  Les cellules suivantes evaluent ce modele. Mettre
+  SKIP_TRAIN_IF_CKPT=False pour forcer un reentrainement.
+==============================================================================
+
+==============================================================================
+  SELECTION DES CHECKPOINTS — VAL UNIQUEMENT  [C1]
+==============================================================================
+  checkpoint        Dice@0.5      AUC     Acc   BalAcc     Sens/Spec
+------------------------------------------------------------------------------
+  best_seg            80.46%   0.9152  85.15%   86.62%   91.4/81.8  
+  best_cls            80.27%   0.9225  90.10%   88.40%   82.9/93.9  
+  best_combined       80.64%   0.9208  90.10%   89.74%   88.6/90.9  
+------------------------------------------------------------------------------
+  -> segmentation    : best_combined  (critere: Dice)
+  -> classification  : best_combined  (critere: balanced_acc)  [G1]
+     argmax(AUC) aurait donne 'best_cls' : AUC 0.9225 mais Acc 90.10% contre 90.10%. C'est exactement
+     l'erreur qui a coute 11.9 pts d'accuracy en v26.
+  (choix fait sur VAL ; en v25/vn14-n15 il etait fait sur TEST)
+
+==============================================================================
+  [R2] TETE DE SEGMENTATION — sigmoide vs evidentielle (Beta), sur VAL
+==============================================================================
+  sigmoid      Val Dice =  81.05%  (seuil 0.64)
+  evidential   Val Dice =  81.01%  (seuil 0.46)
+------------------------------------------------------------------------------
+  Retenu : 'sigmoid'  (ecart -0.04 pt)
+  La tete evidentielle ne gagne pas sur le Dice — resultat attendu et
+  a rapporter tel quel. Sa carte epistemique reste utilisee pour le
+  selectif [N1] et le conforme [N2], ou elle apporte l'information
+  qu'une entropie de Bernoulli ne peut pas donner.
+==============================================================================
+
+==============================================================================
+  [D1] FUSION FRONTIERE + SEUIL — grille conjointe sur VAL
+==============================================================================
+  Rappel : bnd_head etait entrainee depuis v16 puis jetee a l'inference.
+   lambda_b   seuil   Val Dice
+------------------------------------------------------------------------------
+       0.00    0.64     81.05%  <--
+------------------------------------------------------------------------------
+  Retenu : lambda_b = 0.00 | seuil = 0.64 -> Val Dice = 81.05%
+  lambda_b = 0 : la fusion frontiere n'apporte rien sur ce modele.
+  Plage de seuils a <=0.5 pt du max : [0.48, 0.80]  (robustesse)
+
+  Temperature : T(NLL)=0.400 (NLL=0.2808, ECE_val=0.0163)
+                T(ECE)=0.390 (ECE_val=0.0162)
+  Retenu : T = 0.400  (critere 'nll')
+
+==============================================================================
+  [G2] SEUIL DE DECISION DE LA CLASSIFICATION — calibre sur VAL
+==============================================================================
+
+  /!\ seuil 0.30 a plus de 0.15 de 0.50 :
+      signe de surapprentissage sur 101 images de validation.
+      Repli sur 0.50 (argmax). Mesure v42 : 0.81 donnait 91.09% sur
+      le test contre 94.06% a l'argmax.
+  critere          seuil   Acc VAL   BalAcc    Sens    Spec
+------------------------------------------------------------------------------
+  accuracy          0.82    92.08%   89.91%   82.9%   97.0%
+  balanced_acc      0.30    91.09%   91.17%   91.4%   90.9%  <--
+  f1                0.82    92.08%   89.91%   82.9%   97.0%
+  (argmax=0.50)     0.50    90.10%   89.74%   88.6%   90.9%   <- comportement v26
+------------------------------------------------------------------------------
+  Retenu : seuil = 0.50 (critere 'balanced_acc')
+
+  /!\ Le critere 'balanced_acc' coute 1.98 pts d'accuracy sur VAL
+      (90.10% contre 92.08% au seuil 0.82).
+      Avec 437 benins pour 210 malins, l'accuracy equilibree privilegie
+      la sensibilite au detriment de l'accuracy brute. Si votre cible
+      est l'accuracy, mettre CLS_THR_CRITERION='accuracy' -- et le
+      declarer en Methodes. Choisir APRES avoir vu le test serait du
+      p-hacking ; choisir maintenant, sur VAL, est legitime.
+==============================================================================
+
+==============================================================================
+  EviMamba-CRC v32 — TEST SET  [resnet34 @ 384px, seed 42]
+==============================================================================
+
+  SEGMENTATION  [ckpt=best_combined | thr=0.64 | lambda_bnd=0.00 | TTA 4 vues | CC>=10% | n=101]
+  Dice (moyen par image) :  80.35% +/- 23.02
+  Dice (agrege)          :  81.89%   [C6] definition alternative
+  IoU  (moyen par image) :  71.72%
+  IoU  (agrege)          :  69.33%
+  HD95                   :  28.98 px = 7.55% de la largeur  [C3][G3]
+                           (sur 101/101 images non vides ; comparer en % entre resolutions)
+  Predictions vides      :   0.00%
+  Sensibilite / Specif.  : 87.76% / 96.97%
+
+  CLASSIFICATION  [ckpt=best_combined | TTA 4 vues | T=0.400 | seuil=0.50]
+  Accuracy    :  90.10%   (91/101 images)   [seuil 0.50]
+    (a seuil 0.50 / argmax : 91.09% — comportement v26)
+  AUC-ROC     : 0.9338
+  F1-Score    :  85.71%
+  Sensibilite :  85.71%  (rappel malin)
+  Specificite :  92.42%  (rappel benin)
+  ECE brute   : 0.0637
+  ECE calibree: 0.0201
+==============================================================================
+
+  Dice par image = 80.35% ; Dice agrege = 81.89%.
+  Ecart mesure = +1.54 pts SUR NOS PROPRES
+  predictions. C'est un fait verifiable.
+
+  CE QUI N'EST PAS ETABLI : que cet ecart explique une partie du fosse
+  avec BS-Mamba (92.13%) ou SAM-VMamba (90.62%). Cela supposerait de
+  classe 'normal' (masque vide correctement predit vide -> Dice = 1.0).
+  A VERIFIER dans leur section Methodes AVANT de s'appuyer dessus. Tant
+  que ce n'est pas fait, formuler ainsi :
+    "We report both conventions because they differ by 1.54 points on our
+     predictions; comparisons that do not state the convention are
+
+Sauvegarde -> /kaggle/working/results_v63_main_resnet34_384_s42/
+
+========================================================================
+  OK : Dice test 80.35 (attendu 80.35) — source /kaggle/input/datasets/account/evid-ablation-4
+========================================================================
+
+========================================================================
+  [E] TEST INTERNE : 4 VUES (TTA) CONTRE 1 VUE, meme seuil
+========================================================================
+                  Dice   HD95 (px)    vides
+  tta4           80.35       28.98     0.0%
+  1vue           80.13       28.14     1.0%
+
+  Comparaison utile pour le §5.4 : HD95 des references (1 vue) :
+  U-Net 37,33 | U-Net++ 29,50 / 32,31 | DeepLabV3+ 29,24 / 35,31 px
+
+==============================================================================
+  (a) CORRELATION INCERTITUDE <-> DICE   [test set]
+==============================================================================
+  score         Spearman rho    p-value   interpretation
+------------------------------------------------------------------------------
+  epistemic           -0.441   3.85e-06   modere
+  entropy             -0.304   1.96e-03   modere
+  band_frac           -0.700   3.69e-16   fort
+  tta_disag           -0.412   1.82e-05   modere
+  inv_area            -0.000   9.98e-01   faible
+  edl_cls             -0.181   7.03e-02   faible
+------------------------------------------------------------------------------
+  Meilleur predicteur d'echec : 'band_frac' (rho=-0.700)
+  => Le cadre evidentiel SAIT quand il se trompe. La prediction
+     selective (cellule 11) et le CRC (cellule 12) sont viables,
+
+==============================================================================
+  (b) D'OU VIENT LE DEFICIT DE DICE ?
+==============================================================================
+  En retirant les  0 pires images : Dice = 80.35% (n=101)
+  En retirant les  3 pires images : Dice = 82.81% (n=98)
+  En retirant les  5 pires images : Dice = 84.36% (n=96)
+  En retirant les 10 pires images : Dice = 87.08% (n=91)
+
+  Images a Dice<20% : 5 (5.0%)
+  Elles coutent 4.01 pts de Dice moyen.
+  => Le levier est la QUEUE D'ECHECS, pas le corps de la distribution.
+     Optimiser la loss sur les cas deja bons ne rapporte rien.
+
+==============================================================================
+  (c) CAS D'ECHEC — a inspecter visuellement
+==============================================================================
+             fn label  dice   iou gt_area_%  n_cc  vide  micro u_best
+malignant (173) malin  0.00  0.00      5.80     1 False  False 0.6454
+malignant (169) malin  0.00  0.00      0.51     1 False   True 0.0884
+   benign (116) benin  0.00  0.00      1.22     1 False  False 1.1202
+   benign (212) benin  6.75  3.49      8.46     1 False  False 3.5980
+   benign (257) benin 10.09  5.31      2.37     1 False  False 0.4864
+malignant (116) malin 26.05 14.98      5.39     1 False  False 0.1042
+malignant (107) malin 31.83 18.92     12.14     1 False  False 0.8987
+   benign (272) benin 37.35 22.96      6.50     1 False  False 0.1931
+   benign (360) benin 38.96 24.20      4.04     1 False  False 0.1625
+   benign (371) benin 40.24 25.19     18.55     2 False  False 1.1600
+    benign (94) benin 44.52 28.63      2.32     1 False  False 1.0465
+   benign (298) benin 56.35 39.23      5.02     1 False  False 0.4440
+   benign (423) benin 61.97 44.90      6.60     1 False  False 0.2975
+ malignant (60) malin 63.12 46.11     16.32     1 False  False 0.2185
+    benign (86) benin 64.01 47.07      0.68     1 False   True 0.1082
+
+  Sur les 10 pires : 1 micro-lesions (<1% de surface)
+  Multifocales dans le test : 11 images
+  => Confirme : les echecs NE SONT PAS des micro-lesions.
+     Le MicroSampler/Tversky-micro de v24 ciblait un faux probleme.
+
+<Figure size 2000x1000 with 18 Axes>
+
+  ACTION : ouvrir fig_failures.png. Si des masques GT sont errones,
+  le documenter et rapporter les resultats avec ET sans ces cas.
+
+==============================================================================
+  [N1] CHOIX DU SCORE D'INCERTITUDE — sur VAL  [C1]
+==============================================================================
+  score         rho(VAL)   AUC-RC    E-AURC   Dice@90%   Dice@80%
+------------------------------------------------------------------------------
+  epistemic       -0.629    86.46    0.0302     85.12%     87.97%
+  entropy         -0.477    85.98    0.0392     84.97%     87.44%
+  band_frac       -0.825    86.93    0.0135     85.75%     87.33%
+  tta_disag       -0.634    86.47    0.0294     84.68%     87.17%
+  inv_area         0.087    80.23    0.1379     80.49%     79.50%
+  edl_cls         -0.019    80.29    0.0988     80.29%     80.05%
+------------------------------------------------------------------------------
+  Critere 'e_aurc' -> score retenu : 'band_frac'
+  (l'ancien critere AUC-RC aurait donne : 'band_frac')
+
+==============================================================================
+  [N1] COURBE RISQUE-COUVERTURE — TEST  (score='band_frac')
+==============================================================================
+   Couverture     n    Dice %  +/- std  echecs<20%  Dice agrege
+------------------------------------------------------------------------------
+         100%   101    80.35%   23.02           5       81.89%
+          95%    96    83.25%   19.25           3       83.95%
+          90%    91    85.65%   15.35           1       86.66%
+          85%    86    86.09%   15.48           1       87.39%
+          80%    81    86.50%   15.60           1       88.25%
+          75%    76    88.09%   13.87           1       89.79%
+          70%    71    88.02%   14.34           1       89.84%
+          60%    61    89.09%   12.79           1       90.32%
+==============================================================================
+
+  Dice > 90% non atteint sur cette grille.
+  Meilleur : 89.09% a 60% de couverture.
+  -> etendre COVERAGE_GRID vers 0.60/0.50, ou ameliorer le score.
+
+==============================================================================
+  [N1] REJET SELECTIF — CLASSIFICATION (utilite clinique)
+==============================================================================
+   Couverture     n   Accuracy  Sens. malin
+------------------------------------------------------------------------------
+         100%   101     90.10%       85.71%
+          95%    96     92.71%       88.24%
+          90%    91     93.41%       90.62%
+          85%    86     93.02%       90.00%
+          80%    81     95.06%       93.10%
+          75%    76     96.05%       96.30%
+          70%    71     95.77%       96.00%
+          60%    61     95.08%       95.45%
+==============================================================================
+
+<Figure size 1300x460 with 2 Axes>
+
+==============================================================================
+  [E3] TRADUCTION CLINIQUE — charge de travail vs qualite
+==============================================================================
+  Cohorte de reference : 1000 examens.
+------------------------------------------------------------------------------
+   Couverture  Dice auto  Cas deferes  Charge (h)  Manques evites
+------------------------------------------------------------------------------
+         100%     80.35%            0         0.0               0
+          95%     83.25%           50         3.3              20
+          90%     85.65%          100         6.7              40
+          85%     86.09%          150        10.0              40
+          80%     86.50%          200        13.3              40
+          75%     88.09%          250        16.7              40
+          70%     88.02%          300        20.0              40
+          60%     89.09%          400        26.7              40
+==============================================================================
+  Phrase type : "Deferring the X% most uncertain cases costs H hours of
+  Ajuster MINUTES_PER_CASE avec un clinicien co-auteur.
+
+==============================================================================================
+  [J1] AURC / E-AURC — plage complete de couverture
+==============================================================================================
+  Oracle segmentation   : AURC = 0.0789
+  Oracle classification : AURC = 0.0056
+  (borne inferieure atteinte par un trieur parfait ; E-AURC = 0)
+----------------------------------------------------------------------------------------------
+  score           tache        rho     AURC   E-AURC  AURC alea.   qualite du tri
+----------------------------------------------------------------------------------------------
+  epistemic       seg        0.441   0.1238   0.0449      0.1983   bon
+  epistemic       cls        0.033   0.0766   0.0711      0.0893   faible
+  entropy         seg        0.304   0.1336   0.0547      0.1959   bon
+  entropy         cls        0.066   0.0741   0.0685      0.0964   moyen
+  band_frac       seg        0.700   0.1008   0.0219      0.1897   excellent
+  band_frac       cls        0.106   0.0632   0.0577      0.0916   moyen
+  tta_disag       seg        0.412   0.1202   0.0413      0.1922   bon
+  tta_disag       cls        0.067   0.0697   0.0641      0.1030   moyen
+  inv_area        seg        0.000   0.2010   0.1221      0.1938   faible
+  inv_area        cls       -0.080   0.1075   0.1020      0.0966   faible
+  edl_cls         seg        0.181   0.1529   0.0740      0.2034   moyen
+  edl_cls         cls        0.219   0.0828   0.0773      0.1103   moyen
+----------------------------------------------------------------------------------------------
+  Meilleur trieur segmentation   : 'band_frac' (E-AURC 0.0219)
+  Meilleur trieur classification : 'band_frac' (E-AURC 0.0577)
+
+==============================================================================================
+  [J2] POLITIQUE DE DEFERENCE CONJOINTE — poids ajuste sur VAL
+==============================================================================================
+  score segmentation : 'band_frac'   score classification : EDL (2/S)
+       w   E-AURC seg   E-AURC cls    moyenne   (sur VAL)
+----------------------------------------------------------------------------------------------
+    0.00       0.0135       0.0598     0.0366
+    0.25       0.0521       0.0937     0.0729
+    0.50       0.0690       0.1052     0.0871
+    0.75       0.0818       0.1045     0.0931
+    1.00       0.0988       0.1052     0.1020
+----------------------------------------------------------------------------------------------
+  w retenu = 0.00   (w=0 : politique purement segmentation, w=1 : purement classification)
+
+  Cout de la politique UNIQUE par rapport aux politiques specialisees :
+  politique                    E-AURC seg   E-AURC cls
+----------------------------------------------------------------------------------------------
+  specialisee segmentation         0.0219       0.0577
+  specialisee classification       0.0739       0.0672
+  CONJOINTE (w=0.00)               0.0219       0.0577
+----------------------------------------------------------------------------------------------
+  Perte de la politique unique : +0.0000 en seg (+0% relatif), -0.0095 en cls (-14% relatif)
+  Rapporter les DEUX : un cout absolu de 0.005 peut representer +26% de
+  risque relatif si le E-AURC specialise est deja bas. Ne pas ecrire
+  'sans sacrifice' si le relatif depasse 20%.
+  => Une seule decision de deference coute presque rien, en absolu comme
+     operationnelle est obtenue sans sacrifice mesurable.
+
+==============================================================================================
+  COURBE CONJOINTE — un seul ordre de deference (w=0.00)
+==============================================================================================
+   couverture     n    Dice %  Dice agr.  Accuracy %  Sens. malin
+----------------------------------------------------------------------------------------------
+         100%   101    80.35%     81.89%      90.10%       85.71%
+          95%    96    83.25%     83.95%      90.62%       85.29%
+          90%    91    85.65%     86.66%      90.11%       84.38%
+          85%    86    86.09%     87.39%      89.53%       82.76%
+          80%    81    86.50%     88.25%      88.89%       80.00%
+          75%    76    88.09%     89.79%      92.11%       82.61%
+          70%    71    88.02%     89.84%      91.55%       80.00%
+          60%    61    89.09%     90.32%      91.80%       75.00%
+==============================================================================================
+
+==============================================================================================
+  [J3] LES DEUX TACHES DESIGNENT-ELLES LES MEMES CAS DIFFICILES ?
+==============================================================================================
+  Correlation de Spearman u_seg / u_cls : +0.302  (p=2.13e-03)
+
+  Recouvrement des cas deferes (indice de Jaccard) :
+   couverture  n defere   Jaccard   lecture
+----------------------------------------------------------------------------------------------
+          95%         5     0.111   desaccord
+          90%        10     0.053   desaccord
+          85%        15     0.071   desaccord
+          80%        20     0.081   desaccord
+          75%        25     0.190   desaccord
+----------------------------------------------------------------------------------------------
+  Desaccord : segmentation et classification echouent sur des images
+  differentes. Une politique unique impose alors un arbitrage reel,
+  qu'il faut expliciter et justifier cliniquement.
+
+<Figure size 1700x460 with 4 Axes>
+============================================================================================
+  [P1] DECOMPOSITION DE L'INCERTITUDE — tete de classification
+============================================================================================
+  quantite                     moyenne  ecart-type   rho avec l erreur cls
+--------------------------------------------------------------------------------------------
+  totale  H[p_bar]              0.3930      0.1024                   0.231
+  aleatoire  E_Dir[H]           0.3350      0.0779                   0.231
+  epistemique  MI               0.0580      0.0270                   0.223
+  vacuite  K/S                  0.2761      0.1342                   0.219
+--------------------------------------------------------------------------------------------
+  Part aleatoire de l'incertitude totale : 85.2%
+  Si cette part domine, l'ambiguite est dans les IMAGES et il ne faut
+  pas attendre de gain d'un modele plus gros. Si la part epistemique
+  domine, c'est un manque de donnees -- et le pre-entrainement externe
+  devient le bon investissement.
+
+============================================================================================
+  [P1] TROIS POLITIQUES DE DEFERENCE — meme modele, criteres differents
+============================================================================================
+  politique               E-AURC cls  E-AURC seg   Acc@80%   Dice@80%   lecture clinique
+--------------------------------------------------------------------------------------------
+  totale                      0.0761      0.0740    96.30%     80.93%   cas difficiles, toutes causes
+  epistemique                 0.0769      0.0739    95.06%     80.83%   hors competence -> acquerir une donnee
+  aleatoire                   0.0761      0.0740    96.30%     80.93%   ambigu -> consensus multi-lecteurs
+  vacuite                     0.0773      0.0740    95.06%     80.83%   reference (score utilise jusqu'ici)
+--------------------------------------------------------------------------------------------
+  Meilleur trieur pour la classification : 'aleatoire'
+  Le tableau justifie -- ou non -- l'interet de decomposer : si 'totale'
+  gagne partout, la decomposition reste interessante cliniquement mais
+  n'apporte rien en performance. A rapporter tel quel.
+
+  Recouvrement des cas deferes a 80% de couverture (Jaccard) :
+            totale  epistemiq  aleatoire    vacuite
+  total      1.000      0.905      1.000      0.905
+  epist      0.905      1.000      0.905      1.000
+  aleat      1.000      0.905      1.000      0.905
+  vacui      0.905      1.000      0.905      1.000
+  Un Jaccard bas entre 'epistemique' et 'aleatoire' signifie que les deux
+  rend la distinction utile en pratique.
+
+============================================================================================
+  [P2] DEPENDANCE ENTRE LES INCERTITUDES DES DEUX TACHES
+============================================================================================
+  Information mutuelle I(u_seg ; u_cls) : 0.1478 nats
+  Reference I(u_cls ; u_cls)            : 3.3540 nats  (borne haute)
+  Part de dependance capturee           : 4.4%
+  Spearman                              : +0.302 (p=2.13e-03)
+--------------------------------------------------------------------------------------------
+  MISE EN GARDE : l'estimateur k-NN de mutual_info_regression est bruite
+  a n=101. Ne pas conclure d'un ecart de 0.05 nat. La mesure
+  DIRECTE du cout de la politique unique reste la table [J2] : elle
+  compare des E-AURC, pas une dependance statistique.
+============================================================================================
+
+  [CRC] evaluation sur 101 images disjointes de la calibration
+==============================================================================
+  [N2] CONFORMAL RISK CONTROL — alpha_FNR=0.10 alpha_FDR=auto
+==============================================================================
+  Calibration : 50 images de VAL | Verification held-out : 51
+  Calcul des courbes de risque...
+  [K1] alpha_FDR choisi automatiquement : 0.13 (minimal donnant lambda_inner > lambda_outer)
+  n_cal = 50 -> terme d'inflation B/(n+1) = 0.0196
+  alpha minimal atteignable : FNR 0.0287 | FDR 0.1290
+
+  Contour EXTERNE (FNR <= 0.10) : lambda = 0.14 (risque calib. 0.0792) OK
+  Contour INTERNE (FDR <= 0.13) : lambda = 0.96 (risque calib. 0.1116) OK
+
+------------------------------------------------------------------------------
+                                cible   VAL held-out       TEST
+------------------------------------------------------------------------------
+  FNR (contour externe)         0.100         0.0396     0.0484
+  FDR (contour interne)         0.130         0.1781     0.1553
+------------------------------------------------------------------------------
+  Contour externe sur TEST : GARANTIE RESPECTEE
+
+  Aire moyenne : interne 8.84% | GT 10.07% | externe 15.40%
+  Largeur relative de la bande : 6.56% de l'image
+  Couverture moyenne du GT par le contour externe : 95.16%
+
+------------------------------------------------------------------------------
+    alpha  lambda_out   FNR test  aire out %  Dice@lam_out
+------------------------------------------------------------------------------
+     0.05        0.04     0.0132       32.42        62.68%
+     0.10        0.14     0.0484       15.40        76.96%
+     0.15        0.54     0.1020       11.92        80.29%
+     0.20        0.84     0.1371       10.32        81.03%
+     0.30        0.98     0.2293        8.03        79.02%
+==============================================================================
+
+<Figure size 1680x440 with 4 Axes>
+
+==============================================================================
+  [E1] CRC CONDITIONNEL PAR GROUPE — 3 terciles d'aire PREDITE
+==============================================================================
+  Bornes des terciles (aire predite) : 4.74%, 12.22%
+------------------------------------------------------------------------------
+   groupe  n_cal  borne eff.   lambda  FNR val-ho  n_test  FNR test
+------------------------------------------------------------------------------
+        0     17      0.0471     0.04      0.0065      35    0.0157
+        1     16      0.0438     0.04      0.0030      27    0.0246
+        2     17      0.0471     0.16      0.0561      39    0.0565
+------------------------------------------------------------------------------
+  Controle : le lambda MARGINAL viole-t-il la garantie par groupe ?
+    groupe 0 (n= 35) : FNR = 0.0532
+    groupe 1 (n= 27) : FNR = 0.0425
+    groupe 2 (n= 39) : FNR = 0.0482
+
+  => Aucune violation par groupe sous le lambda marginal.
+     A rapporter honnetement : sur ce jeu, le CRC conditionnel
+     n'etait pas necessaire. Le protocole reste utile comme
+     verification, et le resultat negatif merite d'etre publie.
+
+  FNR global : marginal 0.0484 | conditionnel 0.0338 (cible 0.10)
+==============================================================================
+
+==============================================================================
+  [P3] PUISSANCE DE LA GARANTIE PAR GROUPE (Hoeffding)
+==============================================================================
+  n >= log(2/delta) / (2 eps^2)  ->  eps = sqrt(log(2/delta) / (2n))
+   groupe  n_cal   eps a delta=0.05   eps a delta=0.10
+------------------------------------------------------------------------------
+        0     17              0.329              0.297
+        1     16              0.340              0.306
+        2     17              0.329              0.297
+------------------------------------------------------------------------------
+  Groupe le moins bien couvert : 1 (n=16, eps=0.340 a delta=0.05)
+  La garantie E[FNR] <= 0.10 tient formellement, mais la
+  couverture empirique n'est connue qu'a +/-0.34 pres.
+  A RAPPORTER : c'est une limite, et l'annoncer est une force.
+    CV n=646, 3 groupes    -> n/groupe  215, eps 0.093
+    CV n=646, 2 groupes    -> n/groupe  323, eps 0.076
+==============================================================================
+
+Pretraitement CLAHE des jeux externes ...
+     1875 images egalisees : /kaggle/input/datasets/orvile/bus-bra-a-breast-ultrasound-dataset/BUSBRA/BUSBRA/Images
+      683 images egalisees : /kaggle/input/datasets/orvile/bus-uclm-breast-ultrasound-dataset/BUS-UCLM Breast ultrasound lesion segmentation dataset/BUS-UCLM Breast ultrasound lesion segmentation dataset/BUS-UCLM/images
+      163 images egalisees : /kaggle/input/datasets/iftekharahmmed/udiat-dataset/UDIAT
+      683 images egalisees : /kaggle/input/datasets/orvile/bus-uclm-breast-ultrasound-dataset/bus_uclm_separated
+OK. Les deux cellules suivantes relancent 14bis et 14ter AVEC CLAHE.
+
+========================================================================================
+  [P5] VALIDATION EXTERNE — CLASSIFICATION SEULE (jeux sans masque)
+========================================================================================
+
+  [UDIAT]
+    163 images | 109 benins, 54 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       83.44%  0.8862 70.97%  0.0794 61.11% 94.50%
+  argmax (seuil 0.50)                          83.44%  0.8862 70.97%  0.0794 61.11% 94.50%
+  T recalibree sur la cible (T=0.674)          83.44%  0.8860 70.97%  0.0526 61.11% 94.50%
+  F: T held-out 50/50 (T=0.759)                82.93%  0.9378 70.83%  0.1017 60.71% 94.44%
+  F: T source, meme moitie d'evaluation        82.93%  0.9372 70.83%  0.0890 60.71% 94.44%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9338 -> externe 0.8862 (-0.0476)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 163 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   163    83.44%
+          90%   147    86.39%
+          80%   130    90.00%
+          70%   114    92.98%
+          60%    98    92.86%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-UCLM]
+    classe 'normal' ignoree (419 images, absente de map)
+    264 images | 174 benins, 90 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       75.38%  0.8160 64.86%  0.1201 66.67% 79.89%
+  argmax (seuil 0.50)                          75.38%  0.8160 64.86%  0.1201 66.67% 79.89%
+  T recalibree sur la cible (T=1.027)          75.38%  0.8176 64.86%  0.0639 66.67% 79.89%
+  F: T held-out 50/50 (T=0.818)                71.97%  0.7862 60.22%  0.1125 59.57% 78.82%
+  F: T source, meme moitie d'evaluation        71.97%  0.7847 60.22%  0.1567 59.57% 78.82%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9338 -> externe 0.8160 (-0.1178)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 264 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%   264    75.38%
+          90%   238    78.99%
+          80%   211    82.46%
+          70%   185    83.78%
+          60%   158    86.71%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+
+  [BUS-BRA]
+    CSV : 1875 etiquettes | 1875 images -> 1875 apparies
+    1875 images | 1268 benins, 607 malins
+  reglage                                         Acc     AUC     F1     ECE   Sens   Spec
+  --------------------------------------------------------------------------------------
+  interne (T et seuil du domaine source)       66.45%  0.6881 46.56%  0.2038 45.14% 76.66%
+  argmax (seuil 0.50)                          66.45%  0.6881 46.56%  0.2038 45.14% 76.66%
+  T recalibree sur la cible (T=1.978)          66.45%  0.6874 46.56%  0.0747 45.14% 76.66%
+  F: T held-out 50/50 (T=1.823)                65.35%  0.6762 47.33%  0.0867 46.79% 74.60%
+  F: T source, meme moitie d'evaluation        65.35%  0.6761 47.33%  0.2110 46.79% 74.60%
+  --------------------------------------------------------------------------------------
+  AUC interne 0.9338 -> externe 0.6881 (-0.2457)
+  L'AUC est invariante au seuil et a la temperature : sa chute mesure
+  le decalage de REPRESENTATION. L'ecart d'ECE entre la 1re et la 3e
+  ligne mesure le decalage de CALIBRATION, corrigeable par 1875 images.
+
+  Classification selective externe :
+   couverture     n  Accuracy
+         100%  1875    66.45%
+          90%  1688    67.71%
+          80%  1500    69.53%
+          70%  1312    72.10%
+          60%  1125    74.40%
+    -> sauvegarde immediate : /kaggle/working/results_v63_main_resnet34_384_s42/external_cls.json
+========================================================================================
+
+========================================================================================================
+  TABLE 12 — VALIDATION EXTERNE
+========================================================================================================
+  jeu         tache               n    Dice  agrege    chute     Acc      AUC     ECE   FNR 0s  garantie
+--------------------------------------------------------------------------------------------------------
+  BUSI (int.) seg + cls         101   80.35   81.89        —   90.10   0.9338  0.0201        —         —
+  UDIAT       classification    163       —       —  -0.0476   83.44   0.8862  0.0794        —         —
+  BUS-UCLM    classification    264       —       —  -0.1178   75.38   0.8160  0.1201        —         —
+  BUS-BRA     classification   1875       —       —  -0.2457   66.45   0.6881  0.2038        —         —
+--------------------------------------------------------------------------------------------------------
+  colonne 'chute' : signee, negative = degradation. Points de Dice pour
+  la segmentation, points d'AUC pour la classification.
+
+========================================================================================================
+  FORMULATION
+========================================================================================================
+  1. La segmentation se degrade fortement hors distribution.
+  2. L'incertitude reste predictive : rho se maintient, voire s'ameliore.
+  3. La deference restitue la performance du domaine source.
+  4. La garantie conforme DOIT etre recalibree : le verdict zero-shot
+     depend du lambda interne, qui varie entre executions identiques.
+     Dix images de la cible suffisent.
+  5. La CLASSIFICATION ne transfere pas : l'AUC perd 0.14 a 0.29, et la
+     recalibration de temperature n'y change rien (elle est monotone).
+     A rapporter comme LIMITE. Le decalage de CALIBRATION, lui, se
+     corrige d'un seul scalaire : l'ECE tombe d'un facteur 2.4 a 8.9.
+========================================================================================================
+
+============================================================================
+  [D] CONTROLE CONFORME — verification held-out sur la validation
+============================================================================
+  LAM_OUTER     = 0.14
+  LAM_INNER     = 0.96
+  fnr_ver       = 0.039581031492927056
+  fdr_ver       = 0.17806457087888142
+  n_cal         = 50
+  CRC_CAL_FRAC  = 0.5
+  (le FNR de TEST est dans la sortie de la cellule 12 ci-dessus)
+
+============================================================================
+  [E] TTA 4 vues contre 1 vue
+============================================================================
+  tta4   Dice 80.35 | HD95 28.98 px | vides 0.0 %
+  1vue   Dice 80.13 | HD95 28.14 px | vides 1.0 %
+
+============================================================================
+  [F] TEMPERATURE EXTERNE : en echantillon contre held-out 50/50
+============================================================================
+  UDIAT     interne (T et seuil du domaine source)         AUC 0.8862  ECE 0.0794
+  UDIAT     argmax (seuil 0.50)                            AUC 0.8862  ECE 0.0794
+  UDIAT     T recalibree sur la cible (T=0.674)            AUC 0.8860  ECE 0.0526
+  UDIAT     F: T held-out 50/50 (T=0.759)                  AUC 0.9378  ECE 0.1017
+  UDIAT     F: T source, meme moitie d'evaluation          AUC 0.9372  ECE 0.0890
+
+  BUS-UCLM  interne (T et seuil du domaine source)         AUC 0.8160  ECE 0.1201
+  BUS-UCLM  argmax (seuil 0.50)                            AUC 0.8160  ECE 0.1201
+  BUS-UCLM  T recalibree sur la cible (T=1.027)            AUC 0.8176  ECE 0.0639
+  BUS-UCLM  F: T held-out 50/50 (T=0.818)                  AUC 0.7862  ECE 0.1125
+  BUS-UCLM  F: T source, meme moitie d'evaluation          AUC 0.7847  ECE 0.1567
+
+  BUS-BRA   interne (T et seuil du domaine source)         AUC 0.6881  ECE 0.2038
+  BUS-BRA   argmax (seuil 0.50)                            AUC 0.6881  ECE 0.2038
+  BUS-BRA   T recalibree sur la cible (T=1.978)            AUC 0.6874  ECE 0.0747
+  BUS-BRA   F: T held-out 50/50 (T=1.823)                  AUC 0.6762  ECE 0.0867
+  BUS-BRA   F: T source, meme moitie d'evaluation          AUC 0.6761  ECE 0.2110
+
+Uploading Dataset https://kaggle.com/datasets/account/complements-resultats ...
+Starting upload for file /kaggle/working/_stage_complements/complements_DEF.json
+
+Uploading: 100%|██████████| 4.82k/4.82k [00:00<00:00, 11.3kB/s]
+Upload successful: /kaggle/working/_stage_complements/complements_DEF.json (5KB)
+
+
+
+Your dataset has been created.
+Files are being processed...
+See at: https://kaggle.com/datasets/account/complements-resultats
+OK -> https://www.kaggle.com/datasets/account/complements-resultats

@@ -1,0 +1,9 @@
+numpy>=1.26
+scipy>=1.16
+matplotlib>=3.8
+Pillow>=10
+# training only (versions recorded in the logs: segmentation-models-pytorch 0.5.0, statsmodels 0.14.6, scipy 1.16.3)
+# torch, segmentation-models-pytorch, statsmodels, scikit-learn, opencv-python, albumentations, mamba-ssm
+# replication training only: torch==2.12.0 (CPU), torchvision==0.27.0
+# preparation of BUSI, near-duplicate audit, and image gallery only
+# opencv-python, pandas, scikit-learn, imagehash

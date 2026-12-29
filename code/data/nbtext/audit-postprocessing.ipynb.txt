@@ -1,0 +1,335 @@
+
+segmentation-models-pytorch: OK
+statsmodels: OK
+Aucune roue precompilee : compilation de mamba-ssm (~75 min, une seule fois)...
+compilation : OK
+mamba-ssm: OK
+Roues sauvegardees pour les prochains runs : ['causal_conv1d-1.7.0-cp313-cp313-linux_x86_64.whl', 'mamba_ssm-2.3.2.post1-cp313-cp313-linux_x86_64.whl']
+smp 0.6.0 | scipy 1.16.3 | statsmodels 0.15.0 | mamba_ssm 2.3.2.post1
+
+==============================================================================
+  EviMamba-CRC v32 — version consolidee
+==============================================================================
+  Corrections   : C1-C6 (fuite test, clDice, HD95, audit croise, CC, Dice agrege)
+                  F1-F4 (Kendall gele, batch, validation, early stop)
+                  G1-G4 (checkpoint cls, seuil cls, HD95 relatif, repli CRC)
+                  K1-K2 (alpha_FDR auto, biais de taille des annotations)
+  Contributions : N1-N2 selectif + conforme | E1 conforme par groupe
+                  E2 audit d'annotations   | J1-J3 deference conjointe
+                  U1-U4 baselines d'incertitude, SS2D, puissance
+                  P1 decomposition epistemique/aleatoire + deference
+                  P2 information mutuelle seg/cls | P3 puissance Mondrian
+                  P4 degradation et recalibration inter-dataset
+  Desactives    : D1 fusion frontiere, D3 SWA, D4 TTA multi-echelle
+                  (effets mesures nuls ou negatifs ; flags conserves)
+  Ecarte        : le 'lemme EDL -> CRC'. La condition du theoreme porte
+                  sur la monotonie de la PERTE en lambda, pas sur celle
+                  du score d'incertitude ; et FNR(lambda) est monotone
+                  pour toute carte de probabilite, EDL comme MC-Dropout.
+                  Un lemme faux vaut moins que pas de lemme.
+==============================================================================
+Corrections : fuite-test, clDice, HD95, audit croise, largest-CC, Dice agrege, Kendall
+Ajouts      : tete frontiere, supervision profonde, SWA, TTA multi-echelle
+Originalite : CRC conditionnel, detection d'erreurs d'annotation, cout clinique
+
+[Z1] DETERMINISTIC = True
+==============================================================================
+[MANIFESTE] EXPERIMENT = 'main'
+    ENCODER_NAME             = resnet34
+    IMG_SIZE                 = 384
+    USE_BOUNDARY             = True
+    USE_CAM                  = True
+    USE_DUAL_DECODER         = True
+    USE_EDL                  = True
+    USE_EGAT                 = True
+    USE_MAMBA                = True
+    USE_SIZE_AWARE           = True
+[CKPT] checkpoint principal trouve : best_seg_v63_main_resnet34_384_s42.pth
+       CKPT_TAG_OVERRIDE = 'v63_main_resnet34_384_s42'
+       lecture  : /kaggle/input/datasets/account/evid-ablation-4
+       ecriture : /kaggle/working
+       -> l'entrainement du modele principal sera saute (~2.5 h economisees)
+Device: cuda | AMP=True (torch.bfloat16) | resnet34 @ 384px
+Batch 8 x accum 1 = 8 effectif
+Labels: 437 benins | 210 malins | total=647
+MicroSampler boost = 1.0 (desactive)
+RUN_NAME = v63_main_resnet34_384_s42   RUN_TAG = v63_main_resnet34_384_s42
+
+OK : checkpoint lu dans /kaggle/input/datasets/account/evid-ablation-4   |   CRC_CAL_FRAC = 0.5
+
+Augmentation OK @ 384px
+
+========================================================================
+  [C4] AUDIT CROISE DES SPLITS
+========================================================================
+  Images totales            : 647
+  Doublons EXACTS inter-split : 0 groupe(s)
+  Quasi-doublons inter-split  : 1 groupe(s)
+
+  Exemples (max 10) :
+    train/benign (395)  <->  test/benign (411)
+
+  -> 1 image(s) a purger de 'train'
+========================================================================
+
+Creation DataLoaders...
+  [train] 444 images  (1 exclues)
+  [val] 101 images
+  [test] 101 images
+  [train]  444 imgs | GT moy:9.27% min:0.277% | micro(<1%):37 | multifocal(CC>1):32
+  [val  ]  101 imgs | GT moy:9.49% min:0.525% | micro(<1%): 7 | multifocal(CC>1): 7
+  [test ]  101 imgs | GT moy:10.07% min:0.368% | micro(<1%):17 | multifocal(CC>1):11
+
+  [C5] Les lesions multifocales ci-dessus etaient tronquees par
+       keep_largest_cc en v24. Corrige en cellule 6.
+  [Sampler] equilibrage classe seul (micro_boost desactive)
+DataLoaders OK
+
+====================================================================================
+  [L1] AUDIT DE FUITE PAR PRE-ENTRAINEMENT
+====================================================================================
+  MODE MANIFESTE : PRETRAIN_MANIFEST vide -> saute.
+  C'est le mode DECISIF et il ne coute rien. Recuperez la liste des
+  jeux du corpus de pre-entrainement et collez-la ci-dessus.
+
+  MODE EMPREINTES
+  Empreintes calculees sur 646 de vos images.
+  PRETRAIN_IMG_DIR vide ou introuvable -> saute.
+  Ce mode n'est realiste que sur un sous-ensemble du corpus.
+
+  Empreintes exportees -> /kaggle/working/fingerprints_ours.json
+
+====================================================================================
+  PARAGRAPHE A INSERER EN METHODES
+====================================================================================
+  "We could not establish whether our evaluation data appear in the
+   pre-training corpora of publicly released ultrasound foundation
+   models. We therefore report results using ImageNet initialisation
+   only, and release image fingerprints so that this can be checked."
+====================================================================================
+
+mamba-ssm : OK
+Encodeur resnet34: out_channels=[3, 64, 64, 128, 256, 512]
+  [FIX-ASPP] c5 = 12x12 px -> dilatations [1, 2, 5] (au lieu de [6,12,18], dont 2 branches inoperantes)
+EviMambaCRC v29: 32.49M params | dual=True | deep_sup=True | dropblock=True | evid_seg=True | resnet34 @ 384px
+  DropBlock : 7 modules
+  (v24 = 123.11M @ resnet50/256 -> reduction 74%)
+  sanity forward: seg(1, 1, 384, 384) bnd(1, 1, 384, 384) ev(1, 2) aux=0 (eval -> 0 attendu)
+
+Losses + metriques OK
+  [D1] fuse_logit() — tete frontiere exploitee (grille [0.0])
+  [D2] deep_supervision_loss() — poids [0.5, 0.3, 0.2]
+  [D4] TTA 1 echelles x 4 transformations = 4 vues a l'evaluation
+  [C2] clDice corrige (pas de sigmoid sur le GT)
+  [C3] HD95 -> NaN sur prediction vide, empty_rate separe
+  [C5] keep_components(ratio=0.10) remplace keep_largest_cc
+  [C6] aggregate_dice() disponible en plus du Dice par image
+
+====================================================================================
+  [S1] PROFILAGE DU PIPELINE
+====================================================================================
+  batches : 55 train | 13 val
+  etape                                      par batch   par epoch
+------------------------------------------------------------------------------------
+  chargement seul (CPU + augmentation)          0.203s       11.2s
+  entrainement complet (charg+fwd+bwd)          2.388s      131.3s
+  validation 1 vue                              1.055s       13.7s
+  validation 4 vues                             3.804s       49.4s
+------------------------------------------------------------------------------------
+  Epoch avec TTA 4 vues : 180.8s   |  avec 1 vue : 145.0s (20% de moins)
+  Part du CHARGEMENT dans une etape d'entrainement : 8%
+------------------------------------------------------------------------------------
+  => Le GPU est le goulot. FAST_VAL_TTA et channels_last sont les
+     bons leviers ; le chargement n'est pas en cause.
+  Estimation a 100 epochs : 5.0 h (4 vues) | 4.0 h (1 vue)
+  Estimation a 120 epochs : 6.0 h (4 vues) | 4.8 h (1 vue)
+  Estimation a 150 epochs : 7.5 h (4 vues) | 6.0 h (1 vue)
+====================================================================================
+
+==============================================================================
+  ENTRAINEMENT SAUTE — checkpoint trouve : best_seg_v63_main_resnet34_384_s42.pth
+  Les cellules suivantes evaluent ce modele. Mettre
+  SKIP_TRAIN_IF_CKPT=False pour forcer un reentrainement.
+==============================================================================
+
+==============================================================================
+  SELECTION DES CHECKPOINTS — VAL UNIQUEMENT  [C1]
+==============================================================================
+  checkpoint        Dice@0.5      AUC     Acc   BalAcc     Sens/Spec
+------------------------------------------------------------------------------
+  best_seg            80.46%   0.9152  85.15%   86.62%   91.4/81.8  
+  best_cls            80.27%   0.9225  90.10%   88.40%   82.9/93.9  
+  best_combined       80.64%   0.9208  90.10%   89.74%   88.6/90.9  
+------------------------------------------------------------------------------
+  -> segmentation    : best_combined  (critere: Dice)
+  -> classification  : best_combined  (critere: balanced_acc)  [G1]
+     argmax(AUC) aurait donne 'best_cls' : AUC 0.9225 mais Acc 90.10% contre 90.10%. C'est exactement
+     l'erreur qui a coute 11.9 pts d'accuracy en v26.
+  (choix fait sur VAL ; en v25/vn14-n15 il etait fait sur TEST)
+
+==============================================================================
+  [R2] TETE DE SEGMENTATION — sigmoide vs evidentielle (Beta), sur VAL
+==============================================================================
+  sigmoid      Val Dice =  81.05%  (seuil 0.64)
+  evidential   Val Dice =  81.01%  (seuil 0.46)
+------------------------------------------------------------------------------
+  Retenu : 'sigmoid'  (ecart -0.04 pt)
+  La tete evidentielle ne gagne pas sur le Dice — resultat attendu et
+  a rapporter tel quel. Sa carte epistemique reste utilisee pour le
+  selectif [N1] et le conforme [N2], ou elle apporte l'information
+  qu'une entropie de Bernoulli ne peut pas donner.
+==============================================================================
+
+==============================================================================
+  [D1] FUSION FRONTIERE + SEUIL — grille conjointe sur VAL
+==============================================================================
+  Rappel : bnd_head etait entrainee depuis v16 puis jetee a l'inference.
+   lambda_b   seuil   Val Dice
+------------------------------------------------------------------------------
+       0.00    0.64     81.05%  <--
+------------------------------------------------------------------------------
+  Retenu : lambda_b = 0.00 | seuil = 0.64 -> Val Dice = 81.05%
+  lambda_b = 0 : la fusion frontiere n'apporte rien sur ce modele.
+  Plage de seuils a <=0.5 pt du max : [0.48, 0.80]  (robustesse)
+
+  Temperature : T(NLL)=0.400 (NLL=0.2808, ECE_val=0.0163)
+                T(ECE)=0.390 (ECE_val=0.0162)
+  Retenu : T = 0.400  (critere 'nll')
+
+==============================================================================
+  [G2] SEUIL DE DECISION DE LA CLASSIFICATION — calibre sur VAL
+==============================================================================
+
+  /!\ seuil 0.30 a plus de 0.15 de 0.50 :
+      signe de surapprentissage sur 101 images de validation.
+      Repli sur 0.50 (argmax). Mesure v42 : 0.81 donnait 91.09% sur
+      le test contre 94.06% a l'argmax.
+  critere          seuil   Acc VAL   BalAcc    Sens    Spec
+------------------------------------------------------------------------------
+  accuracy          0.82    92.08%   89.91%   82.9%   97.0%
+  balanced_acc      0.30    91.09%   91.17%   91.4%   90.9%  <--
+  f1                0.82    92.08%   89.91%   82.9%   97.0%
+  (argmax=0.50)     0.50    90.10%   89.74%   88.6%   90.9%   <- comportement v26
+------------------------------------------------------------------------------
+  Retenu : seuil = 0.50 (critere 'balanced_acc')
+
+  /!\ Le critere 'balanced_acc' coute 1.98 pts d'accuracy sur VAL
+      (90.10% contre 92.08% au seuil 0.82).
+      Avec 437 benins pour 210 malins, l'accuracy equilibree privilegie
+      la sensibilite au detriment de l'accuracy brute. Si votre cible
+      est l'accuracy, mettre CLS_THR_CRITERION='accuracy' -- et le
+      declarer en Methodes. Choisir APRES avoir vu le test serait du
+      p-hacking ; choisir maintenant, sur VAL, est legitime.
+==============================================================================
+
+==============================================================================
+  EviMamba-CRC v32 — TEST SET  [resnet34 @ 384px, seed 42]
+==============================================================================
+
+  SEGMENTATION  [ckpt=best_combined | thr=0.64 | lambda_bnd=0.00 | TTA 4 vues | CC>=10% | n=101]
+  Dice (moyen par image) :  80.35% +/- 23.02
+  Dice (agrege)          :  81.89%   [C6] definition alternative
+  IoU  (moyen par image) :  71.72%
+  IoU  (agrege)          :  69.33%
+  HD95                   :  28.98 px = 7.55% de la largeur  [C3][G3]
+                           (sur 101/101 images non vides ; comparer en % entre resolutions)
+  Predictions vides      :   0.00%
+  Sensibilite / Specif.  : 87.76% / 96.97%
+
+  CLASSIFICATION  [ckpt=best_combined | TTA 4 vues | T=0.400 | seuil=0.50]
+  Accuracy    :  90.10%   (91/101 images)   [seuil 0.50]
+    (a seuil 0.50 / argmax : 91.09% — comportement v26)
+  AUC-ROC     : 0.9338
+  F1-Score    :  85.71%
+  Sensibilite :  85.71%  (rappel malin)
+  Specificite :  92.42%  (rappel benin)
+  ECE brute   : 0.0637
+  ECE calibree: 0.0201
+==============================================================================
+
+  Dice par image = 80.35% ; Dice agrege = 81.89%.
+  Ecart mesure = +1.54 pts SUR NOS PROPRES
+  predictions. C'est un fait verifiable.
+
+  CE QUI N'EST PAS ETABLI : que cet ecart explique une partie du fosse
+  avec BS-Mamba (92.13%) ou SAM-VMamba (90.62%). Cela supposerait de
+  classe 'normal' (masque vide correctement predit vide -> Dice = 1.0).
+  A VERIFIER dans leur section Methodes AVANT de s'appuyer dessus. Tant
+  que ce n'est pas fait, formuler ainsi :
+    "We report both conventions because they differ by 1.54 points on our
+     predictions; comparisons that do not state the convention are
+
+Sauvegarde -> /kaggle/working/results_v63_main_resnet34_384_s42/
+
+========================================================================
+  OK : Dice test 80.35 (attendu 80.35) — source /kaggle/input/datasets/account/evid-ablation-4
+========================================================================
+
+==============================================================================
+  [P1] POST-TRAITEMENT : effet sur le test (n = 101, seuil 0.64)
+==============================================================================
+  avec  post-traitement : Dice 80.35 | HD95 28.98 px | predictions vides 0.0 %
+  sans  post-traitement : Dice 80.44 | HD95 28.80 px | predictions vides 0.0 %
+
+  images ou le post-traitement fait PERDRE plus d'1 point : 2
+  images ou il fait GAGNER plus d'1 point               : 0
+
+  plus grands effets (Dice sans - avec) :
+          image  dice_avec_pp  dice_sans_pp  ecart_dice_sans_moins_avec
+malignant (169)          0.00          6.20                        6.20
+ malignant (61)         73.62         76.12                        2.50
+malignant (107)         31.83         32.23                        0.40
+    benign (94)         44.52         44.37                       -0.15
+    benign (36)         66.48         66.57                        0.10
+   benign (437)         84.67         84.73                        0.06
+   benign (165)         90.03         89.97                       -0.06
+   benign (371)         40.24         40.20                       -0.04
+
+  les 14 cas :
+          image  dice_avec_pp  dice_sans_pp
+   benign (107)         89.43         89.43
+   benign (116)          0.00          0.00
+   benign (126)         89.60         89.60
+   benign (162)         88.74         88.74
+   benign (183)         89.24         89.24
+   benign (212)          6.75          6.75
+   benign (237)         90.10         90.10
+   benign (257)         10.09         10.10
+   benign (411)         90.58         90.58
+malignant (164)         90.93         90.92
+malignant (169)          0.00          6.20
+malignant (173)          0.00          0.00
+ malignant (54)         86.59         86.59
+  malignant (7)         87.06         87.06
+
+ {'seuil': 0.64, 'dice_avec': 80.35288215626481, 'dice_sans': 80.44402525048038, 'hd95_avec': 28.984020737884038, 'hd95_sans': 28.7953724430775, 'perd_plus_1pt': 2, 'gagne_plus_1pt': 0}
+
+Uploading Dataset https://kaggle.com/datasets/account/postproc-predictions ...
+Starting upload for file /kaggle/working/_stage_postproc/postproc_resume.json
+Starting upload for file /kaggle/working/_stage_postproc/postproc_par_image.csv
+Starting upload for file /kaggle/working/_stage_postproc/predictions_14cas.npz
+
+Uploading:   0%|          | 0.00/314 [00:00<?, ?B/s]
+Uploading:   0%|          | 0.00/1.91M [00:00<?, ?B/s][A
+Uploading:  37%|███▋      | 705k/1.91M [00:00<00:00, 2.74MB/s][A
+
+Uploading: 100%|██████████| 314/314 [00:00<00:00, 383B/s][A
+Upload successful: /kaggle/working/_stage_postproc/postproc_resume.json (314B)
+
+
+Uploading: 100%|██████████| 8.80k/8.80k [00:00<00:00, 10.8kB/s]
+Upload successful: /kaggle/working/_stage_postproc/postproc_par_image.csv (9KB)
+
+
+
+Uploading:  51%|█████▏    | 983k/1.91M [00:01<00:01, 485kB/s] [A
+Uploading:  61%|██████    | 1.16M/1.91M [00:01<00:01, 522kB/s][A
+Uploading: 100%|██████████| 1.91M/1.91M [00:03<00:00, 620kB/s][A
+Upload successful: /kaggle/working/_stage_postproc/predictions_14cas.npz (2MB)
+
+
+
+Your dataset version has been created.
+Files are being processed...
+See at: https://kaggle.com/datasets/account/postproc-predictions
+OK -> https://www.kaggle.com/datasets/account/postproc-predictions
