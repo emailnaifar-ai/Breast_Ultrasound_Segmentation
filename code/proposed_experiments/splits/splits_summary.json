@@ -1,0 +1,199 @@
+{
+ "n_images": 646,
+ "excluded": [
+  "benign (395)"
+ ],
+ "n_groups": 508,
+ "group_size_hist": {
+  "1": 391,
+  "2": 99,
+  "3": 15,
+  "4": 3
+ },
+ "labels": {
+  "benign": 436,
+  "malignant": 210
+ },
+ "targets": {
+  "test": {
+   "malignant": 33,
+   "benign": 68
+  },
+  "val": {
+   "malignant": 33,
+   "benign": 68
+  }
+ },
+ "split_seed": 20261204,
+ "tau": 10,
+ "paper_split_groups_crossing_subsets": 60,
+ "splits": [
+  {
+   "split_id": 0,
+   "n": {
+    "train": 444,
+    "val": 101,
+    "test": 101
+   },
+   "labels": {
+    "train": {
+     "benign": 300,
+     "malignant": 144
+    },
+    "val": {
+     "benign": 68,
+     "malignant": 33
+    },
+    "test": {
+     "benign": 68,
+     "malignant": 33
+    }
+   },
+   "sha256": "6f6d0160216b8cd36816ba5fa5b2606a5f8b7707ea92124aece902810b3a5499",
+   "groups_crossing_subsets": 0,
+   "share_multi_member_group_images": {
+    "train": 0.41216216216216217,
+    "val": 0.3465346534653465,
+    "test": 0.36633663366336633
+   },
+   "test_images_from_paper_test": 15,
+   "test_images_from_paper_train": 66,
+   "test_images_from_paper_val": 20
+  },
+  {
+   "split_id": 1,
+   "n": {
+    "train": 444,
+    "val": 101,
+    "test": 101
+   },
+   "labels": {
+    "train": {
+     "benign": 300,
+     "malignant": 144
+    },
+    "val": {
+     "benign": 68,
+     "malignant": 33
+    },
+    "test": {
+     "benign": 68,
+     "malignant": 33
+    }
+   },
+   "sha256": "4a1c5fca0cd9859649a5586dfbfd9d8f3f284a7a3c9df8c79d080805d119e55b",
+   "groups_crossing_subsets": 0,
+   "share_multi_member_group_images": {
+    "train": 0.38963963963963966,
+    "val": 0.42574257425742573,
+    "test": 0.38613861386138615
+   },
+   "test_images_from_paper_test": 20,
+   "test_images_from_paper_train": 68,
+   "test_images_from_paper_val": 13
+  },
+  {
+   "split_id": 2,
+   "n": {
+    "train": 444,
+    "val": 101,
+    "test": 101
+   },
+   "labels": {
+    "train": {
+     "benign": 300,
+     "malignant": 144
+    },
+    "val": {
+     "benign": 68,
+     "malignant": 33
+    },
+    "test": {
+     "benign": 68,
+     "malignant": 33
+    }
+   },
+   "sha256": "6bdcdf273eb6ef147b0ac3aea87d98c4007998d80b6689ef7459b7f60074ca5e",
+   "groups_crossing_subsets": 0,
+   "share_multi_member_group_images": {
+    "train": 0.4189189189189189,
+    "val": 0.3465346534653465,
+    "test": 0.33663366336633666
+   },
+   "test_images_from_paper_test": 11,
+   "test_images_from_paper_train": 73,
+   "test_images_from_paper_val": 17
+  },
+  {
+   "split_id": 3,
+   "n": {
+    "train": 444,
+    "val": 101,
+    "test": 101
+   },
+   "labels": {
+    "train": {
+     "benign": 300,
+     "malignant": 144
+    },
+    "val": {
+     "benign": 68,
+     "malignant": 33
+    },
+    "test": {
+     "benign": 68,
+     "malignant": 33
+    }
+   },
+   "sha256": "69d6cfbf52f3ba05f35609a27dbc45409f417faf698210ea7711e1529572eeab",
+   "groups_crossing_subsets": 0,
+   "share_multi_member_group_images": {
+    "train": 0.4189189189189189,
+    "val": 0.36633663366336633,
+    "test": 0.31683168316831684
+   },
+   "test_images_from_paper_test": 14,
+   "test_images_from_paper_train": 67,
+   "test_images_from_paper_val": 20
+  },
+  {
+   "split_id": 4,
+   "n": {
+    "train": 444,
+    "val": 101,
+    "test": 101
+   },
+   "labels": {
+    "train": {
+     "benign": 300,
+     "malignant": 144
+    },
+    "val": {
+     "benign": 68,
+     "malignant": 33
+    },
+    "test": {
+     "benign": 68,
+     "malignant": 33
+    }
+   },
+   "sha256": "c784dd619076c1e95fc0e589f407efed6d433e0956b62a14728dda4ad82b1d92",
+   "groups_crossing_subsets": 0,
+   "share_multi_member_group_images": {
+    "train": 0.39414414414414417,
+    "val": 0.37623762376237624,
+    "test": 0.4158415841584158
+   },
+   "test_images_from_paper_test": 24,
+   "test_images_from_paper_train": 67,
+   "test_images_from_paper_val": 10
+  }
+ ],
+ "test_overlap_jaccard_pairs": {
+  "mean": 0.0804982306941689,
+  "min": 0.052083333333333336,
+  "max": 0.10989010989010989
+ },
+ "images_in_at_least_one_test_set": 372,
+ "share_multi_member_group_images_overall": 0.39473684210526316
+}
