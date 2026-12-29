@@ -1,0 +1,202 @@
+﻿{
+ "checks": {
+  "fast CRC == notebook CRC (lambda and test FNR, 3 runs)": true,
+  "lambda differs across runs (CV > 5 x area CV)": true,
+  "per-image Spearman (ROI) > 0.8 for every pair": true,
+  "isotonic R2 > identity R2 for every pair": true,
+  "matched-area overlap > same-threshold overlap for every pair": true,
+  "noise-free: exact grid gives the same FNR in every run (<= 2e-3)": true,
+  "noise-free: quantile grid gives the same FNR in every run (<= 2e-3)": true,
+  "noise-free: fixed 0.02 grid is not invariant (range > exact range)": true,
+  "outputs written": true
+ },
+ "all_checks_passed": true,
+ "runtime_s": 2.441887855529785
+}
+{
+ "lambda_orig_by_run": [
+  0.16,
+  0.1,
+  0.14
+ ],
+ "fnr_test_orig_by_run": [
+  0.030610528874475434,
+  0.029121485354134568,
+  0.032897923192030804
+ ],
+ "area_test_orig_by_run": [
+  18.026123046875,
+  17.677001953125,
+  18.214111328125
+ ],
+ "cv_pct_orig": {
+  "lambda": 22.9128784747792,
+  "area_eval": 1.5165089617063696,
+  "fnr_eval": 6.160745003948262
+ },
+ "fnr_eval_components_sd": {
+  "mean": 0.04689685655986203,
+  "sd_model": 0.004163600157948338,
+  "sd_partition": 0.014842411115004714,
+  "sd_residual": 0.0049670017952096555,
+  "share_model": 0.06608963948586564,
+  "share_partition": 0.8398549065150811
+ },
+ "lambda_components_sd": {
+  "mean": 0.14920000000000003,
+  "sd_model": 0.025003945266928673,
+  "sd_partition": 0.013864259341011691,
+  "sd_residual": 0.009598752753445041
+ },
+ "test_sampling_sd_fnr": 0.011451183865350371,
+ "guarantee": {
+  "mean_fnr_over_partitions_per_run": {
+   "synth_run1": 0.048630932913949466,
+   "synth_run2": 0.049976174019426084,
+   "synth_run3": 0.042083462746210554
+  },
+  "max_mean_fnr": 0.049976174019426084,
+  "mc_se_of_run_mean": 0.002212118863361163,
+  "share_cells_fnr_above_alpha": 0.0
+ },
+ "pairs": {
+  "spearman_roi_mean": {
+   "mean": 0.9800752912244377,
+   "min": 0.9739247022286841,
+   "max": 0.9876709096089481
+  },
+  "spearman_full_mean": {
+   "mean": 0.964779828477643,
+   "min": 0.9496047660586251,
+   "max": 0.9879947300246871
+  },
+  "iso_r2_crossfit": {
+   "mean": 0.9691744493811091,
+   "min": 0.9613475630011594,
+   "max": 0.9780485416893461
+  },
+  "identity_r2": {
+   "mean": 0.4218856643108661,
+   "min": -0.20383210804221963,
+   "max": 0.9033425489022906
+  },
+  "share_discrepancy_removed_by_monotone_map": {
+   "mean": 0.8857757392794109,
+   "min": 0.7728942977353752,
+   "max": 0.9735239188801731
+  },
+  "crc_region_dice_pooled": {
+   "mean": 0.9482004681613215,
+   "min": 0.9385423589354094,
+   "max": 0.9634036241697298
+  },
+  "matched_area_crc_area": {
+   "dice_matched_area": {
+    "mean": 0.9491829898697958,
+    "min": 0.9390140687628751,
+    "max": 0.9644830559902904
+   },
+   "dice_same_threshold": {
+    "mean": 0.9167227671306688,
+    "min": 0.8803354972137646,
+    "max": 0.9391685639598617
+   },
+   "area_b_at_threshold_a_pct": {
+    "mean": 19.537150065104168,
+    "min": 17.080078125,
+    "max": 23.7493896484375
+   }
+  }
+ },
+ "grid_sensitivity": {
+  "fixed_0.02": {
+   "mean_abs_dfnr_vs_exact": 0.006050187298265783,
+   "max_abs_dfnr_vs_exact": 0.02027812406550799,
+   "mean_abs_darea_vs_exact_pts": 0.5173946206086601,
+   "max_abs_darea_vs_exact_pts": 1.72607421875,
+   "share_cells_region_differs_from_exact": 0.9869281045751634
+  },
+  "fixed_0.01": {
+   "mean_abs_dfnr_vs_exact": 0.002830819400629149,
+   "max_abs_dfnr_vs_exact": 0.010724381967428795,
+   "mean_abs_darea_vs_exact_pts": 0.25026009752859485,
+   "max_abs_darea_vs_exact_pts": 0.826416015625,
+   "share_cells_region_differs_from_exact": 0.9869281045751634
+  },
+  "fixed_0.005": {
+   "mean_abs_dfnr_vs_exact": 0.0015075680853970516,
+   "max_abs_dfnr_vs_exact": 0.0059118317265934375,
+   "mean_abs_darea_vs_exact_pts": 0.1312375536151961,
+   "max_abs_darea_vs_exact_pts": 0.40771484375,
+   "share_cells_region_differs_from_exact": 0.9607843137254902
+  },
+  "quantile_area": {
+   "mean_abs_dfnr_vs_exact": 0.0016061341273775778,
+   "max_abs_dfnr_vs_exact": 0.004519923958072478,
+   "mean_abs_darea_vs_exact_pts": 0.12981738919526145,
+   "max_abs_darea_vs_exact_pts": 0.27587890625,
+   "share_cells_region_differs_from_exact": 0.9738562091503268
+  },
+  "exact": {
+   "mean_abs_dfnr_vs_exact": 0.0,
+   "max_abs_dfnr_vs_exact": 0.0,
+   "mean_abs_darea_vs_exact_pts": 0.0,
+   "max_abs_darea_vs_exact_pts": 0.0,
+   "share_cells_region_differs_from_exact": 0.0
+  }
+ },
+ "lambda_transfer_fixed_0.02": {
+  "n_ordered_pairs": 6,
+  "mean_abs_dfnr": 0.01754782066875883,
+  "max_abs_dfnr": 0.023955658767211247,
+  "share_transferred_fnr_above_alpha": 0.0,
+  "mean_abs_darea_pts": 2.0979817708333335
+ }
+}
+{
+ "fixed_0.02": {
+  "max_across_run_range_fnr": 0.0202057304321744,
+  "max_across_run_range_area_pts": 1.292724609375,
+  "lambda_orig_by_run": [
+   0.16,
+   0.1,
+   0.14
+  ]
+ },
+ "fixed_0.01": {
+  "max_across_run_range_fnr": 0.008367529653213746,
+  "max_across_run_range_area_pts": 0.72509765625,
+  "lambda_orig_by_run": [
+   0.17,
+   0.1,
+   0.14
+  ]
+ },
+ "fixed_0.005": {
+  "max_across_run_range_fnr": 0.006157616637981422,
+  "max_across_run_range_area_pts": 0.321044921875,
+  "lambda_orig_by_run": [
+   0.17,
+   0.1,
+   0.145
+  ]
+ },
+ "quantile_area": {
+  "max_across_run_range_fnr": 0.0004198813835091589,
+  "max_across_run_range_area_pts": 0.015869140625,
+  "lambda_orig_by_run": [
+   0.167236328125,
+   0.0987548828125,
+   0.1463623046875
+  ]
+ },
+ "exact": {
+  "max_across_run_range_fnr": 0.000266872086045325,
+  "max_across_run_range_area_pts": 0.013427734375,
+  "lambda_orig_by_run": [
+   0.170654296875,
+   0.103271484375,
+   0.148193359375
+  ]
+ }
+}
