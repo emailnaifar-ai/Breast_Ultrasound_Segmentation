@@ -1,0 +1,8 @@
+﻿per-image Dice SD (mean of 29 runs) 23.46 -> test-sampling SE (n=101) 2.33; sigma_run 0.95
+  sigma_split=0                power F 0.050  mean est 0.13  5-95% [0.0, 0.5]  P(est=0) 0.57  cov(sd_run CI) 0.947  cov(sd_split CI) 0.594
+  sigma_split=0.5              power F 0.341  mean est 0.42  5-95% [0.0, 0.9]  P(est=0) 0.21  cov(sd_run CI) 0.953  cov(sd_split CI) 0.715
+  sigma_split=1.0              power F 0.779  mean est 0.90  5-95% [0.11, 1.63]  P(est=0) 0.04  cov(sd_run CI) 0.953  cov(sd_split CI) 0.915
+  sigma_split=test_sampling_se power F 0.984  mean est 2.19  5-95% [0.92, 3.67]  P(est=0) 0.00  cov(sd_run CI) 0.942  cov(sd_split CI) 0.970
+  sigma_split=2 x test_sampling_se power F 0.999  mean est 4.33  5-95% [1.92, 7.12]  P(est=0) 0.00  cov(sd_run CI) 0.946  cov(sd_split CI) 0.957
+  power for sigma_split = test-sampling SE, by allocation of 25 runs: {'5x5': 0.9839185282288678, '25x1': 'sigma_split and sigma_run not separable with one run per split', '8x3': 0.9933234029950214, '12x2': 0.9929676104791029}
+self-test (sigma_split 2.0, sigma_run 0.95, 2000 studies 5x5): {"true": {"sd_split": 2.0, "sd_run": 0.95, "icc": 0.815910249872514}, "mean_var_split_estimate": 4.084328140874029, "true_var_split": 4.0, "mean_var_run_estimate": 0.8985585441592151, "true_var_run": 0.9025, "coverage_sd_run_ci": 0.9505, "coverage_sd_split_ci_satterthwaite": 0.9665, "coverage_icc_ci": 0.9505, "ok": true}

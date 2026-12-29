@@ -1,0 +1,2560 @@
+{
+ "summary": {
+  "n_runs": 35,
+  "patience_replay_reproduces_stop": 35,
+  "runs_with_missing_epoch_lines": 10,
+  "missing_epoch_lines_total": 16,
+  "alt_rule_status_not_robust_to_imputation": 0,
+  "early_runs29": {
+   "n": 13,
+   "last_reset_by_task": {
+    "SEG": 9,
+    "CLS": 3,
+    "SEG+CLS": 1
+   },
+   "stop_epoch_minus_last_reset": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "last_reset_epoch": [
+    58,
+    60,
+    61,
+    61,
+    61,
+    61,
+    61,
+    62,
+    62,
+    63,
+    63,
+    66,
+    68
+   ],
+   "last_seg_record": [
+    54,
+    56,
+    58,
+    58,
+    60,
+    61,
+    61,
+    61,
+    61,
+    62,
+    63,
+    66,
+    68
+   ],
+   "last_cls_record": [
+    52,
+    52,
+    53,
+    54,
+    54,
+    55,
+    55,
+    57,
+    58,
+    61,
+    62,
+    63,
+    68
+   ],
+   "runs_whose_stop_would_change": {
+    "patience": 0,
+    "fixed180": 13,
+    "reset_at_phase_boundary": 11,
+    "min_one_phase3_cycle": 13
+   },
+   "cls_resets_phase23_total": 37,
+   "seg_resets_total": 368,
+   "both_resets_total": 9
+  },
+  "late_runs29": {
+   "n": 16,
+   "last_reset_by_task": {
+    "CLS": 9,
+    "SEG": 7
+   },
+   "stop_epoch_minus_last_reset": [
+    26,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "last_reset_epoch": [
+    74,
+    75,
+    81,
+    84,
+    84,
+    86,
+    87,
+    93,
+    93,
+    97,
+    99,
+    119,
+    134,
+    138,
+    144,
+    154
+   ],
+   "last_seg_record": [
+    49,
+    50,
+    56,
+    56,
+    79,
+    84,
+    84,
+    84,
+    86,
+    87,
+    93,
+    93,
+    121,
+    134,
+    144,
+    144
+   ],
+   "last_cls_record": [
+    54,
+    56,
+    74,
+    75,
+    79,
+    80,
+    81,
+    85,
+    93,
+    97,
+    98,
+    99,
+    119,
+    138,
+    142,
+    154
+   ],
+   "runs_whose_stop_would_change": {
+    "patience": 0,
+    "fixed180": 15,
+    "reset_at_phase_boundary": 7,
+    "min_one_phase3_cycle": 11
+   },
+   "cls_resets_phase23_total": 147,
+   "seg_resets_total": 486,
+   "both_resets_total": 10
+  },
+  "extra6": {
+   "n": 6,
+   "last_reset_by_task": {
+    "CLS": 4,
+    "SEG": 2
+   },
+   "stop_epoch_minus_last_reset": [
+    15,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "last_reset_epoch": [
+    94,
+    113,
+    124,
+    132,
+    137,
+    165
+   ],
+   "last_seg_record": [
+    59,
+    94,
+    100,
+    113,
+    124,
+    137
+   ],
+   "last_cls_record": [
+    62,
+    92,
+    124,
+    132,
+    137,
+    165
+   ],
+   "runs_whose_stop_would_change": {
+    "patience": 0,
+    "fixed180": 5,
+    "reset_at_phase_boundary": 0,
+    "min_one_phase3_cycle": 1
+   },
+   "cls_resets_phase23_total": 58,
+   "seg_resets_total": 183,
+   "both_resets_total": 4
+  }
+ },
+ "runs": [
+  {
+   "run": "run-ablation-session2__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 127,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 93,
+   "last_cls_record": 97,
+   "best_seg_epoch": 93,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 127,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 97,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 13,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 97,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 13,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 127,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 97,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 13,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 97,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 13,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external-v3__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 174,
+   "early": false,
+   "missing_epoch_lines": [
+    106
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 2,
+   "last_seg_record": 144,
+   "last_cls_record": 142,
+   "best_seg_epoch": 144,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 174,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 144,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 15,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 144,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 15,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 174,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 144,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 15,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 174,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 144,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 15,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-validation-externe-finale__2_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 111,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 50,
+   "last_cls_record": 81,
+   "best_seg_epoch": 50,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 111,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 81,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 7,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 81,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 7,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 81,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 7,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 81,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 7,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session5-4 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 149,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 84,
+   "last_cls_record": 119,
+   "best_seg_epoch": 84,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 149,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 119,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 119,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 149,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 119,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 149,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 119,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-a5__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 129,
+   "early": false,
+   "missing_epoch_lines": [
+    113
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 79,
+   "last_cls_record": 99,
+   "best_seg_epoch": 79,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 129,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 99,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 37,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 99,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 37,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 129,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 99,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 37,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 99,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 37,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external-v4__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 105,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 56,
+   "last_cls_record": 75,
+   "best_seg_epoch": 56,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 105,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 75,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 75,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 75,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 75,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 8,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-baseline-unet__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 114,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 84,
+   "last_cls_record": 54,
+   "best_seg_epoch": 84,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 114,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 180,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 144,
+   "last_cls_record": 154,
+   "best_seg_epoch": 144,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 154,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 154,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 154,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 154,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "aaaaa6 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 116,
+   "early": false,
+   "missing_epoch_lines": [
+    12,
+    49
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 4,
+   "last_seg_record": 86,
+   "last_cls_record": 85,
+   "best_seg_epoch": 86,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 116,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 86,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 86,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 86,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 86,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-test-strate__2_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 123,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 93,
+   "last_cls_record": 80,
+   "best_seg_epoch": 93,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 123,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 11,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 11,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 123,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 11,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 11,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-baseline-unetpp-2 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 168,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 121,
+   "last_cls_record": 138,
+   "best_seg_epoch": 121,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 168,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 138,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 138,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 168,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 138,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 168,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 138,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-a1bis1 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 117,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 87,
+   "last_cls_record": 79,
+   "best_seg_epoch": 87,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 117,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 87,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 12,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 87,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 12,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 87,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 12,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 87,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 12,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-baseline-deeplabv3p-2 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 164,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 134,
+   "last_cls_record": 98,
+   "best_seg_epoch": 134,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 164,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 134,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 16,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 134,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 16,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 164,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 134,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 16,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 164,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 134,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 16,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session5__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 96,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 66,
+   "last_cls_record": 57,
+   "best_seg_epoch": 66,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 96,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 66,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 66,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 66,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 66,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-validation-externe-finale__3_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 114,
+   "early": false,
+   "missing_epoch_lines": [
+    77
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 2,
+   "last_seg_record": 84,
+   "last_cls_record": 56,
+   "best_seg_epoch": 84,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 114,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 84,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-a5-final-1 (2).ipynb",
+   "group": "runs29",
+   "stop_epoch": 91,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 61,
+   "last_cls_record": 55,
+   "best_seg_epoch": 61,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 91,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 24,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 24,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 24,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 24,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-baseline-deeplabv3p__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 91,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 61,
+   "last_cls_record": 53,
+   "best_seg_epoch": 61,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 91,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 1,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 1,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 1,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 1,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-a0bis__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 91,
+   "early": true,
+   "missing_epoch_lines": [
+    89
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 58,
+   "last_cls_record": 61,
+   "best_seg_epoch": 58,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 91,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "evimamba-seg-v55-complet__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 93,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 63,
+   "last_cls_record": 54,
+   "best_seg_epoch": 63,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 93,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session4-4 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 88,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 58,
+   "last_cls_record": 52,
+   "best_seg_epoch": 58,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 88,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 58,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 58,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 88,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 58,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 1
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 58,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 30,
+      "CLS": 1,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session1__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 123,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 49,
+   "last_cls_record": 93,
+   "best_seg_epoch": 49,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 123,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 123,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 93,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 29,
+      "CLS": 12,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-a6__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 98,
+   "early": true,
+   "missing_epoch_lines": [
+    83,
+    88
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 68,
+   "last_cls_record": 68,
+   "best_seg_epoch": 68,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 98,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 68,
+     "last_reset_by": "SEG+CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 5,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 68,
+     "last_reset_by": "SEG+CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 5,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 68,
+     "last_reset_by": "SEG+CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 5,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 68,
+     "last_reset_by": "SEG+CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 5,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session3__2_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 93,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 56,
+   "last_cls_record": 63,
+   "best_seg_epoch": 56,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 93,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 63,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 4,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "aaaaa5 (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 92,
+   "early": true,
+   "missing_epoch_lines": [
+    13,
+    53
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 4,
+   "last_seg_record": 62,
+   "last_cls_record": 55,
+   "best_seg_epoch": 62,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 92,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-ablation-session4__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 91,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 61,
+   "last_cls_record": 54,
+   "best_seg_epoch": 61,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 91,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 28,
+      "CLS": 3,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external-selectif__1_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 90,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 60,
+   "last_cls_record": 58,
+   "best_seg_epoch": 60,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 90,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 60,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 60,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 90,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 60,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 1
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 60,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 25,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external__3_.ipynb",
+   "group": "runs29",
+   "stop_epoch": 92,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 54,
+   "last_cls_record": 62,
+   "best_seg_epoch": 54,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 92,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 62,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 27,
+      "CLS": 2,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external-v32-with-validation (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 91,
+   "early": true,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 61,
+   "last_cls_record": 52,
+   "best_seg_epoch": 61,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 91,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 61,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 39,
+      "CLS": 2,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-external-v5-q1-final (1).ipynb",
+   "group": "runs29",
+   "stop_epoch": 104,
+   "early": false,
+   "missing_epoch_lines": [
+    80
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 56,
+   "last_cls_record": 74,
+   "best_seg_epoch": 56,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 104,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 74,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 26,
+      "CLS": 10,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 74,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 26,
+      "CLS": 10,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 74,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 26,
+      "CLS": 10,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 74,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 26,
+      "CLS": 10,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "audit-entrainement-run3.ipynb",
+   "group": "recent_env",
+   "stop_epoch": 162,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 124,
+   "last_cls_record": 132,
+   "best_seg_epoch": 124,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 162,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 132,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 7,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 132,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 7,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 162,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 132,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 7,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 162,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 132,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 34,
+      "CLS": 7,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "audit-entrainement-run4.ipynb",
+   "group": "recent_env",
+   "stop_epoch": 124,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 94,
+   "last_cls_record": 62,
+   "best_seg_epoch": 94,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 124,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 94,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 94,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 124,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 94,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 94,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 6,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "audit-entrainement-run5.ipynb",
+   "group": "recent_env",
+   "stop_epoch": 167,
+   "early": false,
+   "missing_epoch_lines": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 16,
+   "last_seg_record": 100,
+   "last_cls_record": 137,
+   "best_seg_epoch": 100,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 167,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 137,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 20,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 137,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 20,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 167,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 137,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 20,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 167,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 137,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 20,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "audit-uclm-fix-run6-reentrainement.ipynb",
+   "group": "recent_env",
+   "stop_epoch": 180,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 137,
+   "last_cls_record": 165,
+   "best_seg_epoch": 137,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 165,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 32,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 165,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 32,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 165,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 32,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 180,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 165,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 32,
+      "CLS": 14,
+      "SEG+CLS": 0,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-seed43__2_.ipynb",
+   "group": "seed43",
+   "stop_epoch": 143,
+   "early": false,
+   "missing_epoch_lines": [],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 113,
+   "last_cls_record": 92,
+   "best_seg_epoch": 113,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 143,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 113,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 9,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 113,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 9,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 143,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 113,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 9,
+      "SEG+CLS": 1,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 143,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 113,
+     "last_reset_by": "SEG",
+     "n_resets": {
+      "SEG": 31,
+      "CLS": 9,
+      "SEG+CLS": 1,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  },
+  {
+   "run": "run-seed44-1 (1).ipynb",
+   "group": "seed44",
+   "stop_epoch": 154,
+   "early": false,
+   "missing_epoch_lines": [
+    126
+   ],
+   "patience_consistent": true,
+   "n_consistent_assignments": 1,
+   "last_seg_record": 59,
+   "last_cls_record": 124,
+   "best_seg_epoch": 59,
+   "replay": {
+    "patience": {
+     "status": "same",
+     "fired": 154,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 124,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "fixed180": {
+     "status": "censored",
+     "fired": null,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 124,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    },
+    "reset_at_phase_boundary": {
+     "status": "same",
+     "fired": 154,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 124,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 2
+     }
+    },
+    "min_one_phase3_cycle": {
+     "status": "same",
+     "fired": 154,
+     "robust_to_imputation": true,
+     "last_reset_epoch": 124,
+     "last_reset_by": "CLS",
+     "n_resets": {
+      "SEG": 33,
+      "CLS": 8,
+      "SEG+CLS": 2,
+      "BOUNDARY": 0
+     }
+    }
+   }
+  }
+ ]
+}

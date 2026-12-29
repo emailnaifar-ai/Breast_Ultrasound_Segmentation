@@ -1,0 +1,96 @@
+{
+ "n_checkpoints": 5,
+ "checkpoints": [
+  "model1",
+  "model2",
+  "model3",
+  "model4",
+  "model5"
+ ],
+ "variants": [
+  "raw",
+  "clahe"
+ ],
+ "per_variant": {
+  "raw": {
+   "dice_mean": 63.46600000000001,
+   "dice_sd": 3.587503310103005,
+   "dice_min": 60.22,
+   "dice_max": 69.48,
+   "fnr0_mean": 0.13401999999999997,
+   "fnr0_sd": 0.05211877780608444,
+   "n_fnr0_above_alpha": 3,
+   "spearman_internal_external": -0.7
+  },
+  "clahe": {
+   "dice_mean": 77.206,
+   "dice_sd": 0.9706080568385984,
+   "dice_min": 75.92,
+   "dice_max": 78.64,
+   "fnr0_mean": 0.04631999999999999,
+   "fnr0_sd": 0.013975585855340734,
+   "n_fnr0_above_alpha": 0,
+   "spearman_internal_external": 0.3
+  }
+ },
+ "internal": {
+  "mean": 80.262,
+  "sd": 0.9726612976776676
+ },
+ "level_paired_differences": {
+  "clahe-raw": {
+   "n": 5,
+   "mean": 13.74,
+   "sd": 3.7914377220257762,
+   "ci_t": [
+    9.032308279128902,
+    18.4476917208711
+   ],
+   "p_t": 0.001260741820560722,
+   "ci_boot": [
+    10.475999999999999,
+    16.640000000000004
+   ],
+   "p_wilcoxon": 0.0625,
+   "p_signflip": 0.0625,
+   "fnr0_diff": {
+    "n": 5,
+    "mean": -0.0877,
+    "sd": 0.0414578098794425,
+    "ci_t": [
+     -0.1391766699716801,
+     -0.03622333002831991
+    ],
+    "p_t": 0.009102838179520456,
+    "ci_boot": [
+     -0.11764000000000001,
+     -0.05174000000000001
+    ],
+    "p_wilcoxon": 0.0625,
+    "p_signflip": 0.0625
+   },
+   "p_holm": 0.001260741820560722
+  }
+ },
+ "dispersion_pitman_morgan": {
+  "sd(raw)/sd(clahe)": {
+   "n": 5,
+   "var_ratio": 13.661451256793498,
+   "sd_x": 3.587503310103005,
+   "sd_y": 0.9706080568385984,
+   "r_xy": -0.08080562396141489,
+   "r_sd": 0.8643054911433492,
+   "t": 2.976378943546468,
+   "df": 3,
+   "p": 0.05876706918920146,
+   "sd_ratio": 3.696140048319801,
+   "sd_ratio_ci_boot": [
+    0.872539144050918,
+    23.463747082560115
+   ],
+   "spearman_between_variants": 0.0,
+   "p_holm": 0.05876706918920146
+  }
+ },
+ "source": "data/runs5.json (pilot, BUS-BRA, sans = raw, avec = clahe)"
+}

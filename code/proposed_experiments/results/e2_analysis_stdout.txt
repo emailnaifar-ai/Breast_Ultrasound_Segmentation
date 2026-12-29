@@ -1,0 +1,12 @@
+﻿Pitman-Morgan power (alpha 0.05):
+  SD ratio 1.5: n=5:0.09/0.11  n=8:0.16/0.19  n=10:0.20/0.25  n=15:0.30/0.38  n=23:0.45/0.56  n=29:0.55/0.67   (rho 0 / 0.5)
+  SD ratio 2.0: n=5:0.18/0.23  n=8:0.37/0.46  n=10:0.48/0.59  n=15:0.70/0.80  n=23:0.88/0.95  n=29:0.95/0.98   (rho 0 / 0.5)
+  SD ratio 3.0: n=5:0.41/0.50  n=8:0.75/0.84  n=10:0.87/0.93  n=15:0.98/0.99  n=23:1.00/1.00  n=29:1.00/1.00   (rho 0 / 0.5)
+  SD ratio 4.0: n=5:0.61/0.69  n=8:0.92/0.95  n=10:0.97/0.99  n=15:1.00/1.00  n=23:1.00/1.00  n=29:1.00/1.00   (rho 0 / 0.5)
+
+data/runs5.json (pilot, BUS-BRA, sans = raw, avec = clahe): 5 checkpoints, variants ['raw', 'clahe']
+  raw        Dice 63.47 +/- 3.59 (60.22-69.48)  FNR0 0.1340 +/- 0.0521  >alpha: 3  rho(int,ext) -0.7
+  clahe      Dice 77.21 +/- 0.97 (75.92-78.64)  FNR0 0.0463 +/- 0.0140  >alpha: 0  rho(int,ext) 0.3
+  level clahe-raw: +13.74 [+9.03, +18.45] (t), boot [+10.48, +16.64], p_t 0.00126, sign-flip 0.0625
+        FNR0 -0.0877 [-0.1392, -0.0362], sign-flip p 0.0625
+  dispersion sd(raw)/sd(clahe): SD ratio 3.70 (boot CI 0.87-23.46), r(X,Y) -0.08, Pitman-Morgan t(3) = 2.98, p = 0.0588; Spearman between variants +0.00

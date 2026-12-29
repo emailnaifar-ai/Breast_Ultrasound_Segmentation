@@ -1,0 +1,90 @@
+{
+ "design": {
+  "sigma_run": 0.95,
+  "per_image_sd_dice_mean_29runs": 23.45724137931035,
+  "test_sampling_se_101": 2.334082755214646,
+  "scenarios": {
+   "sigma_split=0": {
+    "sigma_split": 0.0,
+    "power_F_test_split_effect": 0.05000000000000002,
+    "mean_estimate_sd_split": 0.13400530054191967,
+    "q05_q95_estimate_sd_split": [
+     0.0,
+     0.4986869923331143
+    ],
+    "share_estimates_zero": 0.566,
+    "coverage_ci_sd_run": 0.947,
+    "coverage_ci_sd_split_satterthwaite": 0.594
+   },
+   "sigma_split=0.5": {
+    "sigma_split": 0.5,
+    "power_F_test_split_effect": 0.3408819777987605,
+    "mean_estimate_sd_split": 0.4155088339371878,
+    "q05_q95_estimate_sd_split": [
+     0.0,
+     0.9030385559676369
+    ],
+    "share_estimates_zero": 0.21125,
+    "coverage_ci_sd_run": 0.953,
+    "coverage_ci_sd_split_satterthwaite": 0.71525
+   },
+   "sigma_split=1.0": {
+    "sigma_split": 1.0,
+    "power_F_test_split_effect": 0.7794757749445418,
+    "mean_estimate_sd_split": 0.9009753725561791,
+    "q05_q95_estimate_sd_split": [
+     0.11372991394283039,
+     1.6325041642866953
+    ],
+    "share_estimates_zero": 0.045,
+    "coverage_ci_sd_run": 0.953,
+    "coverage_ci_sd_split_satterthwaite": 0.9155
+   },
+   "sigma_split=test_sampling_se": {
+    "sigma_split": 2.334082755214646,
+    "power_F_test_split_effect": 0.9839185282288678,
+    "mean_estimate_sd_split": 2.193259180230069,
+    "q05_q95_estimate_sd_split": [
+     0.9169159715857389,
+     3.6681035454468143
+    ],
+    "share_estimates_zero": 0.001,
+    "coverage_ci_sd_run": 0.9415,
+    "coverage_ci_sd_split_satterthwaite": 0.97
+   },
+   "sigma_split=2 x test_sampling_se": {
+    "sigma_split": 4.668165510429292,
+    "power_F_test_split_effect": 0.9988253429666415,
+    "mean_estimate_sd_split": 4.334083950829337,
+    "q05_q95_estimate_sd_split": [
+     1.9241898674386166,
+     7.11783306723729
+    ],
+    "share_estimates_zero": 0.0,
+    "coverage_ci_sd_run": 0.94625,
+    "coverage_ci_sd_split_satterthwaite": 0.957
+   }
+  },
+  "power_split_effect_equal_to_test_sampling_se_by_allocation": {
+   "5x5": 0.9839185282288678,
+   "25x1": "sigma_split and sigma_run not separable with one run per split",
+   "8x3": 0.9933234029950214,
+   "12x2": 0.9929676104791029
+  }
+ },
+ "selftest": {
+  "true": {
+   "sd_split": 2.0,
+   "sd_run": 0.95,
+   "icc": 0.815910249872514
+  },
+  "mean_var_split_estimate": 4.084328140874029,
+  "true_var_split": 4.0,
+  "mean_var_run_estimate": 0.8985585441592151,
+  "true_var_run": 0.9025,
+  "coverage_sd_run_ci": 0.9505,
+  "coverage_sd_split_ci_satterthwaite": 0.9665,
+  "coverage_icc_ci": 0.9505,
+  "ok": true
+ }
+}

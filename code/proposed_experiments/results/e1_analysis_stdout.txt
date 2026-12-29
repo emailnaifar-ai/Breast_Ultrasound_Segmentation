@@ -1,0 +1,26 @@
+﻿inputs: sigma_r(data) = 0.947 (used: 0.95); early 13/29 (p = 0.448); means 79.10 / 80.38 (gap 1.28); within-regime SD 0.70
+independent arms, m = 8: MDD 1.33 (z) / 1.43 (t) Dice points; Bonferroni(3) 1.72
+  predicted shift if truncation = 0.57 -> m per arm needed 44; for the full gap: 10
+  secondary MDD (m=8): ece_cal 0.0314, crc_fnr 0.0125, crc_area_pct 0.5749, crc_lambda 0.2125
+  MC independent m=8: power mean 0.232, variance 0.080
+  MC independent m=16: power mean 0.454, variance 0.166
+  MC independent m=32: power mean 0.772, variance 0.367
+  shadow fixed180                 n= 8: power all 0.215, early subgroup 0.356 | type I 0.048
+  shadow fixed180                 n=16: power all 0.452, early subgroup 0.775 | type I 0.051
+  shadow fixed180                 n=24: power all 0.638, early subgroup 0.940 | type I 0.051
+  shadow fixed180                 n=32: power all 0.780, early subgroup 0.987 | type I 0.050
+  shadow reset_at_phase_boundary  n= 8: power all 0.156, early subgroup 0.228 | type I 0.030
+  shadow reset_at_phase_boundary  n=16: power all 0.439, early subgroup 0.627 | type I 0.047
+  shadow reset_at_phase_boundary  n=24: power all 0.644, early subgroup 0.870 | type I 0.044
+  shadow reset_at_phase_boundary  n=32: power all 0.791, early subgroup 0.959 | type I 0.047
+  shadow min_one_phase3_cycle     n= 8: power all 0.224, early subgroup 0.365 | type I 0.043
+  shadow min_one_phase3_cycle     n=16: power all 0.495, early subgroup 0.773 | type I 0.052
+  shadow min_one_phase3_cycle     n=24: power all 0.698, early subgroup 0.939 | type I 0.050
+  shadow min_one_phase3_cycle     n=32: power all 0.825, early subgroup 0.986 | type I 0.049
+  early-subgroup paired t, exact power by number of early-stopped trajectories (fixed180 vs patience):
+    tau_within          full_gap  nE=4:0.68  nE=6:0.94  nE=8:0.99  nE=10:1.00  nE=12:1.00  nE=16:1.00
+    tau_within          half_gap  nE=4:0.25  nE=6:0.44  nE=8:0.60  nE=10:0.73  nE=12:0.82  nE=16:0.93
+    tau_within_x_sqrt2  full_gap  nE=4:0.43  nE=6:0.71  nE=8:0.88  nE=10:0.95  nE=12:0.98  nE=16:1.00
+    tau_within_x_sqrt2  half_gap  nE=4:0.15  nE=6:0.25  nE=8:0.35  nE=10:0.44  nE=12:0.53  nE=16:0.67
+  seed-42 trajectories needed for 8 early-stopped ones (expected): 17.8
+demo (SYNTHETIC rows, 16 trajectories, paired (shadow)): fixed180 - patience Dice +0.10 [-0.29, +0.50], Holm p 0.591; PM p 0.276; verdict: undetermined

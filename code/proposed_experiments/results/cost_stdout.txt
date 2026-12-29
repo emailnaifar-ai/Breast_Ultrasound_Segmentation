@@ -1,0 +1,14 @@
+﻿training notebooks found: 35 (missing: [])
+  s_per_epoch_all35              median 136.06  IQR 130.12-137.71  mean 134.70  range 117.97-156.42  (n=35)
+  profile_s_epoch_1view_all35    median 137.40  IQR 135.75-141.50  mean 138.50  range 123.80-159.10  (n=35)
+  train_h_all35                  median 4.26  IQR 3.56-5.38  mean 4.54  range 3.24-7.12  (n=35)
+  total_h_all35                  median 5.42  IQR 4.21-7.78  mean 6.07  range 3.77-10.67  (n=35)
+  eval_h_all35                   median 0.62  IQR 0.36-2.93  mean 1.54  range 0.14-7.41  (n=35)
+  eval_h_fully_timed             median 1.51  IQR 0.28-3.13  mean 1.86  range 0.14-5.03  (n=16)
+  eval_only_notebooks            median 2.97  IQR 2.31-3.03  mean 2.64  range 1.71-3.20  (n=5)
+  stop_epoch_all35               median 114.00  IQR 92.50-146.00  mean 121.29  range 88.00-180.00  (n=35)
+  projected 180-epoch training: 6.80 h (median s/epoch), 7.82 h (max)
+  180-epoch run incl. full evaluation overhead: 8.32 h
+  E1 shadow extended, 26 runs: 216 GPU-h | E2 all 35 checkpoints (upper): 104 GPU-h
+  E1 shadow, 16 runs: 133 GPU-h | E1 independent 4x8 (upper): 266 GPU-h
+  E2/E3 per checkpoint (upper): 2.97 h | E4 25 runs: 136 GPU-h (median observed run), 208 GPU-h (all 180 epochs)
